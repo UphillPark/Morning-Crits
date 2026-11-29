@@ -3149,5 +3149,119 @@
       "For painted interiors test 'camera at eye level on the room's centre line' if 'seen straight on from its doorway' drifts",
       "If 'late-antique palette' drifts to Byzantine gold, name the two colours only"
     ]
+  },
+  {
+    "date": "2026-11-30",
+    "issue": 32,
+    "work": "Donggwoldo / Painting of the Eastern Palaces (late 1820s)",
+    "medium": "Painting",
+    "combo": 4,
+    "combo_swap": null,
+    "model": "gemini-3.1-flash-lite-image",
+    "reference": true,
+    "reference_source": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Donggwol-do.jpg (Wikimedia Commons, public domain; not downloaded because nothing was generated)",
+    "ban": [
+      "donggwoldo",
+      "donggwol-do",
+      "donggwol",
+      "동궐도",
+      "동궐",
+      "東闕圖",
+      "東闕",
+      "painting of the eastern palaces",
+      "eastern palaces",
+      "changdeokgung",
+      "창덕궁",
+      "昌德宮",
+      "changgyeonggung",
+      "창경궁",
+      "昌慶宮",
+      "dohwaseo",
+      "도화서",
+      "圖畫署",
+      "injeongjeon",
+      "인정전",
+      "donhwamun",
+      "돈화문",
+      "buyongji",
+      "부용지",
+      "huwon",
+      "후원",
+      "secret garden",
+      "biwon",
+      "비원",
+      "dong-a university",
+      "korea university museum"
+    ],
+    "keywords": [
+      "oblique bird's-eye view",
+      "mineral blue-green",
+      "flat ink outline"
+    ],
+    "applied": [
+      "For paintings: the painted image fills the whole frame, no canvas edge (A)",
+      "For B drop sky motifs from the original; neutral light note low winter sun (B1 says no sky)",
+      "Generation calls sent one at a time; stopped after the first quota"
+    ],
+    "images": [
+      {
+        "slot": "a",
+        "kind": "Reproduction",
+        "status": "quota",
+        "words": 70,
+        "prompt": "Oblique bird's-eye view of a vast walled royal palace complex in a Korean capital, seen in parallel projection with no vanishing point: hundreds of tiled-roof halls, courtyards and corridors stepping up wooded hills, mineral blue-green hillsides, flat ink outline on every roof and wall, flat mineral colour on pale silk, wide panoramic court-painting format, the painted image fills the whole frame, no canvas edge, no text, no signature, no seal",
+        "avoided": [
+          [
+            "Dohwaseo palace screen",
+            "court-painting format"
+          ]
+        ],
+        "metrics": null,
+        "scores": {},
+        "avg": null,
+        "drive_url": null,
+        "usage": null,
+        "detail": "You exceeded your current quota, please check your plan and billing details."
+      },
+      {
+        "slot": "b1",
+        "kind": "Concept art",
+        "status": "quota",
+        "words": 53,
+        "prompt": "Concept art, flat gouache: a research monastery terraced into a stepped granite quarry, oblique bird's-eye view in parallel projection, mineral blue-green rock faces, flat ink outline on every roof, stair and covered walkway, timber pavilions linked across ledges, tiny figures for scale, low winter sun, no sky, no text, no signature, no seal",
+        "avoided": [],
+        "metrics": null,
+        "scores": {},
+        "avg": null,
+        "drive_url": null,
+        "usage": null,
+        "detail": "not sent after the first quota"
+      },
+      {
+        "slot": "b2",
+        "kind": "Object / Diagram",
+        "status": "quota",
+        "words": 47,
+        "prompt": "Exploded diagram of one timber courtyard house, oblique bird's-eye view in parallel projection, parts lifted apart on a vertical axis: tiled roof, bracket sets, posts, screen walls, stone platform. Mineral blue-green and ochre flat washes, flat ink outline, pale silk-toned paper, no text, no signature, no seal",
+        "avoided": [],
+        "metrics": null,
+        "scores": {},
+        "avg": null,
+        "drive_url": null,
+        "usage": null,
+        "detail": "not sent after the first quota"
+      }
+    ],
+    "worked": [
+      "No images to judge; prompts carry the whole-frame and no-sky changes."
+    ],
+    "mismatch": [
+      "First call returned quota (RESOURCE_EXHAUSTED); remaining two calls not sent. Third issue in a row without images."
+    ],
+    "next": [
+      "Once credit is restored, run these three prompts unchanged first; 16:9 and parallel projection are untested",
+      "If A drifts into one-point perspective, add: every roof edge parallel, distant halls the same size as near ones",
+      "If B2 becomes a labelled parts sheet, replace exploded diagram with parts floating apart, unlabelled"
+    ]
   }
 ]
