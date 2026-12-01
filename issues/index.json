@@ -1,5 +1,76 @@
 [
   {
+    "date": "2026-12-02",
+    "issue": 33,
+    "edition": "weekday",
+    "headline": "“Close to the point of no return”: the 685-home Phoenix in Lewes, planned as the UK’s largest all-timber neighbourhood, is running out of money — and its developer blames “the conventional financial tools” rather than the design",
+    "crit": "If a neighbourhood that does “all the right things” cannot be paid for with ordinary development finance, is the failure in the design, in the money, or in the assumption that the architect’s drawings can stay the same when the developer changes?",
+    "thesis": [
+      "병원이 마을로 찾아간다면 그것은 건물인가 차량인가: 의료기관이 없는 읍·면을 위해 만든 트레일러형 이동 병원이 실증을 마치는데, 법은 아직 그 지위를 정하지 못했다",
+      "서버를 위한 건물을 먼저 약속했다: 포항시가 기업들과 대규모 AI 데이터센터 투자협약을 맺었지만, 부지·전력·물의 계획은 아직 기사에 없다",
+      "측정기가 놓인 자리가 결과를 정한다: 미 육군의 납 아지드 폭파 뒤 EPA는 ‘검출 안 됨’을 발표했고, 독립 과학자들은 바람이 바뀌어 측정기가 연기 밖에 있었을 수 있다고 말한다",
+      "바다가 오르기 전에 땅이 내려간다: 위성 레이더로 본 아프리카 연안 도시들이 유엔 기후 보고서의 추정보다 빠르게 가라앉고 있다"
+    ],
+    "seeds": [
+      {
+        "seed": "병원이 설 자리 — 이동 병원이 도착할 때 마을이 미리 갖춰 두는 정류장형 공공 공간",
+        "issue": "이동형 병원 제도 공백"
+      },
+      {
+        "seed": "상자의 바깥면 — 데이터센터의 열·전력·물을 부지 경계에서 공개하고 되돌리는 경계 공간",
+        "issue": "포항 AI 데이터센터"
+      },
+      {
+        "seed": "측정기의 원 — 위험 시설 둘레에 바람의 모든 방향으로 놓는 주민 확인형 측정 구조물",
+        "issue": "Iowa 납 측정 논쟁"
+      },
+      {
+        "seed": "아래를 비우지 않는 동네 — 지하수 대신 빗물을 모으는 블록 단위 시설로 지반 침하에 맞서는 단면",
+        "issue": "아프리카 연안 도시 침하"
+      }
+    ],
+    "symposium_day": 24,
+    "unit": "ADS9",
+    "unit_concept": "wild",
+    "screen_work": "Manhatta (1921)",
+    "screen_medium": "Film",
+    "chips": {
+      "thesis": "의료취약지 읍 · 경북 포항시 · 미국 Iowa주 Middletown 탄약공장 · 아프리카 연안 20개 도시(Alexandria",
+      "symposium": "DAY 24 · 사물의 본성",
+      "unit": "RCA ADS9 · wild",
+      "screen": "Film · Manhatta (1921)"
+    },
+    "vocab": [
+      "headwinds",
+      "candid",
+      "cumulative",
+      "air rights",
+      "co-living",
+      "post-tensioned",
+      "medically underserved",
+      "deployable",
+      "second opinion",
+      "vertical land motion",
+      "swerve",
+      "materialism",
+      "superstition",
+      "didactic",
+      "wilderness",
+      "picturesque",
+      "architectonics",
+      "denaturalised",
+      "feral",
+      "alibi",
+      "vantage point",
+      "intertitle",
+      "stanza",
+      "backdrop",
+      "void"
+    ],
+    "url": "https://uphillpark.github.io/Morning-Crits/issues/2026-12-02.html",
+    "slug": "2026-12-02"
+  },
+  {
     "date": "2026-11-30",
     "issue": 32,
     "edition": "weekday",
