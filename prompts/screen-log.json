@@ -3263,5 +3263,117 @@
       "If A drifts into one-point perspective, add: every roof edge parallel, distant halls the same size as near ones",
       "If B2 becomes a labelled parts sheet, replace exploded diagram with parts floating apart, unlabelled"
     ]
+  },
+  {
+    "date": "2026-12-02",
+    "issue": 33,
+    "work": "Manhatta (1921)",
+    "medium": "Film",
+    "combo": 1,
+    "combo_swap": null,
+    "model": "gemini-3.1-flash-lite-image",
+    "reference": true,
+    "reference_source": "Frame at 4:48 (rooftop steam, high angle) from https://archive.org/details/Manhatta_1921 (Manhatta_1921_512kb.mp4, 320x240, public domain); kept in scratch only",
+    "ban": [
+      "manhatta",
+      "mannahatta",
+      "manhattan",
+      "new york",
+      "nyc",
+      "new york the magnificent",
+      "sheeler",
+      "charles sheeler",
+      "strand",
+      "paul strand",
+      "whitman",
+      "walt whitman",
+      "leaves of grass",
+      "brooklyn",
+      "staten island",
+      "woolworth",
+      "equitable",
+      "wall street",
+      "broadway",
+      "hudson",
+      "east river",
+      "rialto",
+      "precisionism",
+      "precisionist"
+    ],
+    "keywords": [
+      "high-angle downward view",
+      "billowing white steam",
+      "silvery black-and-white tonality"
+    ],
+    "applied": [
+      "For film stills: 'matt grey tones' and 'no border' (A)",
+      "Named crop and counts: 'a parapet cutting the lower edge', 'two columns of billowing white steam' (A)",
+      "For drawings from dark originals: 'full tonal range' instead of a white ground (B2)",
+      "Generation calls sent one at a time; stopped after the first quota"
+    ],
+    "images": [
+      {
+        "slot": "a",
+        "kind": "Reproduction",
+        "status": "quota",
+        "words": 70,
+        "prompt": "Silent-era 35mm film frame. High-angle downward view from a tall office tower onto the dark flat rooftops of 1920 harbour-city commercial blocks: tar roofs, a water tank, a parapet cutting the lower edge. Two columns of billowing white steam rise from roof vents on the left half. Silvery black-and-white tonality, matt grey tones, hard sun, black shadow shafts between buildings, light grain, no border, no text, no signature, no seal",
+        "avoided": [
+          [
+            "Manhattan skyscraper",
+            "tall office tower"
+          ],
+          [
+            "New York",
+            "harbour-city"
+          ]
+        ],
+        "metrics": null,
+        "scores": {},
+        "avg": null,
+        "drive_url": null,
+        "usage": null,
+        "detail": "You exceeded your current quota, please check your plan and billing details."
+      },
+      {
+        "slot": "b1",
+        "kind": "Photograph",
+        "status": "quota",
+        "words": 52,
+        "prompt": "Gelatin silver photograph, 1920s. High-angle downward view into the yard of a concrete grain elevator: ranked cylindrical silos, a steel conveyor bridge, one small worker crossing. Billowing white steam from a boiler house chimney. Silvery black-and-white tonality, hard diagonal shadows, geometry read as abstraction, no border, no text, no signature, no seal",
+        "avoided": [],
+        "metrics": null,
+        "scores": {},
+        "avg": null,
+        "drive_url": null,
+        "usage": null,
+        "detail": "not sent after the first quota"
+      },
+      {
+        "slot": "b2",
+        "kind": "Architectural drawing",
+        "status": "quota",
+        "words": 48,
+        "prompt": "Charcoal and graphite section-perspective of a stepped-back public bathhouse tower: boiler floor, pool halls, drying lofts, roof terraces with chimneys. High-angle downward view from above, billowing white steam rendered as rubbed-out paper, silvery black-and-white tonality, full tonal range, hard shadows, no border, no text, no signature, no seal",
+        "avoided": [],
+        "metrics": null,
+        "scores": {},
+        "avg": null,
+        "drive_url": null,
+        "usage": null,
+        "detail": "not sent after the first quota"
+      }
+    ],
+    "worked": [
+      "No images to judge; prompts carry the film-still, named-crop and full-tonal-range changes."
+    ],
+    "mismatch": [
+      "First call returned quota (RESOURCE_EXHAUSTED); remaining two calls not sent. Fourth issue in a row without images."
+    ],
+    "next": [
+      "Once credit is restored, rerun these three prompts unchanged against the same 4:48 reference frame",
+      "If A comes back as a modern drone photo, add '1920 nitrate print, soft halation on the steam'",
+      "If B1 copies the rooftop vents, cut 'boiler house chimney' and keep the steam at ground level"
+    ]
   }
 ]
