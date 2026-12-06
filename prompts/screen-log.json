@@ -3375,5 +3375,107 @@
       "If A comes back as a modern drone photo, add '1920 nitrate print, soft halation on the steam'",
       "If B1 copies the rooftop vents, cut 'boiler house chimney' and keep the steam at ground level"
     ]
+  },
+  {
+    "date": "2026-12-07",
+    "issue": 34,
+    "work": "A Sea of Steps — Wells Cathedral (1903)",
+    "medium": "Photography",
+    "combo": 2,
+    "combo_swap": null,
+    "model": "gemini-3.1-flash-lite-image",
+    "reference": true,
+    "reference_source": "LACMA public-domain download of the 1903 platinum print (M.2008.40.736), https://collections-images.lacma.org/images/145259/145259-1-desktop.jpg; kept in scratch only",
+    "ban": [
+      "sea of steps",
+      "a sea of steps",
+      "wells",
+      "wells cathedral",
+      "chapter house",
+      "vicars' close",
+      "vicars close",
+      "vicar's close",
+      "somerset",
+      "evans",
+      "frederick evans",
+      "frederick h. evans",
+      "frederick henry evans",
+      "linked ring"
+    ],
+    "keywords": [
+      "worn stone steps",
+      "soft diffused daylight",
+      "warm grey platinum tones"
+    ],
+    "applied": [
+      "Named crop and counts: 'clustered stone shafts cut by the top and right edges', one doorway, a second climb, one wooden door (A)",
+      "'matt' and 'no border' kept for a photographic original (A)",
+      "'unlabelled' so a section model does not become a labelled parts sheet (B2)",
+      "Generation calls sent one at a time; stopped after the first quota"
+    ],
+    "images": [
+      {
+        "slot": "a",
+        "kind": "Reproduction",
+        "status": "quota",
+        "words": 74,
+        "prompt": "Platinum print photograph, about 1900. Inside a medieval church, a broad flight of worn stone steps sweeps up from the foreground, each tread hollowed and rippled like water, curving right towards a pointed doorway at upper left that opens onto a second climb and a small wooden door. Clustered stone shafts cut by the top and right edges. Soft diffused daylight, warm grey platinum tones, matt, no border, no text, no signature, no seal",
+        "avoided": [
+          [
+            "Wells Cathedral",
+            "a medieval church"
+          ],
+          [
+            "a sea of steps",
+            "rippled like water"
+          ]
+        ],
+        "metrics": null,
+        "scores": {},
+        "avg": null,
+        "drive_url": null,
+        "usage": null,
+        "detail": "You exceeded your current quota, please check your plan and billing details."
+      },
+      {
+        "slot": "b1",
+        "kind": "Photograph",
+        "status": "quota",
+        "words": 57,
+        "prompt": "Platinum print photograph, about 1905. An empty brick malthouse floor under a low timber roof, seen straight on; worn stone steps rise only at the far end to a loading door. One high window lays a pale band across the boards. Soft diffused daylight, warm grey platinum tones, unpeopled, no border, no text, no signature, no seal",
+        "avoided": [],
+        "metrics": null,
+        "scores": {},
+        "avg": null,
+        "drive_url": null,
+        "usage": null,
+        "detail": "not sent after the first quota"
+      },
+      {
+        "slot": "b2",
+        "kind": "Object / Diagram",
+        "status": "quota",
+        "words": 54,
+        "prompt": "Plaster model of a stepped reading room cut in half to show its section: worn stone steps as soft terraces descending to a small lectern. The model sits on a plain table, photographed from eye level. Soft diffused daylight, warm grey platinum tones, matt shadows, unlabelled, no border, no text, no signature, no seal",
+        "avoided": [],
+        "metrics": null,
+        "scores": {},
+        "avg": null,
+        "drive_url": null,
+        "usage": null,
+        "detail": "not sent after the first quota"
+      }
+    ],
+    "worked": [
+      "No images to judge; A carries named crop and counts for a cropped original"
+    ],
+    "mismatch": [
+      "First call returned quota; other two not sent. Fifth issue in a row without images."
+    ],
+    "next": [
+      "Once credit is restored, run these three prompts unchanged against the LACMA reference first",
+      "If A comes out sepia-brown, replace 'warm grey platinum tones' with 'neutral grey, faintly warm highlights'",
+      "If the treads come out sharp-edged and new, add 'edges rounded, centres dipped'"
+    ]
   }
 ]
