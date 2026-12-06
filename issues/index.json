@@ -1,5 +1,75 @@
 [
   {
+    "date": "2026-12-07",
+    "issue": 34,
+    "edition": "weekday",
+    "headline": "“The right to remain”: the RIBA’s Silver Medal goes to a Bartlett project that keeps a Kentish Town railway plot in use rather than clearing it — and an AA student wins the Part 2 sustainability prize for a study of overheating London homes",
+    "crit": "If this year’s medals reward projects that keep a plot in use, care for a forest or measure heat in existing flats, what is left for the Diploma project to design ? Is “the right to remain” a brief, or an argument against having one?",
+    "thesis": [
+      "시장이 ‘핫’해지자 약국이 들어온다: 스카프 여섯 장에 만 원을 외치는 상인이 남대문시장에 사람을 모았고, 그 호황이 오래된 가게의 자리를 위협한다",
+      "겨울에 잠기는 다리: 12월의 비가 전국 관측소 곳곳에서 기록을 바꿨고, 대구에서는 댐 방류로 금호강 잠수교가 다섯 시간 넘게 막혔다",
+      "빗물을 위한 관으로 세제가 흘렀다: 폐업 공장을 청소한 철거업체가 남은 세제 용액을 우수로에 버려 산업단지 유수지와 하류 소하천의 물고기가 떼죽음했다",
+      "천둥 같은 소리 뒤에 집이 묻혔다: 엘니뇨와 연결된 폭우 속 에콰도르의 한 농촌 마을에서 산사태가 한 가족의 집을 덮쳤다"
+    ],
+    "seeds": [
+      {
+        "seed": "유행의 반경 — 시장 중심가의 호황을 골목 안쪽 점포와 나눠 갖는 공동 판매대와 임대 규칙",
+        "issue": "남대문시장 젠트리피케이션"
+      },
+      {
+        "seed": "잠기는 날의 다리 — 잠수교의 차단을 일정으로 삼아 둑 양쪽에 우회 동선과 수위 눈금을 둔 하천 단면",
+        "issue": "12월 기록적 겨울비 · 가천잠수교"
+      },
+      {
+        "seed": "빗물관의 입구 — 철거 현장의 배수구를 먼저 막고 유수지를 보이는 경계 공간으로 바꾸는 해체 공정",
+        "issue": "충주 산단 유수지 오염"
+      },
+      {
+        "seed": "집 뒤의 비탈 — 경사지 농가의 뒷면 옹벽·도랑과 비 오는 밤의 공동 피난 방을 주민이 짓는 마을 규칙",
+        "issue": "에콰도르 산사태"
+      }
+    ],
+    "symposium_day": 26,
+    "unit": "Dip4",
+    "unit_concept": "homeostasis",
+    "screen_work": "A Sea of Steps — Wells Cathedral (1903)",
+    "screen_medium": "Photography",
+    "chips": {
+      "thesis": "서울 중구 남대문시장 · 대구 금호강 가천잠수교 등 전국 · 충북 충주 메가폴리스산업단지 유수지 · 에콰도르 Santo Domingo de los Tsáchilas",
+      "symposium": "DAY 26 · 하나에서 흘러나오는 세계",
+      "unit": "AA Dip4 · homeostasis",
+      "screen": "Photography · A Sea of Steps — Wells Cathedral (1903)"
+    },
+    "vocab": [
+      "stewardship",
+      "onerous",
+      "readily accessible",
+      "incubator",
+      "turnkey",
+      "autoethnography",
+      "commercial gentrification",
+      "submersible bridge",
+      "retention pond",
+      "unit of design",
+      "emanation",
+      "hypostasis",
+      "symmetry",
+      "homeostasis",
+      "negative feedback",
+      "dissipative structure",
+      "irreversible",
+      "instability",
+      "self-regulating",
+      "platinum print",
+      "tread",
+      "diffused",
+      "hollowed",
+      "ascent"
+    ],
+    "url": "https://uphillpark.github.io/Morning-Crits/issues/2026-12-07.html",
+    "slug": "2026-12-07"
+  },
+  {
     "date": "2026-12-02",
     "issue": 33,
     "edition": "weekday",
