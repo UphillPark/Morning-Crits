@@ -3477,5 +3477,107 @@
       "If A comes out sepia-brown, replace 'warm grey platinum tones' with 'neutral grey, faintly warm highlights'",
       "If the treads come out sharp-edged and new, add 'edges rounded, centres dipped'"
     ]
+  },
+  {
+    "date": "2026-12-14",
+    "issue": 35,
+    "work": "Metropolis (1927)",
+    "medium": "Film",
+    "combo": 3,
+    "combo_swap": null,
+    "model": "gemini-3.1-flash-lite-image",
+    "reference": false,
+    "reference_source": "Harbou 1926 set photo (Commons, public domain) found but download blocked by Wikimedia 429; not scored",
+    "ban": [
+      "metropolis",
+      "fritz lang",
+      "lang",
+      "brigitte helm",
+      "helm",
+      "maria",
+      "maschinenmensch",
+      "machine-man",
+      "machine man",
+      "rotwang",
+      "fredersen",
+      "freder",
+      "ufa",
+      "harbou",
+      "horst von harbou",
+      "tower of babel",
+      "babel",
+      "moloch",
+      "thea von harbou"
+    ],
+    "keywords": [
+      "hard raking light",
+      "polished metal",
+      "monumental symmetry"
+    ],
+    "applied": [
+      "Sent calls one at a time; stopped after first quota",
+      "'matt grey tones' and 'no border' kept for a photographic original (A)",
+      "'unlabelled' and 'full tonal range' for the drawing (B2)"
+    ],
+    "images": [
+      {
+        "slot": "a",
+        "kind": "Reproduction",
+        "status": "quota",
+        "words": 54,
+        "prompt": "Silver gelatin photograph, 1926. In a bare studio, a tall humanoid figure of polished metal with a smooth mask-like face and sculpted torso stands rigid against a plain dark backdrop. Hard raking light, polished metal, monumental symmetry. Deep blacks, bright edges, fine grain, matt grey tones, no border, no text, no signature, no seal",
+        "avoided": [
+          [
+            "machine-man",
+            "polished metal"
+          ]
+        ],
+        "metrics": null,
+        "scores": {},
+        "avg": null,
+        "drive_url": null,
+        "usage": null,
+        "detail": "You exceeded your current quota, please check your plan and billing details."
+      },
+      {
+        "slot": "b1",
+        "kind": "Concept art",
+        "status": "quota",
+        "words": 46,
+        "prompt": "Concept art, a symmetrical municipal bathhouse hall with a barrel-vaulted nave, chrome handrails and a long central pool, a few bathers as small silhouettes. Hard raking light, polished metal, monumental symmetry. Silver, black and one amber lamp, art deco geometry, no text, no signature, no seal",
+        "avoided": [],
+        "metrics": null,
+        "scores": {},
+        "avg": null,
+        "drive_url": null,
+        "usage": null,
+        "detail": "not sent after the first quota"
+      },
+      {
+        "slot": "b2",
+        "kind": "Architectural drawing",
+        "status": "quota",
+        "words": 48,
+        "prompt": "Architectural section drawing in ink of a symmetrical grain silo and pump house, stepped concrete massing, a central stair, dense hatching on shadowed faces. Hard raking light, polished metal, monumental symmetry. Black line on mid-grey ground, full tonal range, unlabelled, no border, no text, no signature, no seal",
+        "avoided": [],
+        "metrics": null,
+        "scores": {},
+        "avg": null,
+        "drive_url": null,
+        "usage": null,
+        "detail": "not sent after the first quota"
+      }
+    ],
+    "worked": [
+      "No images to judge; prompts word-counted and ban-checked only"
+    ],
+    "mismatch": [
+      "First call (a 4-word probe) returned quota; none of the three real prompts were sent. Sixth issue in a row without images."
+    ],
+    "next": [
+      "Once credit is restored, run these three prompts unchanged first",
+      "If A reads as a modern studio shot, add '1920s glass-plate softness'",
+      "If B1 imports a bright sky, name one dark ceiling plane instead"
+    ]
   }
 ]
