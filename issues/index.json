@@ -1,5 +1,74 @@
 [
   {
+    "date": "2026-12-14",
+    "issue": 35,
+    "edition": "weekday",
+    "headline": "“We might have regrets”: at the SHARE festival, a founder of AHMM questions the densities and heights London built, and the RIBA president-elect calls the capital’s housing record “an absolute stain on our society”",
+    "crit": "If the architects who designed London’s dense regeneration now say they regret its heights, what exactly is being apologised for: the building, or the system of speculation that commissioned it? Can a drawing carry that distinction?",
+    "thesis": [
+      "흙이 물을 머금은 섬: 울릉에 산사태 주의보가 내려졌고, 30t 낙석 뒤 일주도로 한 구간이 통제됐다",
+      "땅 아래를 매주 다시 찍는다: 서울시가 명일동 땅꺼짐 복구 구간에서 “안전성 문제없어”라고 밝히고 탐사와 계측을 이어 간다",
+      "문 앞에서 확인하는 겨울: 동자동 쪽방촌의 가구마다 전기를 점검하고 화재감지기와 문풍지를 놓고 갔다",
+      "물을 마시지 말라는 공지: 세르비아 Prva Iskra 화약 공장이 연쇄 폭발해 주택가 주민이 대피했고, 원인은 아직 밝혀지지 않았다"
+    ],
+    "seeds": [
+      {
+        "seed": "끊긴 길의 쉼터 — 낙석 위험 구간 양끝에 대기·대피 방을 두고 통제 중에도 사람이 머물 수 있게 한 일주도로 단면",
+        "issue": "울릉 산사태 주의보"
+      },
+      {
+        "seed": "보이는 지반 — 매주 찍는 지하 탐사 결과를 도로 가장자리의 공공 계측 창으로 드러낸 복구 구간",
+        "issue": "명일동 땅꺼짐 복구 점검"
+      },
+      {
+        "seed": "남는 안전 — 봉사가 끝나도 쪽방 벽과 문에 남는 차단기·감지기·문틈 단열의 표준 상세",
+        "issue": "동자동 쪽방촌 겨울 안전"
+      },
+      {
+        "seed": "담장과 집 사이 — 위험 시설과 주거 사이의 완충 지대를 평소엔 공공 시설, 사고 땐 대피로로 읽는 도면",
+        "issue": "세르비아 Prva Iskra 폭발"
+      }
+    ],
+    "symposium_day": 29,
+    "unit": "Dip5",
+    "unit_concept": "reterritorialisation",
+    "screen_work": "Metropolis (1927)",
+    "screen_medium": "Film",
+    "chips": {
+      "thesis": "경북 울릉군 · 서울 강동구 명일동 · 서울 용산구 동자동 쪽방촌 · 세르비아 Baric(베오그라드 남서쪽)",
+      "symposium": "DAY 29 · 공(空)",
+      "unit": "AA Dip5 · reterritorialisation",
+      "screen": "Film · Metropolis (1927)"
+    },
+    "vocab": [
+      "speculation",
+      "red tape",
+      "indecipherable",
+      "parity",
+      "conservation area",
+      "reinstatement",
+      "rockfall",
+      "ground-penetrating radar",
+      "draught-proofing",
+      "buffer zone",
+      "dependent origination",
+      "intrinsic nature",
+      "middle way",
+      "distension",
+      "reterritorialisation",
+      "borderland",
+      "seam",
+      "uproot",
+      "contested",
+      "raking light",
+      "silhouette",
+      "monumental",
+      "rigid"
+    ],
+    "url": "https://uphillpark.github.io/Morning-Crits/issues/2026-12-14.html",
+    "slug": "2026-12-14"
+  },
+  {
     "date": "2026-12-07",
     "issue": 34,
     "edition": "weekday",
