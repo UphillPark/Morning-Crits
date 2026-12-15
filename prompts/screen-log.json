@@ -3579,5 +3579,104 @@
       "If A reads as a modern studio shot, add '1920s glass-plate softness'",
       "If B1 imports a bright sky, name one dark ceiling plane instead"
     ]
+  },
+  {
+    "date": "2026-12-16",
+    "issue": 36,
+    "work": "Night Mail (1936)",
+    "medium": "Documentary",
+    "combo": 4,
+    "combo_swap": null,
+    "model": "gemini-3.1-flash-lite-image",
+    "reference": false,
+    "ban": [
+      "night mail",
+      "night-mail",
+      "harry watt",
+      "watt",
+      "basil wright",
+      "wright",
+      "auden",
+      "britten",
+      "gpo",
+      "gpo film unit",
+      "general post office",
+      "post office",
+      "postal special",
+      "grierson",
+      "crewe",
+      "euston",
+      "glasgow",
+      "scotch mail"
+    ],
+    "keywords": [
+      "steam and signal lamps",
+      "moving interior",
+      "rhythmic repetition"
+    ],
+    "applied": [
+      "Added 'one dark ceiling plane' to B1 (from the Dec 14 next list)",
+      "Added 'soft halation' to A as a softness cue"
+    ],
+    "images": [
+      {
+        "slot": "a",
+        "kind": "Reproduction",
+        "status": "quota",
+        "words": 65,
+        "prompt": "Grainy black-and-white documentary film still, carriage lined with pigeonholes : a steam locomotive hauling dark carriages across open moorland, steam and signal lamps glowing against hard shadow; cut to a moving interior, workers in shirtsleeves sorting letters under bare bulbs, canvas sacks swinging on hooks, rhythmic repetition of arms and shelves. Soft halation round lamps, high contrast silver emulsion. no text, no signature, no seal",
+        "avoided": [
+          [
+            "postal sorting carriage",
+            "carriage lined with pigeonholes"
+          ]
+        ],
+        "metrics": null,
+        "scores": {},
+        "avg": null,
+        "drive_url": null,
+        "usage": null,
+        "detail": "probe call returned quota; not sent"
+      },
+      {
+        "slot": "b1",
+        "kind": "Concept art",
+        "status": "quota",
+        "words": 52,
+        "prompt": "Concept art, a vast brick-and-glass pumping station at dusk, steam and signal lamps along an iron gantry, a moving interior of travelling cranes, rhythmic repetition of arched bays receding into haze, one dark ceiling plane. Slate and soot palette, one amber lamp, public-works modernism, small workers. no text, no signature, no seal",
+        "avoided": [],
+        "metrics": null,
+        "scores": {},
+        "avg": null,
+        "drive_url": null,
+        "usage": null,
+        "detail": "probe call returned quota; not sent"
+      },
+      {
+        "slot": "b2",
+        "kind": "Object / Diagram",
+        "status": "quota",
+        "words": 50,
+        "prompt": "Cutaway axonometric diagram of a travelling bridge-crane hall: steam and signal lamps as dots along a track, a moving interior shown as a sliding platform in three positions, rhythmic repetition of identical trusses. Warm grey paper, black linework, one amber accent, unlabelled, no border. no text, no signature, no seal",
+        "avoided": [],
+        "metrics": null,
+        "scores": {},
+        "avg": null,
+        "drive_url": null,
+        "usage": null,
+        "detail": "probe call returned quota; not sent"
+      }
+    ],
+    "worked": [
+      "No images to judge; prompts word-counted and ban-checked only"
+    ],
+    "mismatch": [
+      "A 7-word probe returned quota; none of the three prompts were sent. Seventh issue in a row without images."
+    ],
+    "next": [
+      "Once credit is restored, run these three prompts unchanged first",
+      "If A reads as a modern studio shot, add '1930s film-grain softness'",
+      "If B1 imports a bright sky, keep 'one dark ceiling plane' and drop 'dusk'"
+    ]
   }
 ]
