@@ -1,5 +1,68 @@
 [
   {
+    "date": "2026-12-16",
+    "issue": 36,
+    "edition": "weekday",
+    "headline": "A £3m facsimile before a £265m rebuild: architects propose rebuilding the Mackintosh library inside Glasgow’s Kelvin Hall, to be dismantled and given back to the art school",
+    "crit": "If a faithful facsimile of a lost room is built to be dismantled and moved, is it a rehearsal for reinstatement or a way of postponing the harder decision about what the building is for? What would you have to draw to tell the difference?",
+    "thesis": [
+      "머릿수가 된 방문객: 생활인구가 인구감소지역의 예산 기준이 되자, 한 달에 사흘 머무는 사람도 주민처럼 센다는 지적이 나왔다",
+      "36시간째 닿지 않는 갱도: 인도 서벵골 탄광의 폭발로 광부 50명 이상이 갇혔고, 구조대는 한 번에 두 시간만 들어갈 수 있다"
+    ],
+    "seeds": [
+      {
+        "seed": "다시 올 방 — 월 3.3일 쓰이는 방에 열쇠와 보관 공간을 남겨 재방문이 쌓이게 한 빈 주택의 점유 달력",
+        "issue": "생활인구와 머릿수"
+      },
+      {
+        "seed": "두 시간의 방 — 구조대 교대와 가족의 대기를 한 입구 건물에 겹쳐 그린 갱도 입구 단면",
+        "issue": "인도 Chinakuri 탄광 폭발"
+      },
+      {
+        "seed": "매일 서는 장의 설비 — 방문객이 몰리는 시가지 한가운데, 전기·배수·보관을 갖춘 작은 장터의 상세",
+        "issue": "생활인구 × 킹스턴 시장"
+      }
+    ],
+    "symposium_day": 30,
+    "unit": "ADS7",
+    "unit_concept": "intra-action",
+    "screen_work": "Night Mail (1936)",
+    "screen_medium": "Documentary",
+    "chips": {
+      "thesis": "인구감소지역(강원 평창 · 인도 서벵골 Asansol 인근 Chinakuri 탄광",
+      "symposium": "DAY 30 · 두 도시",
+      "unit": "RCA ADS7 · intra-action",
+      "screen": "Documentary · Night Mail (1936)"
+    },
+    "vocab": [
+      "facsimile",
+      "guardrail",
+      "loophole",
+      "outweigh",
+      "listed building",
+      "social rent",
+      "headcount",
+      "keep vigil",
+      "shift",
+      "civitas Dei",
+      "pilgrim",
+      "allegiance",
+      "intra-action",
+      "entanglement",
+      "threshold",
+      "convivial",
+      "in transit",
+      "counterweight",
+      "halation",
+      "axonometric",
+      "gantry",
+      "receding",
+      "continuous"
+    ],
+    "url": "https://uphillpark.github.io/Morning-Crits/issues/2026-12-16.html",
+    "slug": "2026-12-16"
+  },
+  {
     "date": "2026-12-14",
     "issue": 35,
     "edition": "weekday",
