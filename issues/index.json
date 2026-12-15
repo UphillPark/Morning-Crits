@@ -1,5 +1,75 @@
 [
   {
+    "date": "2026-12-16",
+    "issue": 36,
+    "edition": "weekday",
+    "headline": "“Sensible guardrails”: architecture’s own union joins a coalition asking New York’s governor to sign a set of AI bills, one of which would make larger employers report the jobs that AI removes",
+    "crit": "If a firm must report the jobs that AI removes, what would an office plan look like with that number drawn in: which desks, which tasks, whose drawings? And if the count excludes freelancers, who is left outside the drawing?",
+    "thesis": [
+      "줄어드는 나라의 도면: 국가데이터처 장래인구추계가 총인구의 정점을 2030년으로, 2075년의 중위연령을 62.5세로 그렸다",
+      "돌아올 수 있는 집, 먼저 나가야 하는 집: 영등포 쪽방촌 정비는 임시주택과 재입주 사이의 기다림을 어떻게 짓는가",
+      "헐지 않고 캐지 않는 계획: 첫 순환경제 기본계획이 건설자재를 9대 품목에 넣었고, 소각시설 확충도 함께 적었다",
+      "연락이 닿지 않는 통로: 인도 서벵골 탄광 폭발 뒤 광부들이 갇혀 있고, 구조대는 갱도를 따라 한 구간씩 전진한다"
+    ],
+    "seeds": [
+      {
+        "seed": "2075년의 평면 — 같은 학교 건물을 2025·2040·2075년 세 장으로 겹쳐, 방이 나이를 바꾸는 전환 가능 구조를 그린 도면",
+        "issue": "장래인구추계"
+      },
+      {
+        "seed": "돌아오는 방 — 임시주택과 재입주 호실을 한 축에 놓고 기다리는 시간을 면적과 거리로 그린 쪽방 순환 정비 평면",
+        "issue": "영등포 쪽방촌 순환 정비"
+      },
+      {
+        "seed": "철거 전의 목록 — 헐리기 전 건물의 자재를 층별 재고로 그리고 재사용 거점까지 잇는 철거 도면",
+        "issue": "제1차 순환경제 기본계획"
+      },
+      {
+        "seed": "소식이 오는 방 — 갱구 앞 가족 대기소에 구조 진행을 갱도 단면으로 알리는 게시 벽",
+        "issue": "인도 서벵골 탄광 폭발"
+      }
+    ],
+    "symposium_day": 30,
+    "unit": "ADS7",
+    "unit_concept": "intra-action",
+    "screen_work": "Night Mail (1936)",
+    "screen_medium": "Documentary",
+    "chips": {
+      "thesis": "전국 · 서울 영등포구 · 인도 서벵골 아산솔(라니간지 탄전)",
+      "symposium": "DAY 30 · 두 도시",
+      "unit": "RCA ADS7 · intra-action",
+      "screen": "Documentary · Night Mail (1936)"
+    },
+    "vocab": [
+      "guardrail",
+      "loophole",
+      "conformity",
+      "reductive",
+      "vacant",
+      "listed building",
+      "demographic decline",
+      "relocation",
+      "inventory",
+      "ventilation",
+      "civitas Dei",
+      "pilgrim",
+      "allegiance",
+      "intra-action",
+      "entanglement",
+      "threshold",
+      "convivial",
+      "in transit",
+      "counterweight",
+      "halation",
+      "axonometric",
+      "gantry",
+      "receding",
+      "continuous"
+    ],
+    "url": "https://uphillpark.github.io/Morning-Crits/issues/2026-12-16.html",
+    "slug": "2026-12-16"
+  },
+  {
     "date": "2026-12-14",
     "issue": 35,
     "edition": "weekday",
