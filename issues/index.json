@@ -3,30 +3,24 @@
     "date": "2026-12-16",
     "issue": 36,
     "edition": "weekday",
-    "headline": "“Sensible guardrails”: architecture’s own union joins a coalition asking New York’s governor to sign a set of AI bills, one of which would make larger employers report the jobs that AI removes",
-    "crit": "If a firm must report the jobs that AI removes, what would an office plan look like with that number drawn in: which desks, which tasks, whose drawings? And if the count excludes freelancers, who is left outside the drawing?",
+    "headline": "A £3m facsimile before a £265m rebuild: architects propose rebuilding the Mackintosh library inside Glasgow’s Kelvin Hall, to be dismantled and given back to the art school",
+    "crit": "If a faithful facsimile of a lost room is built to be dismantled and moved, is it a rehearsal for reinstatement or a way of postponing the harder decision about what the building is for? What would you have to draw to tell the difference?",
     "thesis": [
-      "줄어드는 나라의 도면: 국가데이터처 장래인구추계가 총인구의 정점을 2030년으로, 2075년의 중위연령을 62.5세로 그렸다",
-      "돌아올 수 있는 집, 먼저 나가야 하는 집: 영등포 쪽방촌 정비는 임시주택과 재입주 사이의 기다림을 어떻게 짓는가",
-      "헐지 않고 캐지 않는 계획: 첫 순환경제 기본계획이 건설자재를 9대 품목에 넣었고, 소각시설 확충도 함께 적었다",
-      "연락이 닿지 않는 통로: 인도 서벵골 탄광 폭발 뒤 광부들이 갇혀 있고, 구조대는 갱도를 따라 한 구간씩 전진한다"
+      "머릿수가 된 방문객: 생활인구가 인구감소지역의 예산 기준이 되자, 한 달에 사흘 머무는 사람도 주민처럼 센다는 지적이 나왔다",
+      "36시간째 닿지 않는 갱도: 인도 서벵골 탄광의 폭발로 광부 50명 이상이 갇혔고, 구조대는 한 번에 두 시간만 들어갈 수 있다"
     ],
     "seeds": [
       {
-        "seed": "2075년의 평면 — 같은 학교 건물을 2025·2040·2075년 세 장으로 겹쳐, 방이 나이를 바꾸는 전환 가능 구조를 그린 도면",
-        "issue": "장래인구추계"
+        "seed": "다시 올 방 — 월 3.3일 쓰이는 방에 열쇠와 보관 공간을 남겨 재방문이 쌓이게 한 빈 주택의 점유 달력",
+        "issue": "생활인구와 머릿수"
       },
       {
-        "seed": "돌아오는 방 — 임시주택과 재입주 호실을 한 축에 놓고 기다리는 시간을 면적과 거리로 그린 쪽방 순환 정비 평면",
-        "issue": "영등포 쪽방촌 순환 정비"
+        "seed": "두 시간의 방 — 구조대 교대와 가족의 대기를 한 입구 건물에 겹쳐 그린 갱도 입구 단면",
+        "issue": "인도 Chinakuri 탄광 폭발"
       },
       {
-        "seed": "철거 전의 목록 — 헐리기 전 건물의 자재를 층별 재고로 그리고 재사용 거점까지 잇는 철거 도면",
-        "issue": "제1차 순환경제 기본계획"
-      },
-      {
-        "seed": "소식이 오는 방 — 갱구 앞 가족 대기소에 구조 진행을 갱도 단면으로 알리는 게시 벽",
-        "issue": "인도 서벵골 탄광 폭발"
+        "seed": "매일 서는 장의 설비 — 방문객이 몰리는 시가지 한가운데, 전기·배수·보관을 갖춘 작은 장터의 상세",
+        "issue": "생활인구 × 킹스턴 시장"
       }
     ],
     "symposium_day": 30,
@@ -35,22 +29,21 @@
     "screen_work": "Night Mail (1936)",
     "screen_medium": "Documentary",
     "chips": {
-      "thesis": "전국 · 서울 영등포구 · 인도 서벵골 아산솔(라니간지 탄전)",
+      "thesis": "인구감소지역(강원 평창 · 인도 서벵골 Asansol 인근 Chinakuri 탄광",
       "symposium": "DAY 30 · 두 도시",
       "unit": "RCA ADS7 · intra-action",
       "screen": "Documentary · Night Mail (1936)"
     },
     "vocab": [
+      "facsimile",
       "guardrail",
       "loophole",
-      "conformity",
-      "reductive",
-      "vacant",
+      "outweigh",
       "listed building",
-      "demographic decline",
-      "relocation",
-      "inventory",
-      "ventilation",
+      "social rent",
+      "headcount",
+      "keep vigil",
+      "shift",
       "civitas Dei",
       "pilgrim",
       "allegiance",
