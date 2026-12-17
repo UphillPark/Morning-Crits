@@ -1,5 +1,77 @@
 [
   {
+    "date": "2026-12-18",
+    "issue": 37,
+    "edition": "weekday",
+    "headline": "Salaries are finally rising, the AJ’s annual survey finds, in the same weeks that well-known practices tell the RIBA president this is the worst market they can remember",
+    "crit": "If pay now beats inflation for those entering architecture and falls behind for everyone who stays, is this a recovery or a new settlement in which the profession is priced for its entrants and its contractors? What would a drawing of one studio’s payroll show that an average hides?",
+    "thesis": [
+      "집은 수도권에 두고 연금은 지방에서 받는다: 내년 1월부터 주택연금 가입자가 전월세 안심신탁으로 집을 임대하고 비수도권으로 옮겨도 연금이 계속된다",
+      "낡은 아파트가 다시 서는 길의 첫 인가: LH가 시행하는 공공재건축이 처음으로 사업시행계획 인가를 받았다",
+      "“도저히 길을 못 내겠다”: 설악산 직원들의 사과 영상이 보여 준 눈 쌓인 능선의 공간",
+      "올릴 수 있는 만큼만 올린다: 멕시코시티 의회가 임대료 인상을 물가상승률 이내로 묶는 새 임대차법을 가결했다",
+      "수로가 무너진 언덕 아래: 페루 안데스 산사태가 3층 높이 이상의 주택들을 덮쳤다"
+    ],
+    "seeds": [
+      {
+        "seed": "두 주소의 집 — 수도권 집을 세놓고 지방으로 옮긴 부부의 두 집을 같은 축척으로 겹친 평면과 월별 체류 시간축",
+        "issue": "전월세 안심신탁 × 주택연금"
+      },
+      {
+        "seed": "28가구의 자리 — 348가구 단지에서 공공임대 28가구가 놓이는 동·층·향을 분양 가구와 같은 단면에 그린 도면",
+        "issue": "LH 중곡아파트 공공재건축"
+      },
+      {
+        "seed": "길을 내는 다섯 시간 — 눈 속 러셀 노동자의 교대와 대피소를 능선 종단 단면에 겹친 도면",
+        "issue": "설악산 폭설"
+      },
+      {
+        "seed": "상한이 붙은 방 — 임대료가 오를 수 없는 방 한 칸에서 개보수 비용이 새겨지는 벽을 연도별로 그린 단면",
+        "issue": "멕시코시티 임대료법"
+      }
+    ],
+    "symposium_day": 31,
+    "unit": "PG24",
+    "unit_concept": "commons",
+    "screen_work": "Ōhashi Atake no yūdachi / Sudden Shower over Shin-Ōhashi Bridge and Atake (1857)",
+    "screen_medium": "Print",
+    "chips": {
+      "thesis": "수도권과 비수도권 · 서울 광진구 중곡동 · 강원 설악산 희운각~대청봉 · 멕시코 멕시코시티",
+      "symposium": "DAY 31 · 철학의 위안",
+      "unit": "Bartlett PG24 · commons",
+      "screen": "Print · Ōhashi Atake no yūdachi / Sudden Shower over Shin-Ōhashi Bridge and Atake (1857)"
+    },
+    "vocab": [
+      "stagnation",
+      "premium",
+      "transformative",
+      "BIM model",
+      "pile dwelling",
+      "labyrinth",
+      "tenancy",
+      "rent cap",
+      "break trail",
+      "debris flow",
+      "late antiquity",
+      "prosimetrum",
+      "providence",
+      "consolation",
+      "commoning",
+      "enclosure",
+      "self-governance",
+      "tenure",
+      "periphery",
+      "contingent",
+      "hatching",
+      "trestle",
+      "cantilevered",
+      "downpour",
+      "sheltering"
+    ],
+    "url": "https://uphillpark.github.io/Morning-Crits/issues/2026-12-18.html",
+    "slug": "2026-12-18"
+  },
+  {
     "date": "2026-12-16",
     "issue": 36,
     "edition": "weekday",
