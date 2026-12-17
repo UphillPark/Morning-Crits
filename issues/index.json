@@ -1,5 +1,74 @@
 [
   {
+    "date": "2026-12-18",
+    "issue": 37,
+    "edition": "weekday",
+    "headline": "£60bn for council homes, starting April 2028: Burnham’s ten-year plan answers the profession’s call for a pipeline, with money moved from carbon capture and land handed over free",
+    "crit": "If the money starts to flow in April 2028 but practices are closing now, what is a ten-year plan’s first drawing: the home it will build, or the office that must still exist to draw it? What would you have to show to make that gap visible?",
+    "thesis": [
+      "주민센터 위에 얹은 집: 정부가 낡은 공공청사 부지에 청년주택을 짓겠다고 밝혔다",
+      "합법의 문턱 18개월: ‘근생주택’과 ‘방 쪼개기’까지 한시 양성화가 17일부터 시작됐다",
+      "땅이 공짜가 되면 누가 먼저 그리는가: 영국 총리가 지자체에 놀리는 공공부지를 무상으로 넘기는 ‘Right to Build’를 내놓았다"
+    ],
+    "seeds": [
+      {
+        "seed": "청사 위의 집 — 주민센터층과 청년주택이 한 코어를 시간대로 나눠 쓰는 18층 단면",
+        "issue": "공공청사 청년주택"
+      },
+      {
+        "seed": "합법의 평면 — 방 쪼개기 평면에 주차·피난·방화 기준을 한 가지씩 덧그린 전후 도면",
+        "issue": "소규모 주거용 양성화"
+      },
+      {
+        "seed": "공짜 땅의 첫 장 — 지자체가 요청한 잉여 공공부지 한 필지의 현황·권리·시한을 한 장에 겹친 도면",
+        "issue": "영국 Right to Build"
+      },
+      {
+        "seed": "6주의 집 — 방치된 사유 주택이 6~8주 만에 공공으로 넘어갈 때, 집의 전후를 시간축으로 읽는 도면",
+        "issue": "양성화 × 방치 주택 취득"
+      }
+    ],
+    "symposium_day": 31,
+    "unit": "PG24",
+    "unit_concept": "commons",
+    "screen_work": "Ōhashi Atake no yūdachi / Sudden Shower over Shin-Ōhashi Bridge and Atake (1857)",
+    "screen_medium": "Print",
+    "chips": {
+      "thesis": "수도권 노후 공공청사 · 소규모 주거용 위반건축물 · 영국 잉글랜드",
+      "symposium": "DAY 31 · 철학의 위안",
+      "unit": "Bartlett PG24 · commons",
+      "screen": "Print · Ōhashi Atake no yūdachi / Sudden Shower over Shin-Ōhashi Bridge and Atake (1857)"
+    },
+    "vocab": [
+      "pipeline",
+      "viability",
+      "procurement",
+      "extractive",
+      "ring-fence",
+      "compulsory purchase",
+      "surplus",
+      "regularise",
+      "amnesty",
+      "late antiquity",
+      "prosimetrum",
+      "providence",
+      "consolation",
+      "commoning",
+      "enclosure",
+      "self-governance",
+      "tenure",
+      "periphery",
+      "contingent",
+      "hatching",
+      "trestle",
+      "cantilevered",
+      "downpour",
+      "sheltering"
+    ],
+    "url": "https://uphillpark.github.io/Morning-Crits/issues/2026-12-18.html",
+    "slug": "2026-12-18"
+  },
+  {
     "date": "2026-12-16",
     "issue": 36,
     "edition": "weekday",
