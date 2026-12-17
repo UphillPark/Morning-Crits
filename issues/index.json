@@ -3,29 +3,31 @@
     "date": "2026-12-18",
     "issue": 37,
     "edition": "weekday",
-    "headline": "£60bn for council homes, starting April 2028: Burnham’s ten-year plan answers the profession’s call for a pipeline, with money moved from carbon capture and land handed over free",
-    "crit": "If the money starts to flow in April 2028 but practices are closing now, what is a ten-year plan’s first drawing: the home it will build, or the office that must still exist to draw it? What would you have to show to make that gap visible?",
+    "headline": "Salaries are finally rising, the AJ’s annual survey finds, in the same weeks that well-known practices tell the RIBA president this is the worst market they can remember",
+    "crit": "If pay now beats inflation for those entering architecture and falls behind for everyone who stays, is this a recovery or a new settlement in which the profession is priced for its entrants and its contractors? What would a drawing of one studio’s payroll show that an average hides?",
     "thesis": [
-      "주민센터 위에 얹은 집: 정부가 낡은 공공청사 부지에 청년주택을 짓겠다고 밝혔다",
-      "합법의 문턱 18개월: ‘근생주택’과 ‘방 쪼개기’까지 한시 양성화가 17일부터 시작됐다",
-      "땅이 공짜가 되면 누가 먼저 그리는가: 영국 총리가 지자체에 놀리는 공공부지를 무상으로 넘기는 ‘Right to Build’를 내놓았다"
+      "집은 수도권에 두고 연금은 지방에서 받는다: 내년 1월부터 주택연금 가입자가 전월세 안심신탁으로 집을 임대하고 비수도권으로 옮겨도 연금이 계속된다",
+      "낡은 아파트가 다시 서는 길의 첫 인가: LH가 시행하는 공공재건축이 처음으로 사업시행계획 인가를 받았다",
+      "“도저히 길을 못 내겠다”: 설악산 직원들의 사과 영상이 보여 준 눈 쌓인 능선의 공간",
+      "올릴 수 있는 만큼만 올린다: 멕시코시티 의회가 임대료 인상을 물가상승률 이내로 묶는 새 임대차법을 가결했다",
+      "수로가 무너진 언덕 아래: 페루 안데스 산사태가 3층 높이 이상의 주택들을 덮쳤다"
     ],
     "seeds": [
       {
-        "seed": "청사 위의 집 — 주민센터층과 청년주택이 한 코어를 시간대로 나눠 쓰는 18층 단면",
-        "issue": "공공청사 청년주택"
+        "seed": "두 주소의 집 — 수도권 집을 세놓고 지방으로 옮긴 부부의 두 집을 같은 축척으로 겹친 평면과 월별 체류 시간축",
+        "issue": "전월세 안심신탁 × 주택연금"
       },
       {
-        "seed": "합법의 평면 — 방 쪼개기 평면에 주차·피난·방화 기준을 한 가지씩 덧그린 전후 도면",
-        "issue": "소규모 주거용 양성화"
+        "seed": "28가구의 자리 — 348가구 단지에서 공공임대 28가구가 놓이는 동·층·향을 분양 가구와 같은 단면에 그린 도면",
+        "issue": "LH 중곡아파트 공공재건축"
       },
       {
-        "seed": "공짜 땅의 첫 장 — 지자체가 요청한 잉여 공공부지 한 필지의 현황·권리·시한을 한 장에 겹친 도면",
-        "issue": "영국 Right to Build"
+        "seed": "길을 내는 다섯 시간 — 눈 속 러셀 노동자의 교대와 대피소를 능선 종단 단면에 겹친 도면",
+        "issue": "설악산 폭설"
       },
       {
-        "seed": "6주의 집 — 방치된 사유 주택이 6~8주 만에 공공으로 넘어갈 때, 집의 전후를 시간축으로 읽는 도면",
-        "issue": "양성화 × 방치 주택 취득"
+        "seed": "상한이 붙은 방 — 임대료가 오를 수 없는 방 한 칸에서 개보수 비용이 새겨지는 벽을 연도별로 그린 단면",
+        "issue": "멕시코시티 임대료법"
       }
     ],
     "symposium_day": 31,
@@ -34,21 +36,22 @@
     "screen_work": "Ōhashi Atake no yūdachi / Sudden Shower over Shin-Ōhashi Bridge and Atake (1857)",
     "screen_medium": "Print",
     "chips": {
-      "thesis": "수도권 노후 공공청사 · 소규모 주거용 위반건축물 · 영국 잉글랜드",
+      "thesis": "수도권과 비수도권 · 서울 광진구 중곡동 · 강원 설악산 희운각~대청봉 · 멕시코 멕시코시티",
       "symposium": "DAY 31 · 철학의 위안",
       "unit": "Bartlett PG24 · commons",
       "screen": "Print · Ōhashi Atake no yūdachi / Sudden Shower over Shin-Ōhashi Bridge and Atake (1857)"
     },
     "vocab": [
-      "pipeline",
-      "viability",
-      "procurement",
-      "extractive",
-      "ring-fence",
-      "compulsory purchase",
-      "surplus",
-      "regularise",
-      "amnesty",
+      "stagnation",
+      "premium",
+      "transformative",
+      "BIM model",
+      "pile dwelling",
+      "labyrinth",
+      "tenancy",
+      "rent cap",
+      "break trail",
+      "debris flow",
       "late antiquity",
       "prosimetrum",
       "providence",
