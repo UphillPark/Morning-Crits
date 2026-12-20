@@ -3787,5 +3787,111 @@
    "If A draws rain as soft blur, add 'every raindrop a straight ruled line'",
    "If B1 imports a river and bridge, keep 'quarry gorge' and drop 'stair'"
   ]
+ },
+ {
+  "date": "2026-12-21",
+  "issue": 38,
+  "work": "The Nave and Choir of the Mariakerk in Utrecht (1641)",
+  "medium": "Painting",
+  "combo": 2,
+  "combo_swap": null,
+  "model": "gemini-3.1-flash-lite-image",
+  "reference": true,
+  "ban": [
+   "saenredam",
+   "pieter saenredam",
+   "pieter jansz",
+   "jansz",
+   "mariakerk",
+   "maria church",
+   "mariae kerck",
+   "st mary's",
+   "st. mary's",
+   "utrecht",
+   "uijttrecht",
+   "nave and choir",
+   "dutch golden age",
+   "golden age",
+   "haarlem",
+   "assendelft",
+   "huygens",
+   "pieter post",
+   "scorel"
+  ],
+  "keywords": [
+   "pale limestone nave",
+   "raking daylight",
+   "tiny distant figures"
+  ],
+  "applied": [
+   "Kept 'no text, no signature, no seal' on all three",
+   "Added a period-surface cue ('aged varnish') to A so it does not read as a modern render, following the 12-14/12-16 advice",
+   "Reference frame taken from the Rijksmuseum open-access IIIF image of SK-A-851; not stored in the repo"
+  ],
+  "images": [
+   {
+    "slot": "a",
+    "kind": "Reproduction",
+    "status": "quota",
+    "words": 77,
+    "prompt": "Oil on panel, portrait. Pale limestone nave, raking daylight, tiny distant figures. A seventeenth-century northern Protestant church seen from a side aisle, eye level: round arcades with a gallery balustrade, massive piers wrapped in gold-and-red painted bands, a deep vaulted choir receding to tall lancet windows behind a dark wooden screen. Grey floor of worn tomb slabs, two small dogs, a few cloaked visitors. Even cream-grey light, crisp edges, aged varnish. no text, no signature, no seal",
+    "avoided": [
+     [
+      "Dutch Golden Age",
+      "seventeenth-century northern"
+     ],
+     [
+      "Mariakerk",
+      "Protestant church"
+     ]
+    ],
+    "metrics": null,
+    "scores": {},
+    "avg": null,
+    "drive_url": null,
+    "usage": null,
+    "detail": "first call (slot a) returned quota; not retried, b1/b2 not sent"
+   },
+   {
+    "slot": "b1",
+    "kind": "Photograph",
+    "status": "quota",
+    "words": 49,
+    "prompt": "Architectural photograph of a disused waterworks hall: a pale limestone nave of slender iron columns, raking daylight from one high clerestory, tiny distant figures at the far end. Cream-grey palette, a single ochre-red painted column band, worn stone floor, eye-level view, large-format stillness. no text, no signature, no seal",
+    "avoided": [],
+    "metrics": null,
+    "scores": {},
+    "avg": null,
+    "drive_url": null,
+    "usage": null,
+    "detail": "first call (slot a) returned quota; not retried, b1/b2 not sent"
+   },
+   {
+    "slot": "b2",
+    "kind": "Object / Diagram",
+    "status": "quota",
+    "words": 50,
+    "prompt": "Sectioned plaster-and-card architectural model of a public library, photographed as an object: a pale limestone nave of stacked vaults cut open, raking daylight from one side, tiny distant figures as scale pins. Cream and warm grey, one gold-leaf panel, plain grey backdrop, soft shadow. no text, no signature, no seal",
+    "avoided": [],
+    "metrics": null,
+    "scores": {},
+    "avg": null,
+    "drive_url": null,
+    "usage": null,
+    "detail": "first call (slot a) returned quota; not retried, b1/b2 not sent"
+   }
+  ],
+  "worked": [
+   "No images to judge; prompts word-counted and ban-checked only"
+  ],
+  "mismatch": [
+   "The first call (A) returned quota, so none of the three images exists; ninth issue in a row since 2026-11-23",
+   "A still lists placement (arcade, piers, choir, screen); expect a Prompt-axis deduction for listing if it runs"
+  ],
+  "next": [
+   "Once credit is restored, run these three prompts unchanged first, A against the Rijksmuseum reference at 3:4",
+   "If A shows a visible sunbeam, replace 'raking daylight' in the body with 'shadowless, evenly diffused daylight' and keep the keyword only once",
+   "If B1 turns into a glossy brochure render, add 'matte, overcast, unpeopled except the far figures'"
+  ]
  }
 ]
