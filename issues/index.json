@@ -1,5 +1,77 @@
 [
   {
+    "date": "2026-12-21",
+    "issue": 38,
+    "edition": "weekday",
+    "headline": "“Experience is a currency”: an architect and lecturer proposes job shadowing as the missing first rung for graduates locked out of practice — and warns that it must never turn into unpaid work",
+    "crit": "If experience is the currency that buys a first job, who is allowed to mint it? Is watching a design review a form of education the school should own, or a form of labour the office should pay for, and where exactly is the line between them?",
+    "thesis": [
+      "7m의 계단이 공모 대상이 된다: 서울시가 고지대 급경사 계단과 보행로에 엘리베이터 등을 놓을 3단계 대상지 10곳을 시민에게서 찾는다",
+      "배가 눈에 닿는 동물의 겨울: 2m 가까운 조기 폭설 속에서, 785마리가 폐사 신고됐던 2년 전 산양 떼죽음의 기억이 다시 떠오른다",
+      "공원을 돌보는 사람의 절반은 60세 이상이다: 공공부문 기간제 근로자 조사에서 고령층은 산림·녹지·공원관리원과 환경미화원에 몰려 있었다",
+      "집이 추우면 집세를 올릴 수 없다: 브뤼셀이 에너지 등급 F·G 주택의 물가연동 임대료 인상을 막고, 개보수를 의무화한다",
+      "뼈만 남았더라도 데려가겠다: 인도 탄광 폭발의 사망자가 늘어난 가운데, 가족들은 갱도 입구 대피소를 떠나지 않고 운영사는 민간 업체와의 계약을 끊겠다고 했다"
+    ],
+    "seeds": [
+      {
+        "seed": "7미터의 방 — 계단을 대신하는 엘리베이터 옆에 계단참의 쉼을 되살린 구릉지 동네의 작은 공공 공간",
+        "issue": "서울오르락"
+      },
+      {
+        "seed": "겨울 능선의 통로 — 눈이 쌓인 동안만 열리는 산양의 이동로와 사람의 탐방로가 갈라지는 지점의 단면",
+        "issue": "백두대간 산양 폭설"
+      },
+      {
+        "seed": "공원 관리자의 방 — 기간제 노동자의 창고·탈의·쉼터를 공원 관리동에 드러낸 평면",
+        "issue": "공공부문 기간제 60세 이상"
+      },
+      {
+        "seed": "등급이 정하는 집세 — 에너지 등급과 임대료와 개보수 단계를 한 채의 단면에 겹친 도면",
+        "issue": "브뤼셀 F·G 등급 규칙"
+      }
+    ],
+    "symposium_day": 32,
+    "unit": "Dip15",
+    "unit_concept": "affinity",
+    "screen_work": "The Nave and Choir of the Mariakerk in Utrecht (1641)",
+    "screen_medium": "Painting",
+    "chips": {
+      "thesis": "서울 구릉지 · 강원 백두대간 인제 · 전국 공공부문 · 벨기에 브뤼셀",
+      "symposium": "DAY 32 · 빛의 위계",
+      "unit": "AA Dip15 · affinity",
+      "screen": "Painting · The Nave and Choir of the Mariakerk in Utrecht (1641)"
+    },
+    "vocab": [
+      "catch-22",
+      "de facto",
+      "job shadowing",
+      "feasibility",
+      "brownfield site",
+      "load-bearing facade",
+      "vertical circulation",
+      "wildlife corridor",
+      "fixed-term",
+      "indexation",
+      "pseudepigraphy",
+      "mediation",
+      "illumination",
+      "provisional",
+      "affinity",
+      "adjacency",
+      "juxtaposition",
+      "taxonomy",
+      "projection",
+      "operative",
+      "nave",
+      "staffage",
+      "brocade",
+      "dwarf",
+      "reconsidered"
+    ],
+    "url": "https://uphillpark.github.io/Morning-Crits/issues/2026-12-21.html",
+    "slug": "2026-12-21"
+  },
+  {
     "date": "2026-12-18",
     "issue": 37,
     "edition": "weekday",
