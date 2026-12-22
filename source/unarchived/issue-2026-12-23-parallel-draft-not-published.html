@@ -1,0 +1,1443 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Morning Crit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,500;1,6..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@600;900&display=swap">
+<style>
+/* Layout: a drawing sheet. Title block masthead, lead + crit column, two-column story grid, calendar strip, reading map table. Redline = tutor's pen. */
+:root {
+  --paper: #F2F3EF;
+  --sheet: #F8F9F6;
+  --ink: #1B1F23;
+  --muted: #5A6168;
+  --rule: #C6CBC3;
+  --grid: rgba(31, 78, 121, 0.06);
+  --red: #C2331D;
+  --blue: #1F4E79;
+  --tint: #E6E9E2;
+  --f-mast: "Bodoni Moda", "Didot", "Times New Roman", serif;
+  --f-head: "Noto Serif KR", "Apple SD Gothic Neo", serif;
+  --f-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #111417; --sheet: #161A1E; --ink: #E3E6E0; --muted: #9AA2A9; --rule: #2D3439;
+    --grid: rgba(138, 184, 230, 0.05); --red: #FF7C66; --blue: #8DB9E6; --tint: #1C2126;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #111417; --sheet: #161A1E; --ink: #E3E6E0; --muted: #9AA2A9; --rule: #2D3439;
+  --grid: rgba(138, 184, 230, 0.05); --red: #FF7C66; --blue: #8DB9E6; --tint: #1C2126;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 15.5px;
+  line-height: 1.75;
+  padding-inline: 16px;
+  padding-block: 28px 64px;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.sheet {
+  max-width: 1120px;
+  margin-inline: auto;
+  background: var(--sheet);
+  border: 1.5px solid var(--ink);
+  padding: clamp(16px, 3vw, 36px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+}
+.sheet > * { min-width: 0; }
+a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+
+/* ── Masthead as title block ── */
+.mast {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  border-bottom: 3px double var(--ink);
+  padding-bottom: 18px;
+  gap: 20px;
+  align-items: end;
+}
+.mast h1 {
+  font-family: var(--f-mast);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(48px, 9vw, 104px);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+.mast .sub {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.tblock {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, auto));
+  border: 1px solid var(--ink);
+  font-family: var(--f-mono);
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+.tblock div { padding: 6px 10px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.tblock div:nth-child(2n) { border-right: 0; }
+.tblock div:nth-last-child(-n+2) { border-bottom: 0; }
+.tblock b { display: block; font-weight: 400; color: var(--muted); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
+.mast > * { min-width: 0; }
+@media (max-width: 720px) { .mast { grid-template-columns: minmax(0, 1fr); } .tblock { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ── Section labels ── */
+.label {
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.label::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+.label .tag { color: var(--ink); }
+
+/* ── Lead ── */
+.lead { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 36px; }
+.lead h2 { font-family: var(--f-head); font-weight: 900; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.3; }
+.lead .deck { font-size: 17px; margin-top: 14px; max-width: 62ch; }
+.lead .body { margin-top: 14px; max-width: 65ch; display: grid; gap: 12px; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 22px; border-block: 1px solid var(--ink); }
+.stats div { padding: 12px 12px 12px 0; }
+.stats div + div { padding-left: 12px; border-left: 1px solid var(--rule); }
+.stats strong { display: block; font-family: var(--f-mono); font-size: 26px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stats span { font-size: 12.5px; color: var(--muted); line-height: 1.5; display: block; }
+.side { display: grid; gap: 22px; align-content: start; min-width: 0; }
+@media (max-width: 820px) { .lead { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .stats { grid-template-columns: 1fr; } .stats div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); } }
+
+/* ── Crit (redline) ── */
+.crit {
+  border: 1.5px dashed var(--red);
+  padding: 12px 14px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  margin-top: 14px;
+}
+.crit .k { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.14em; color: var(--red); display: block; margin-bottom: 4px; }
+.crit.big { margin-top: 0; padding: 18px; }
+.crit.big p { font-family: var(--f-head); font-weight: 600; font-size: 19px; line-height: 1.55; }
+.crit.big ol { margin: 12px 0 0; padding-left: 20px; font-size: 14px; display: grid; gap: 6px; }
+
+/* ── Stories grid ── */
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 40px; }
+@media (max-width: 820px) { .grid2 { grid-template-columns: 1fr; } }
+.story { min-width: 0; border-top: 1.5px solid var(--ink); padding-top: 14px; }
+.kicker { font-family: var(--f-mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); margin-bottom: 6px; }
+.story h3 { font-family: var(--f-head); font-weight: 600; font-size: 21px; line-height: 1.42; margin-bottom: 10px; }
+.story p + p { margin-top: 10px; }
+.src { font-family: var(--f-mono); font-size: 12px; color: var(--muted); margin-top: 12px; line-height: 1.6; }
+.src a { color: var(--blue); }
+
+/* ── Briefs ── */
+.briefs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+.briefs li { padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 14.5px; line-height: 1.6; min-width: 0; }
+.briefs li b { font-weight: 600; }
+.briefs .src { margin-top: 2px; }
+@media (max-width: 720px) { .briefs { grid-template-columns: 1fr; } }
+
+/* ── Calendar ── */
+.cal { list-style: none; margin: 0; padding: 0; display: grid; }
+.cal li { display: grid; grid-template-columns: 92px 64px minmax(0, 1fr); gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.cal .d { font-family: var(--f-mono); font-size: 13px; font-variant-numeric: tabular-nums; }
+.cal .dd { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.cal .dd.soon { color: var(--red); font-weight: 500; }
+.cal .t { font-size: 14.5px; line-height: 1.6; }
+.cal .t small { display: block; color: var(--muted); font-size: 12.5px; }
+@media (max-width: 480px) { .cal li { grid-template-columns: 78px minmax(0, 1fr); } .cal .dd { grid-column: 1; grid-row: 2; } .cal .t { grid-column: 2; grid-row: 1 / span 2; } }
+
+/* ── Reading map ── */
+.mapintro { max-width: 70ch; margin-bottom: 18px; color: var(--muted); font-size: 14.5px; }
+.tablewrap { overflow-x: auto; border-top: 1.5px solid var(--ink); }
+table { width: 100%; border-collapse: collapse; min-width: 760px; font-size: 14px; line-height: 1.55; }
+th { text-align: left; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 400; padding: 10px 12px 8px 0; border-bottom: 1px solid var(--ink); }
+td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td:first-child { font-weight: 600; white-space: nowrap; }
+td.m { font-family: var(--f-mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+tr.group td { padding-top: 22px; font-family: var(--f-mono); font-weight: 400; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); border-bottom: 1px solid var(--ink); }
+.pill { display: inline-block; font-family: var(--f-mono); font-size: 10.5px; padding: 1px 6px; border: 1px solid currentColor; border-radius: 2px; letter-spacing: 0.04em; }
+.pill.free { color: var(--blue); }
+.pill.pay { color: var(--red); }
+.pill.part { color: var(--muted); }
+
+/* ── Routine ── */
+.routine { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--ink); }
+.routine div { padding: 16px; min-width: 0; }
+.routine div + div { border-left: 1px solid var(--ink); }
+.routine .mono { font-size: 12px; color: var(--red); display: block; margin-bottom: 6px; letter-spacing: 0.06em; }
+.routine p { font-size: 14px; line-height: 1.65; }
+@media (max-width: 720px) { .routine { grid-template-columns: 1fr; } .routine div + div { border-left: 0; border-top: 1px solid var(--ink); } }
+
+footer { border-top: 3px double var(--ink); padding-top: 14px; font-size: 12.5px; color: var(--muted); display: grid; gap: 6px; }
+
+/* ── Sheet tabs (page switch) ── */
+.tabs { max-width: 1120px; margin-inline: auto; display: flex; gap: 0; flex-wrap: wrap; }
+.tabs a {
+  font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.06em; text-decoration: none;
+  color: var(--muted); background: var(--tint);
+  border: 1.5px solid var(--ink); border-bottom: 0; padding: 8px 14px 7px;
+  margin-right: -1.5px; display: flex; gap: 10px; align-items: baseline;
+}
+.tabs a b { font-family: var(--f-head); font-weight: 600; font-size: 14px; letter-spacing: 0; color: inherit; }
+.tabs a[aria-current="page"] { background: var(--sheet); color: var(--ink); position: relative; top: 1.5px; }
+.tabs a:hover { color: var(--ink); }
+
+/* ── Thesis Desk ── */
+.method { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--ink); }
+.method div { padding: 14px 16px; min-width: 0; }
+.method div + div { border-left: 1px solid var(--ink); }
+.method .mono { display: block; font-size: 11.5px; color: var(--red); letter-spacing: 0.08em; margin-bottom: 4px; }
+.method strong { font-family: var(--f-head); font-weight: 600; font-size: 17px; display: block; }
+.method p { font-size: 13.5px; line-height: 1.6; color: var(--muted); margin-top: 4px; }
+@media (max-width: 760px) { .method { grid-template-columns: repeat(2, minmax(0, 1fr)); } .method div:nth-child(3) { border-left: 0; } .method div:nth-child(n+3) { border-top: 1px solid var(--ink); } }
+@media (max-width: 420px) { .method { grid-template-columns: 1fr; } .method div + div { border-left: 0; border-top: 1px solid var(--ink); } }
+
+.issues { display: grid; gap: 44px; }
+.issue { border-top: 1.5px solid var(--ink); padding-top: 16px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px 40px; }
+.issue > header { grid-column: 1 / -1; display: grid; gap: 8px; }
+.issue .meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-family: var(--f-mono); font-size: 11.5px; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
+.issue .region { color: var(--red); border: 1px solid currentColor; padding: 0 6px; border-radius: 2px; }
+.issue h3 { font-family: var(--f-head); font-weight: 900; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.35; }
+.facts { min-width: 0; display: grid; gap: 10px; align-content: start; }
+.facts .figs { display: flex; flex-wrap: wrap; gap: 0; border-block: 1px solid var(--ink); }
+.facts .figs div { padding: 8px 14px 8px 0; margin-right: 14px; border-right: 1px solid var(--rule); min-width: 0; }
+.facts .figs div:last-child { border-right: 0; margin-right: 0; }
+.facts .figs strong { display: block; font-family: var(--f-mono); font-weight: 500; font-size: 20px; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.facts .figs span { font-size: 12px; color: var(--muted); line-height: 1.4; display: block; }
+.translate { min-width: 0; margin: 0; display: grid; grid-template-columns: 76px minmax(0, 1fr); border-top: 1px solid var(--rule); align-content: start; }
+.translate dt, .translate dd { padding: 9px 0; border-bottom: 1px solid var(--rule); margin: 0; }
+.translate dt { font-family: var(--f-mono); font-size: 11.5px; letter-spacing: 0.06em; color: var(--muted); padding-top: 12px; }
+.translate dd { font-size: 14.5px; line-height: 1.65; }
+.issue .crit { grid-column: 1 / -1; margin-top: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; }
+.issue .crit .q { font-family: var(--f-head); font-weight: 600; font-size: 18px; line-height: 1.5; }
+.issue .crit .en { font-family: var(--f-mast); font-style: italic; font-size: 16px; color: var(--muted); }
+@media (max-width: 820px) { .issue { grid-template-columns: 1fr; } }
+
+/* scale bar: which scales an issue spans */
+.scale { display: inline-grid; grid-template-columns: repeat(5, auto); border: 1px solid var(--ink); font-family: var(--f-mono); font-size: 10.5px; letter-spacing: 0.02em; text-transform: none; }
+.scale span { padding: 1px 7px; color: var(--muted); }
+.scale span + span { border-left: 1px solid var(--ink); }
+.scale span.on { background: var(--ink); color: var(--sheet); }
+
+.pairs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--ink); }
+.pairs article { padding: 18px; min-width: 0; display: grid; gap: 8px; align-content: start; }
+.pairs article + article { border-left: 1px solid var(--ink); }
+.pairs .x { font-family: var(--f-mono); font-size: 11.5px; color: var(--red); letter-spacing: 0.04em; }
+.pairs h3 { font-family: var(--f-head); font-weight: 600; font-size: 19px; line-height: 1.45; }
+.pairs p { font-size: 14px; line-height: 1.65; }
+@media (max-width: 820px) { .pairs { grid-template-columns: 1fr; } .pairs article + article { border-left: 0; border-top: 1px solid var(--ink); } }
+
+.board td:first-child { font-family: var(--f-mono); font-weight: 400; font-size: 12px; color: var(--muted); }
+.board td.seed { font-weight: 600; white-space: normal; }
+.board table { min-width: 680px; }
+/* ── Word box (bottom of every sheet) ── */
+.vocab { border: 1px solid var(--ink); background: var(--tint); padding: 14px 16px 6px; }
+.vocab .k { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.14em; color: var(--blue); display: block; margin-bottom: 6px; }
+.vocab ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+.vocab li { padding: 9px 0; border-top: 1px solid var(--rule); font-size: 14px; line-height: 1.55; min-width: 0; }
+.vocab li::before { float: right; margin-left: 8px; font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.06em; padding: 0 5px; border: 1px solid currentColor; border-radius: 2px; }
+.vocab li[data-kind="ielts"]::before { content: "IELTS 7.0"; color: var(--muted); }
+.vocab li[data-kind="crit"]::before { content: "AA CRIT"; color: var(--red); }
+.vocab .term { font-family: var(--f-mast); font-style: italic; font-weight: 700; font-size: 18px; }
+.vocab .pos { font-family: var(--f-mono); font-size: 11px; color: var(--muted); }
+.vocab .ko { display: block; }
+.vocab .ex { display: block; font-size: 13px; color: var(--muted); font-style: italic; }
+@media (max-width: 720px) { .vocab ul { grid-template-columns: minmax(0, 1fr); } }
+
+/* ── Shared: lecture head, key chips, plates ── */
+.lec-head h2 { font-family: var(--f-head); font-weight: 900; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.3; }
+.lec-head .deck { font-size: 17px; margin-top: 14px; max-width: 64ch; }
+.lec-head .credits { font-family: var(--f-mono); font-size: 12.5px; color: var(--muted); margin-top: 10px; line-height: 1.6; }
+.keys { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.keys li { font-family: var(--f-mono); font-size: 12px; border: 1px solid var(--ink); padding: 2px 8px; line-height: 1.6; }
+.keys li i { font-style: normal; color: var(--muted); }
+.recap { border-left: 3px solid var(--blue); padding: 2px 0 2px 14px; color: var(--muted); font-size: 14.5px; max-width: 72ch; display: grid; gap: 8px; }
+.plates { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; }
+.plate { margin: 0; border: 1px solid var(--ink); background: var(--tint); min-width: 0; }
+.plate img { display: block; width: 100%; max-height: 520px; object-fit: contain; }
+.plate figcaption { font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); padding: 8px 12px; border-top: 1px solid var(--ink); line-height: 1.55; }
+.plate.noimg img { display: none; }
+.plate.noimg figcaption { border-top: 0; }
+.qs { margin: 0; padding-left: 22px; display: grid; gap: 8px; font-size: 15px; max-width: 72ch; }
+.next { font-family: var(--f-mono); font-size: 13px; border-top: 1px dashed var(--rule); padding-top: 10px; }
+.closed { border: 1.5px dashed var(--rule); padding: 28px; text-align: center; color: var(--muted); }
+
+/* ── Daily Symposium ── */
+.dual { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 40px; }
+.dual > article { min-width: 0; border-top: 1.5px solid var(--ink); padding-top: 14px; display: grid; gap: 12px; align-content: start; }
+.dual h3 { font-family: var(--f-head); font-weight: 600; font-size: 21px; line-height: 1.42; }
+.dual h4 { font-family: var(--f-mono); font-weight: 500; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); margin: 6px 0 0; }
+@media (max-width: 820px) { .dual { grid-template-columns: minmax(0, 1fr); } }
+dl.terms { margin: 0; display: grid; grid-template-columns: minmax(0, 13em) minmax(0, 1fr); border-top: 1px solid var(--rule); }
+dl.terms dt, dl.terms dd { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--rule); font-size: 14.5px; line-height: 1.6; }
+dl.terms dt { font-weight: 600; padding-right: 14px; }
+@media (max-width: 560px) { dl.terms { grid-template-columns: minmax(0, 1fr); } dl.terms dt { border-bottom: 0; padding-bottom: 0; } }
+
+/* ── Unit Brief ── */
+.essay { max-width: 72ch; display: grid; gap: 14px; font-size: 16px; line-height: 1.8; }
+.essay h3 { font-family: var(--f-head); font-weight: 600; font-size: 21px; line-height: 1.4; margin-top: 12px; }
+blockquote.brief { margin: 0; border-left: 3px solid var(--red); padding: 4px 0 4px 16px; font-family: var(--f-mast); font-style: italic; font-size: 19px; line-height: 1.5; max-width: 64ch; }
+blockquote.brief cite { display: block; font-family: var(--f-mono); font-style: normal; font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+
+/* ── Mood Screen ── */
+.observe { list-style: none; counter-reset: obs; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--ink); }
+.observe li { padding: 16px; min-width: 0; counter-increment: obs; }
+.observe li + li { border-left: 1px solid var(--ink); }
+.observe .cat { font-family: var(--f-mono); font-size: 11.5px; color: var(--red); letter-spacing: 0.08em; display: block; margin-bottom: 4px; text-transform: uppercase; }
+.observe .cat::before { content: counter(obs) " · "; }
+.observe strong { font-family: var(--f-head); font-weight: 600; font-size: 17px; display: block; line-height: 1.45; }
+.observe p { font-size: 14px; line-height: 1.65; margin-top: 6px; }
+@media (max-width: 820px) { .observe { grid-template-columns: minmax(0, 1fr); } .observe li + li { border-left: 0; border-top: 1px solid var(--ink); } }
+.framebox { border: 1.5px dashed var(--blue); padding: 14px 16px; display: grid; gap: 8px; }
+.framebox .k { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.14em; color: var(--blue); }
+.prompt { font-family: var(--f-mono); font-size: 12.5px; line-height: 1.6; background: var(--tint); padding: 10px 12px; border: 1px solid var(--rule); white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+.prompt ins { text-decoration: none; color: var(--blue); border-bottom: 1px solid var(--blue); }
+.prompt del { color: var(--red); opacity: 0.8; }
+
+/* ── Mood Screen generative test: frame / A | B1 | B2 / prompts / scores ── */
+.gentest { display: grid; gap: 16px; }
+.gen-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.gen-row > * { min-width: 0; }
+.gen { margin: 0; border: 1px solid var(--ink); background: var(--tint); display: flex; flex-direction: column; }
+.gen img { display: block; width: 100%; height: auto; }
+.gen figcaption { font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); padding: 8px 12px; border-top: 1px solid var(--ink); line-height: 1.55; }
+.gen figcaption b { color: var(--ink); font-weight: 500; }
+.gen .gfail { flex: 1; min-height: 180px; display: grid; place-items: center; padding: 16px; text-align: center; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; color: var(--red); }
+.gen.noimg figcaption { border-top: 1px dashed var(--rule); }
+.gscore { margin: 0; padding: 6px 12px 10px; font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); }
+.gscore b { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.gprompt { display: grid; gap: 6px; align-content: start; }
+.gprompt .k { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--blue); text-transform: uppercase; }
+.gprompt .avoid { margin: 0; font-family: var(--f-mono); font-size: 11px; color: var(--muted); }
+.carry { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 2px 10px; font-size: 13px; }
+.carry dt { color: var(--muted); }
+.carry dt::after { content: " →"; }
+.carry dd { margin: 0; }
+.gnotes { border-top: 1px solid var(--rule); padding-top: 12px; display: grid; gap: 14px; }
+.gnotes .tablewrap { overflow-x: auto; }
+.gscores { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+.gscores th, .gscores td { border-bottom: 1px solid var(--rule); padding: 7px 9px; text-align: right; white-space: nowrap; }
+.gscores th:first-child, .gscores td:first-child { text-align: left; white-space: normal; }
+.gscores th { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 400; }
+.gfeed { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.gfeed > div { min-width: 0; }
+.gfeed h4 { margin: 0 0 6px; font-size: 14px; }
+.gfeed ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: 13.5px; }
+.gfeed .mismatch h4 { color: var(--red); }
+.gfeed .fixes h4 { color: var(--blue); }
+.gnote { margin: 0; font-family: var(--f-mono); font-size: 11px; color: var(--muted); }
+@media (max-width: 820px) { .gen-row, .gfeed { grid-template-columns: minmax(0, 1fr); } }
+
+/* ── Word Desk / review ── */
+.words td:first-child { font-family: var(--f-mast); font-style: italic; font-size: 16px; }
+.words td.kind { font-family: var(--f-mono); font-size: 11px; white-space: nowrap; }
+.words td.kind.crit { color: var(--red); }
+.words table { min-width: 640px; }
+@media (max-width: 640px) { .words table { min-width: 0; } .words th:nth-child(2), .words td:nth-child(2), .words th:nth-child(5), .words td:nth-child(5) { display: none; } }
+.quiz { margin: 0; padding-left: 22px; display: grid; gap: 14px; }
+.quiz details { margin-top: 4px; font-size: 14px; color: var(--muted); }
+.quiz summary { cursor: pointer; font-family: var(--f-mono); font-size: 12px; color: var(--blue); }
+@media (max-width: 560px) { .tabs a { padding: 7px 10px 6px; } .tabs a .n { display: none; } }
+/* ── Side rails: left = past issues of this sheet, right = this sheet's tools ── */
+.sheet { position: relative; }
+.rail { display: grid; gap: 14px; align-content: start; order: 1; border-top: 3px double var(--ink); padding-top: 14px; }
+.rail-in { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.sheet > footer { order: 2; }
+.rbox { min-width: 0; }
+.rbox details > summary { cursor: pointer; list-style: none; margin-bottom: 10px; }
+.rbox details > summary::-webkit-details-marker { display: none; }
+.rbox details > summary::before { content: "+"; font-family: var(--f-mono); color: var(--red); width: 1em; }
+.rbox details[open] > summary::before { content: "−"; }
+.rbox details:not([open]) > summary { margin-bottom: 0; }
+.rlist { list-style: none; margin: 0; padding: 0; display: grid; }
+.rlist li { padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: 13px; line-height: 1.5; min-width: 0; }
+.rlist .d { display: block; font-family: var(--f-mono); font-size: 11px; color: var(--muted); }
+.rlist a { color: var(--ink); text-decoration: none; }
+.rlist a:hover { color: var(--blue); text-decoration: underline; }
+.rlist .sub { display: block; color: var(--muted); font-size: 12px; }
+.rmore { font-family: var(--f-mono); font-size: 11.5px; margin-top: 8px; display: inline-block; }
+.rnote { font-size: 13px; color: var(--muted); }
+.seeds { list-style: none; margin: 0; padding: 0; display: grid; }
+.seeds li { padding: 8px 0; border-bottom: 1px solid var(--rule); font-size: 13.5px; line-height: 1.5; }
+.seeds .seed { display: block; font-weight: 600; }
+.seeds .link { display: block; font-family: var(--f-mono); font-size: 11px; color: var(--red); margin-top: 2px; }
+.bar { height: 6px; background: var(--tint); border: 1px solid var(--ink); margin: 6px 0 2px; }
+.bar i { display: block; height: 100%; background: var(--ink); }
+.cal-next { display: none; }
+@media (max-width: 1439px) {
+  .cal-next { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; border: 1px solid var(--ink); padding: 8px 12px; font-size: 13.5px; text-decoration: none; color: var(--ink); }
+  .cal-next .k { font-family: var(--f-mono); font-size: 11px; color: var(--red); letter-spacing: 0.08em; }
+  .cal-next .dd { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+}
+@media (min-width: 1440px) {
+  .sheet, .tabs { max-width: min(1000px, calc(100vw - 600px)); }
+  .rail { position: absolute; top: -1.5px; bottom: 0; width: 250px; border-top: 0; padding-top: 0; display: block; }
+  .rail-left { right: calc(100% + 24px); }
+  .rail-right { left: calc(100% + 24px); }
+  .rail-in { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; padding-right: 4px; scrollbar-width: thin; }
+  .rail .label { font-size: 11px; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+  .rail .cal li { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; padding: 8px 0; }
+  .rail .cal .d { font-size: 11.5px; }
+  .rail .cal .t { grid-column: 1 / -1; font-size: 13px; }
+  .rail .mapintro { font-size: 12.5px; margin-bottom: 10px; }
+  .rail table { min-width: 0; font-size: 12.5px; }
+  .rail th:nth-child(2), .rail td:nth-child(2), .rail th:nth-child(5), .rail td:nth-child(5) { display: none; }
+  .rail td:first-child { white-space: normal; }
+  .rail .routine, .rail .method { grid-template-columns: minmax(0, 1fr); }
+  .rail .routine div + div, .rail .method div + div { border-left: 0; border-top: 1px solid var(--ink); }
+  .rail .method div:nth-child(3) { border-left: 0; }
+  .rail .routine div, .rail .method div { padding: 10px 12px; }
+}
+/* ── Save as PDF (print): every sheet on its own A4 portrait page ── */
+.tabs .print-btn { margin-left: auto; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.06em; color: var(--ink); background: var(--sheet); border: 1.5px solid var(--ink); border-bottom: 0; padding: 8px 14px 7px; cursor: pointer; }
+.tabs .print-btn:hover { color: var(--red); }
+.tabs .print-btn:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+@page { size: A4 portrait; margin: 12mm 12mm 14mm; }
+@media print {
+  :root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
+    --paper: #fff !important; --sheet: #fff !important; --ink: #1B1F23 !important; --muted: #5A6168 !important;
+    --rule: #C6CBC3 !important; --grid: transparent !important; --red: #C2331D !important; --blue: #1F4E79 !important; --tint: #F1F2EE !important;
+    color-scheme: light;
+  }
+  html, body { background: #fff !important; }
+  body { padding: 0; font-size: 8.6pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tabs, .print-btn, .rail, .cal-next { display: none !important; }
+  main.sheet[hidden] { display: grid !important; }
+  .sheet { max-width: none; border: 0; padding: 0; gap: 12px; break-before: page; }
+  main.sheet:first-of-type { break-before: auto; }
+  .mast { padding-bottom: 8px; gap: 12px; }
+  .mast h1 { font-size: 34pt; }
+  .mast .sub { font-size: 8pt; margin-top: 4px; }
+  .tblock { font-size: 7.5pt; }
+  .label { margin-bottom: 8px; font-size: 7.5pt; }
+  .lead { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) !important; gap: 16px; }
+  .grid2, .dual { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 14px 18px; }
+  .issue { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) !important; gap: 8px 18px; padding-top: 8px; }
+  .issues { gap: 16px; }
+  .briefs { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 0 18px; }
+  .observe { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .observe li + li { border-left: 1px solid var(--ink) !important; border-top: 0 !important; }
+  .pairs { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .pairs article + article { border-left: 1px solid var(--ink) !important; border-top: 0 !important; }
+  .vocab ul { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .lead h2, .lec-head h2 { font-size: 17pt; }
+  .lead .deck, .lec-head .deck { font-size: 9.5pt; }
+  .story h3, .dual h3, .issue h3 { font-size: 11.5pt; }
+  .crit.big p { font-size: 11pt; }
+  .stats strong { font-size: 14pt; }
+  .facts .figs strong { font-size: 12pt; }
+  .essay { font-size: 9pt; line-height: 1.55; max-width: none; columns: 2; column-gap: 18px; display: block; }
+  .essay > * { margin-bottom: 8px; break-inside: avoid-column; }
+  .vocab .term { font-size: 11pt; }
+  .story p + p { margin-top: 6px; }
+  .crit, .plate, .vocab li, .observe li, .briefs li, .cal li, tr, figure, .stats, .figs { break-inside: avoid; }
+  .label, h2, h3, h4 { break-after: avoid; }
+  .tablewrap { overflow: visible; }
+  table { min-width: 0 !important; font-size: 8pt; }
+  .plate img { max-height: 70mm; }
+  footer { font-size: 7.5pt; }
+  a { color: inherit; text-decoration: none; }
+  .quiz details > * { display: block; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<nav class="tabs" aria-label="Sheets">
+  <a href="#crit" data-page="crit" aria-current="page"><span class="n">SHEET 1/5</span> <b>Morning Crit</b></a>
+  <a href="#thesis" data-page="thesis"><span class="n">SHEET 2/5</span> <b>Thesis Desk</b></a>
+  <a href="#symposium" data-page="symposium"><span class="n">SHEET 3/5</span> <b>Daily Symposium</b></a>
+  <a href="#unit" data-page="unit"><span class="n">SHEET 4/5</span> <b>Unit Brief</b></a>
+  <a href="#screen" data-page="screen"><span class="n">SHEET 5/5</span> <b>Mood Screen</b></a>
+  <a href="#words" data-page="words"><span class="n">WORDS</span> <b>Word Desk</b></a>
+  <button class="print-btn" type="button" title="모든 면을 A4 세로로 인쇄하거나 PDF로 저장">PDF로 저장</button>
+</nav>
+
+<main class="sheet" id="page-crit">
+
+  <header class="mast">
+    <div>
+      <h1>Morning Crit</h1>
+      <p class="sub">A London architecture daily, read in Seoul — today’s issues, debates and one crit question for anyone preparing for the AA Diploma</p>
+    </div>
+    <div class="tblock" aria-label="Issue information">
+      <div><b>Issue</b>No. 039</div>
+      <div><b>Date</b>2026.12.23 WED</div>
+      <div><b>Desk</b>London close 12/22</div>
+      <div><b>Read</b>Seoul morning</div>
+      <div><b>Scale</b>1 : 1</div>
+      <div><b>Rev</b>A</div>
+    </div>
+  </header>
+
+  <!-- LEAD -->
+  <section aria-labelledby="lead-h">
+    <div class="label"><span class="tag">Front page</span> Competitions · Authorship · Procurement · Labour</div>
+    <div class="lead">
+      <div>
+        <h2 id="lead-h">Win the prize, lose the project? The RIBA rewrites the terms of a Network Rail lighting contest after designers object that the winner would hand over every right and then leave</h2>
+        <p class="deck">The original conditions of After Dark, an ideas competition for small and medium-sized stations, said Network Rail could develop the winning design “without further input of the author(s)”. The revised text states a preference for keeping the winner involved. Critics quoted by the Architects’ Journal say the tone has changed more than the structure.</p>
+        <div class="body">
+          <p>The AJ (21 December) reports that the two-stage contest, run by RIBA Competitions, asked the winner to assign “all existing and future intellectual property rights” to the client and to “irrevocably waive” all moral rights in the design. The lighting designer Rogier van der Heide called the terms “despicable” and said the £25,000 prize “barely covers the cost of preparing a serious competition entry”. Within days the online conditions gained new wording: Network Rail’s “preferred intention is to work collaboratively with the winning designer(s)”, should the proposal be taken forward. Joe Morris of Morris+Company answers that the client still buys the intellectual property “with a stated preference but no commitment to work with the people behind it”.</p>
+          <p>The disagreement is about what a competition is for. William Matthews asks whether the RIBA should run contests at all, or instead set standards on fees and client obligations that would flush out “iniquitous practices”. Russell Curtis of RCKa commends the search for imaginative ideas but suggests a licence fee each time the winning light is used; Gareth Dennis would prefer ordinary procurement. Network Rail replies that this is deliberately an “open ideas” competition, that the prize is “not intended to represent the conclusion of our relationship with the winning designer”, and that it has “listened and acted” on concerns about intellectual property. Students may enter, which makes the small print a question for schools as well as for practices.</p>
+        </div>
+        <div class="stats">
+          <div><strong>£25,000</strong><span>prize for the winning team</span></div>
+          <div><strong>£7,500</strong><span>honorarium for each of up to five shortlisted teams</span></div>
+          <div><strong>24 Feb 2027</strong><span>closing date for proposals (RIBA)</span></div>
+        </div>
+        <p class="src">
+          <a href="https://www.architectsjournal.co.uk/news/riba-changes-terms-of-network-rail-lighting-contest" target="_blank" rel="noopener">Architects’ Journal · 12.21</a> · <a href="https://www.riba.org/explore/competitions/network-rail-challenges-designers-to-rethink-the-journey-after-dark/" target="_blank" rel="noopener">RIBA · competition notice</a> · <a href="https://www.lighting-better-journeys.com" target="_blank" rel="noopener">After Dark · competition page</a> · all three read this morning; the two sums appear in both the AJ and the competition page. That page now also says it is “anticipated that the winning team will be appointed by Network Rail”; the full conditions document was not opened
+        </p>
+      </div>
+      <div class="side">
+        <aside class="crit big">
+          <span class="k">CRIT · Question of the day</span>
+          <p>If a drawing can be bought and its author sent home, what exactly has the client purchased: an image, an instruction, or a judgement that still has to be exercised on site? Which part of your own project could someone else build without you, and which part could they not?</p>
+          <ol>
+            <li>Take one drawing from your portfolio and mark it in two colours: decisions that are fully contained in the sheet, and decisions that would still need you in the room. Redraw the sheet so that one item moves from the second colour to the first.</li>
+            <li>Write a 200-word clause for a student competition that is fair to both sides. State who keeps the copyright, what the client may use, and what happens if the idea is repeated at a hundred stations.</li>
+          </ol>
+        </aside>
+        <aside class="crit" style="margin-top:0">
+          <span class="k">DIPLOMA DESK · This week</span>
+          The AA’s public page, re-checked this morning, shows nothing before the new year; term reopens to the public with <b>MArch Juries 2027</b> on <b>4 January</b>, 10am–8pm, in the AA Lecture Hall and online. For the holiday, use today’s lead as an exercise: After Dark welcomes students and asks first-round entrants for two A3 digital boards, a useful limit for testing whether a portfolio idea survives without explanation. Read the conditions before you decide to submit. Writers may also note the New Architecture Writers 2027 call, open until 18 January.
+          <p class="src"><a href="https://www.aaschool.ac.uk/public" target="_blank" rel="noopener">aaschool.ac.uk/public · checked 12.23</a> · <a href="https://www.architectural-review.com/today/new-architecture-writers-2027-call-for-applications" target="_blank" rel="noopener">The Architectural Review · 12.07 (feed summary only)</a></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISCOURSE / EUROPE -->
+  <section aria-labelledby="disc-h">
+    <div class="label"><span class="tag" id="disc-h">Discourse · Biennale · Europe</span></div>
+    <div class="grid2">
+      <article class="story">
+        <p class="kicker">UK · Housing · Repair and reuse (22 Dec)</p>
+        <h3>“The homes we already have”: a former RIBA president argues that renovation should be funded as infrastructure, not treated as the poor relation of new building</h3>
+        <p>Writing in the Architects’ Journal (22 December), Ben Derbyshire, chair of HTA Design, uses the practice’s award-winning renovation of the Sutton Estate in Chelsea to make a wider case. By the author’s own reckoning the country’s existing homes already hold more floor space than its population needs, though the column concedes that it is “all in the wrong places, in unsuitable condition and inappropriate tenure”. VAT rules discourage alterations, Derbyshire writes, and stamp duty makes it harder for older owners to downsize.</p>
+        <p>The precedents are deliberately ordinary: Housing Action Areas, which let Derbyshire put “sweat equity” into a first home in the 1980s; High Street Heritage Action Zones; and Bologna’s plan for its old town, where conservation was a means of “reappropriation of the city”. If public money can pay to demolish terraces, the column asks, why can Homes England not seed their repair? This is an opinion piece by an architect whose firm does such work, and no one from government or housebuilding replies.</p>
+        <aside class="crit"><span class="k">CRIT</span>A surplus of floor space is a statistic until someone maps where it lies and who controls it. Choose one street with empty flats above shops. Draw the section that shows the unused floors, the missing staircase and the owner’s reason for leaving them empty.</aside>
+        <p class="src"><a href="https://www.architectsjournal.co.uk/news/opinion/could-repair-and-renovation-give-us-all-the-housing-we-need" target="_blank" rel="noopener">Architects’ Journal · Opinion · 12.22</a> · read in full; the floor-space comparison is the author’s own estimate and was not cross-checked, so no figure is given here</p>
+      </article>
+      <article class="story">
+        <p class="kicker">UK · London · Planning and viability (21 Dec)</p>
+        <h3>Tower Hamlets refuses to let CZWG’s consented Isle of Dogs scheme shed most of its affordable homes, saying the cut would undermine “mixed, inclusive and balanced communities”</h3>
+        <p>The Architects’ Journal (21 December) reports that the council’s Strategic Development Committee voted on 15 December against revised plans for the Asda Crossharbour site, a masterplan of 1,972 homes approved in 2021. The new application kept the total but reduced affordable homes from 401 to 72. According to the practice, the change reflected a “significant shift” in the market since the original viability assessment: higher construction costs, lower sales values and harder financing.</p>
+        <p>The officers’ reasoning is the interesting part. The approved scheme was already judged to cause less-than-substantial harm to the setting of Maritime Greenwich and Tower Bridge; without the affordable homes, they said, the public benefit no longer outweighed that harm. The council’s housing director accepted that the cut might make delivery likelier but saw “no certainty” that the amended scheme would be finished either. CZWG was approached for comment.</p>
+        <aside class="crit"><span class="k">CRIT</span>Here a social promise was part of what justified a silhouette. If the promise goes, should the towers go too? Draw the approved skyline from Greenwich and shade each storey according to the public benefit that paid for it.</aside>
+        <p class="src"><a href="https://www.architectsjournal.co.uk/news/czwg-isle-of-dogs-scheme-rejected-following-reduction-in-affordable-homes" target="_blank" rel="noopener">Architects’ Journal · 12.21</a> · read in full; one outlet, so the numbers stay out of the headline</p>
+      </article>
+    </div>
+    <div class="grid2">
+      <article class="story">
+        <p class="kicker">Europe · Spain · Exhibition and practice (22 Dec)</p>
+        <h3>“You have to reclaim your own knowledge”: Anupama Kundoo’s Madrid retrospective puts mock-ups and hand tools where the white models would be</h3>
+        <p>In an interview with Dezeen (22 December), Kundoo says the language of sustainability risks hiding its subject: “the actual issue becomes trivialised behind the jargon”. Building Knowledge, at Museo ICO in Madrid until 24 January, covers 35 years of work and includes a full-scale mock-up of her Wall House in Auroville, with material samples, hand tools and construction models. She used models at 1:5 to resolve details, she says, rather than to present a finished image.</p>
+        <p>Kundoo, who teaches at TU Berlin, is as sceptical of new orthodoxies as of old ones: “we now fetishise straw and earth as building materials, but we do it equally in all places, so we don’t address the real problem”. Her alternative is that “the act of building produces knowledge, just as knowledge produces buildings”. The piece is an interview, so the claims are hers; no critic or occupant of the houses is quoted.</p>
+        <aside class="crit"><span class="k">CRIT</span>A 1:5 model answers questions that a 1:100 model can avoid. Which detail in your project have you not yet dared to build? Make it in the real material this week and pin up the failed version beside the drawing.</aside>
+        <p class="src"><a href="https://www.dezeen.com/2026/12/22/anupama-kundoo-interview-museo-ico-exhibition/" target="_blank" rel="noopener">Dezeen · 12.22</a> · read via Dezeen’s feed text (direct page requests return 403 here)</p>
+      </article>
+      <article class="story">
+        <p class="kicker">Europe · Greece · Industrial reuse (22 Dec)</p>
+        <h3>On Santorini, Kapsimalis Architects turns an abandoned tomato factory into a winery, keeping the chimney and strengthening the stone walls from behind the scenes</h3>
+        <p>Dezeen (22 December) reports that Santo 1911 occupies a 680-square-metre stone-walled factory in the fishing village of Vlichada. Its three volumes were kept and linked by courtyards, paths and ramps. Gaps in the walls were filled with volcanic and grey stone, and the walls were reinforced with a 12- to 15-centimetre layer of gunite, a sprayed cement-and-sand mixture, so that they could carry a new rooftop terrace.</p>
+        <p>The architects say they wanted to preserve the building’s forms “while keeping their visual contrast intact”: austere outside, sculptural and cave-like within. New openings bring in light and frame the coast. The account comes from the designers and does not say what happened to the island’s tomato industry or who worked in the building, which is the history that the chimney now stands for.</p>
+        <aside class="crit"><span class="k">CRIT</span>The wall looks old and works as new. Is hidden reinforcement a courtesy to the ruin or a small deception? Draw one wall section at 1:10 showing stone, gunite and terrace load, then decide which layer the visitor should be allowed to see.</aside>
+        <p class="src"><a href="https://www.dezeen.com/2026/12/22/kapsimalis-architects-santo-1911/" target="_blank" rel="noopener">Dezeen · 12.22</a> · read via Dezeen’s feed text; one outlet</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="brief-h">
+    <div class="label"><span class="tag" id="brief-h">In brief · UK and Europe</span></div>
+    <ul class="briefs">
+      <li><b>Wimbledon survives again.</b> The Court of Appeal dismissed Save Wimbledon Park’s challenge to permission for Allies and Morrison’s expansion, which adds an 8,000-seat show court and 38 grass courts on a former golf course. A separate case, on whether a statutory trust reserves the land for public recreation, is still to be heard on appeal.<p class="src"><a href="https://www.architectsjournal.co.uk/news/allies-and-morrisons-wimbledon-plans-secure-court-of-appeal-win" target="_blank" rel="noopener">Architects’ Journal · 12.22</a></p></li>
+      <li><b>A stadium changes its face.</b> Populous has redesigned its 35,000-seat ground for PAOK in Thessaloniki: a white facade of horizontal bands replaces the black and white zigzag, and the side facing homes takes on a more everyday character. The existing Toumba stadium, in use since 1959, would be demolished first.<p class="src"><a href="https://www.architectsjournal.co.uk/news/populous-reveals-major-redesign-of-proposed-greek-football-stadium" target="_blank" rel="noopener">Architects’ Journal · 12.22</a></p></li>
+      <li><b>“Worth the wait”.</b> The AJ’s architecture editor reviews the London Museum in Smithfield’s General Market, by Stanton Williams, Asif Khan Studio and Julian Harrap Architects, and notes that the larger change is still to come: the remaining meat market is due to close in 2028.<p class="src"><a href="https://www.architectsjournal.co.uk/buildings/worth-the-wait-the-aj-reviews-london-museum" target="_blank" rel="noopener">Architects’ Journal · 12.21</a></p></li>
+      <li><b>Back to the skeleton in Rotterdam.</b> Grand Café Do has opened in the Groot Handelsgebouw, where Brasserie Engels traded from 1952. The interior was stripped to its concrete slabs and columns before new furniture and light sculptures were added.<p class="src"><a href="https://www.dezeen.com/2026/12/21/grand-cafe-do-rotterdam/" target="_blank" rel="noopener">Dezeen · 12.21</a></p></li>
+    </ul>
+</section>
+
+<!-- RIGHT RAIL · tools (calendar is updated daily; map and how-to-read stay) -->
+  <aside class="rail rail-right" aria-label="Sheet tools"><div class="rail-in">
+    <section class="rbox" aria-labelledby="cal-h"><details open>
+      <summary class="label"><span class="tag" id="cal-h">Calendar · London time</span></summary>
+    <ul class="cal">
+      <li><span class="d">12.23 WED</span><span class="dd" data-date="2026-12-23"></span><span class="t">RIBA House of the Year 2026: last two finalists and winner on Grand Designs<small>Clay Rise named fourth finalist (AJ, 12.17)</small></span></li>
+      <li><span class="d">12.23 WED</span><span class="dd" data-date="2026-12-23"></span><span class="t">National Gallery Project Domani consultation closes<small>Kengo Kuma wing; planning application expected next autumn (AJ)</small></span></li>
+      <li><span class="d">2027.01.01</span><span class="dd" data-date="2027-01-01"></span><span class="t">Chris Williamson becomes interim chair of the RIBA Board<small>Succeeding Jack Pringle; the board has not found a permanent chair (AJ, 12.15)</small></span></li>
+      <li><span class="d">2027.01.04</span><span class="dd" data-date="2027-01-04"></span><span class="t">MArch Juries 2027 begin · AA Lecture Hall and online<small>10am–8pm, livestreamed on the AA YouTube channel (AA public page, checked 12.23)</small></span></li>
+      <li><span class="d">2027.01 (date tbc)</span><span class="dd" data-date="2027-01-05"></span><span class="t">Mackintosh Building strategic group meets for the first time<small>Chaired by Benny Higgins (AJ, 12.09; Dezeen, 12.10)</small></span></li>
+      <li><span class="d">2027 new year (date tbc)</span><span class="dd" data-date="2027-01-06"></span><span class="t">Rebuild the Mack fundraising appeal for the Kelvin Hall library due to launch<small>Target 2028; no funding secured yet (AJ, 12.14)</small></span></li>
+      <li><span class="d">2027.01.11</span><span class="dd" data-date="2027-01-11"></span><span class="t">First-stage deadline, GLA Architecture and Urbanism framework 2028–31<small>Moved from 22 December, per the AJ (12.04); a formal complaint is under review</small></span></li>
+      <li><span class="d">2027.01.15</span><span class="dd" data-date="2027-01-15"></span><span class="t"><i>Mostly Ordinary</i>, photographs by Thomas Adank, opens · AA<small>Runs to 20 March (AA public page, checked 12.23)</small></span></li>
+      <li><span class="d">2027.01.15</span><span class="dd" data-date="2027-01-15"></span><span class="t">Léon Krier’s Architectural Legacy: A Symposium · AA Lecture Hall<small>2–6pm (AA public page, checked 12.23)</small></span></li>
+      <li><span class="d">2027 early</span><span class="dd" data-date="2027-01-15"></span><span class="t">Next Pan-African Biennale host city to be announced<small>Per the Architects’ Journal review (“early next year”)</small></span></li>
+      <li><span class="d">2027.01.18</span><span class="dd" data-date="2027-01-18"></span><span class="t">New Architecture Writers 2027: applications close<small>“Apply before 18 January” (The Architectural Review, 12.07)</small></span></li>
+      <li><span class="d">2027.01.22</span><span class="dd" data-date="2027-01-22"></span><span class="t">F,M,L,XL, AA Centre for Research exhibition, opens · AA Gallery<small>Runs to 20 March (AA public page, checked 12.23)</small></span></li>
+      <li><span class="d">2027.01.22</span><span class="dd" data-date="2027-01-22"></span><span class="t">Scale is Another Matter, one-day summit · AA Lecture Hall<small>2–6.30pm (AA public page, checked 12.23)</small></span></li>
+      <li><span class="d">2027.01.24</span><span class="dd" data-date="2027-01-24"></span><span class="t"><i>Anupama Kundoo: Building Knowledge</i> closes · Museo ICO, Madrid<small>Opened 29 October 2026 (Dezeen, 12.22)</small></span></li>
+      <li><span class="d">2027.02</span><span class="dd" data-date="2027-02-01"></span><span class="t">World Monuments Watch 2027 list due<small>25 sites selected from 372 nominations (ArchDaily)</small></span></li>
+      <li><span class="d">2027.02.20</span><span class="dd" data-date="2027-02-20"></span><span class="t">Peter Beard, “Industrial Landscapes in Transition – Shanghai 2006”, closes · AA<small>Closed 12 December – 3 January (AA public page)</small></span></li>
+      <li><span class="d">2027.02.24</span><span class="dd" data-date="2027-02-24"></span><span class="t">After Dark, Network Rail lighting ideas competition: first-round deadline<small>Open to students; read the revised terms first (RIBA; AJ, 12.21)</small></span></li>
+      <li><span class="d">2027 spring</span><span class="dd" data-date="2027-03-20"></span><span class="t">Centre Pompidou Francilien opens to the public, Massy<small>PCA-Stream; reserves of 150,000+ pieces (Dezeen, 11.28)</small></span></li>
+      <li><span class="d">2027.04</span><span class="dd" data-date="2027-04-01"></span><span class="t">Finland’s parliamentary elections<small>Datacentre deals could become an issue (Guardian)</small></span></li>
+      <li><span class="d">2027.04.14</span><span class="dd" data-date="2027-04-14"></span><span class="t">Sharjah Architecture Triennial closes<small>Opened 14 November (Dezeen)</small></span></li>
+      <li><span class="d">2027.05.08</span><span class="dd" data-date="2027-05-08"></span><span class="t">Venice Architecture Biennale opens · <i>Do Architecture</i><small>Runs to 21 November 2027 (ArchDaily)</small></span></li>
+      <li><span class="d">2027.09.24</span><span class="dd" data-date="2027-09-24"></span><span class="t">Seoul Biennale of Architecture and Urbanism 2027 opens<small>Curated by Carlo Ratti (Dezeen)</small></span></li>
+      <li><span class="d">2028.04</span><span class="dd" data-date="2028-04-01"></span><span class="t">Council Housing Delivery Fund (£60bn over ten years) begins<small>Start date per the AJ and New Civil Engineer, 12.17</small></span></li>
+    </ul>
+    </details></section>
+    <section class="rbox" aria-labelledby="map-h"><details open>
+      <summary class="label"><span class="tag" id="map-h">Reading map · daily / weekly / monthly</span></summary>
+    <p class="mapintro">Chosen less for famous project photographs than for telling you what London is arguing about. News to skim daily sits at the top; criticism and theory to read slowly sit further down. This paper chooses its stories against the same map every morning.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Publication</th><th>City</th><th>Rhythm</th><th>Access</th><th>What you get</th></tr></thead>
+        <tbody>
+          <tr class="group"><td colspan="5">Daily · London trade news</td></tr>
+          <tr><td><a href="https://www.architectsjournal.co.uk/" target="_blank" rel="noopener">Architects’ Journal</a></td><td class="m">London</td><td class="m">daily</td><td><span class="pill pay">Paid</span></td><td>The UK trade’s primary source: scoops, education and employment surveys, campaigns (carbon, reuse). 50% student discount</td></tr>
+          <tr><td><a href="https://www.bdonline.co.uk/" target="_blank" rel="noopener">Building Design</a></td><td class="m">London</td><td class="m">daily</td><td><span class="pill pay">Paid</span></td><td>The AJ’s rival: policy, competitions, practice news, sharp columns</td></tr>
+          <tr><td><a href="https://www.dezeen.com/" target="_blank" rel="noopener">Dezeen</a></td><td class="m">London</td><td class="m">daily</td><td><span class="pill free">Free</span></td><td>Projects plus AI and technology. Subscribe to the <i>Dezeen Debate</i> and <i>Dezeen Agenda</i> newsletters</td></tr>
+          <tr><td><a href="https://www.theguardian.com/artanddesign/architecture" target="_blank" rel="noopener">The Guardian · Architecture</a></td><td class="m">London</td><td class="m">weekly+</td><td><span class="pill free">Free</span></td><td>Oliver Wainwright’s criticism: how architecture is read in British public debate</td></tr>
+          <tr><td><a href="https://www.ribaj.com/" target="_blank" rel="noopener">RIBA Journal</a></td><td class="m">London</td><td class="m">weekly+</td><td><span class="pill free">Free</span></td><td>The professional body’s view, award commentaries, practice and technique</td></tr>
+
+          <tr class="group"><td colspan="5">Weekly · criticism and debate</td></tr>
+          <tr><td><a href="https://www.architectural-review.com/" target="_blank" rel="noopener">The Architectural Review</a></td><td class="m">London</td><td class="m">monthly</td><td><span class="pill part">Partly paid</span></td><td>Each issue takes one theme (roads, borders, industry, America…) and uses buildings as a prism for argument. The editing closest to an AA brief</td></tr>
+          <tr><td><a href="https://www.e-flux.com/architecture/" target="_blank" rel="noopener">e-flux Architecture</a></td><td class="m">New York / Berlin</td><td class="m">series</td><td><span class="pill free">Free</span></td><td>Essay series weaving climate, technology and politics; school public lectures are announced here too</td></tr>
+          <tr><td><a href="https://thefunambulist.net/" target="_blank" rel="noopener">The Funambulist</a></td><td class="m">Paris</td><td class="m">bimonthly</td><td><span class="pill part">Partly paid</span></td><td>The politics of space and bodies: colonialism, borders, surveillance. Core of European critical discourse</td></tr>
+          <tr><td><a href="https://failedarchitecture.com/" target="_blank" rel="noopener">Failed Architecture</a></td><td class="m">Amsterdam</td><td class="m">irregular</td><td><span class="pill free">Free</span></td><td>Writing that reads urban failure and its causes socially</td></tr>
+          <tr><td><a href="https://placesjournal.org/" target="_blank" rel="noopener">Places Journal</a></td><td class="m">online</td><td class="m">weekly</td><td><span class="pill free">Free</span></td><td>Long, deep public-humanities essays; a handbook for research-led projects</td></tr>
+          <tr><td><a href="https://www.drawingmatter.org/" target="_blank" rel="noopener">Drawing Matter</a></td><td class="m">Somerset / London</td><td class="m">weekly</td><td><span class="pill free">Free</span></td><td>An archive of architectural drawings and writing; trains the “thinking through drawing” an AA portfolio needs</td></tr>
+
+          <tr class="group"><td colspan="5">Monthly · theory and institutions</td></tr>
+          <tr><td><a href="https://www.aaschool.ac.uk/" target="_blank" rel="noopener">AA Public Programme · AA Files</a></td><td class="m">London</td><td class="m">term</td><td><span class="pill free">Free lectures</span></td><td>Lecture recordings and termly programmes: the most direct view of what the school you are applying to is saying now</td></tr>
+          <tr><td><a href="https://www.architecturefoundation.org.uk/" target="_blank" rel="noopener">The Architecture Foundation</a></td><td class="m">London</td><td class="m">events</td><td><span class="pill free">Free</span></td><td>Talks and emerging-architect programmes from London’s independent architecture centre</td></tr>
+          <tr><td><a href="https://forensic-architecture.org/" target="_blank" rel="noopener">Forensic Architecture</a></td><td class="m">London</td><td class="m">projects</td><td><span class="pill free">Free</span></td><td>A Goldsmiths-based research agency using architectural techniques as evidence and investigation</td></tr>
+          <tr><td><a href="https://www.archplus.net/" target="_blank" rel="noopener">ARCH+</a></td><td class="m">Berlin</td><td class="m">quarterly</td><td><span class="pill pay">Paid</span></td><td>German-language theory journal: housing, commons, urban politics</td></tr>
+          <tr><td><a href="https://www.oasejournal.nl/" target="_blank" rel="noopener">OASE</a></td><td class="m">Rotterdam</td><td class="m">2× / yr</td><td><span class="pill part">Open archive</span></td><td>Design theory from Dutch and Belgian academia</td></tr>
+          <tr><td><a href="https://www.cca.qc.ca/" target="_blank" rel="noopener">CCA</a></td><td class="m">Montréal</td><td class="m">essays</td><td><span class="pill free">Free</span></td><td>Research exhibitions and online essays; a model of archive-based thinking</td></tr>
+        </tbody>
+      </table>
+    </div>
+    </details></section>
+    <section class="rbox" aria-labelledby="rt-h"><details>
+      <summary class="label"><span class="tag" id="rt-h">How to read · 15 minutes</span></summary>
+    <div class="routine">
+      <div><span class="mono">05 MIN · Skim</span><p>Read only the front page and the briefs. Remember one person, practice or institution each day, and in a month you will have a map of London architecture.</p></div>
+      <div><span class="mono">07 MIN · Go deep once</span><p>Pick one story and follow the link to the original. Rather than switching daily, follow one theme a week (AI, reuse, housing, education) and the shape of the debate appears.</p></div>
+      <div><span class="mono">03 MIN · Crit note</span><p>Answer the question in the red box in three lines. The answers pile up into material for your Diploma statement and portfolio introduction.</p></div>
+    </div>
+    </details></section>
+  </div></aside>
+
+  <!--VOCAB:page-crit-->
+  <aside class="vocab" aria-label="Words from this sheet">
+    <span class="k">WORDS · from this sheet</span>
+    <ul>
+      <li data-kind="ielts"><b class="term">waive</b> <span class="pos">v.</span> <span class="ko">(권리·요구를) 포기하다</span> <span class="ex">…to “irrevocably waive” all moral rights in the design.</span></li>
+      <li data-kind="crit"><b class="term">moral rights</b> <span class="pos">n.</span> <span class="ko">저작인격권(저작자로 이름을 밝히고 작품의 훼손을 막을 권리)</span> <span class="ex">…waive all moral rights in the design.</span></li>
+      <li data-kind="crit"><b class="term">honorarium</b> <span class="pos">n.</span> <span class="ko">사례비, 공모 2단계 참가자에게 주는 정액 보수</span> <span class="ex">…honorarium for each of up to five shortlisted teams.</span></li>
+      <li data-kind="ielts"><b class="term">iniquitous</b> <span class="pos">adj.</span> <span class="ko">매우 부당한, 불공정한</span> <span class="ex">…standards that would flush out “iniquitous practices”.</span></li>
+      <li data-kind="crit"><b class="term">viability assessment</b> <span class="pos">n.</span> <span class="ko">사업성 평가(개발이 공공 기여를 감당할 수 있는지 따지는 검토)</span> <span class="ex">…a “significant shift” since the original viability assessment.</span></li>
+      <li data-kind="ielts"><b class="term">trivialise</b> <span class="pos">v.</span> <span class="ko">하찮은 것으로 만들다, 사소하게 다루다</span> <span class="ex">…“the actual issue becomes trivialised behind the jargon”.</span></li>
+    </ul>
+  </aside>
+
+    <aside class="rail rail-left" data-auto aria-label="지난 호"><div class="rail-in">
+    <section class="rbox" aria-labelledby="past-crit"><details open>
+      <summary class="label"><span class="tag" id="past-crit">지난 호</span> 1면 · 최근 10</summary>
+      <ul class="rlist">
+        <li><span class="d">12.21 · No. 038</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-12-21.html#crit">“Experience is a currency”: an architect and lecturer proposes job shadowing as the missing first rung for graduates locked out of practice — and warns that it must never turn into unpaid work</a></li>
+        <li><span class="d">12.18 · No. 037</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-12-18.html#crit">Salaries are finally rising, the AJ’s annual survey finds, in the same weeks that well-known practices tell the RIBA president this is the worst market they can remember</a></li>
+        <li><span class="d">12.16 · No. 036</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-12-16.html#crit">A £3m facsimile before a £265m rebuild: architects propose rebuilding the Mackintosh library inside Glasgow’s Kelvin Hall, to be dismantled and given back to the art school</a></li>
+        <li><span class="d">12.14 · No. 035</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-12-14.html#crit">“We might have regrets”: at the SHARE festival, a founder of AHMM questions the densities and heights London built, and the RIBA president-elect calls the capital’s housing record “an absolute stain on our society”</a></li>
+        <li><span class="d">12.07 · No. 034</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-12-07.html#crit">“The right to remain”: the RIBA’s Silver Medal goes to a Bartlett project that keeps a Kentish Town railway plot in use rather than clearing it — and an AA student wins the Part 2 sustainability prize for a study of overheating London homes</a></li>
+        <li><span class="d">12.02 · No. 033</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-12-02.html#crit">“Close to the point of no return”: the 685-home Phoenix in Lewes, planned as the UK’s largest all-timber neighbourhood, is running out of money — and its developer blames “the conventional financial tools” rather than the design</a></li>
+        <li><span class="d">11.30 · No. 032</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-11-30.html#crit">“A building with soul”: the AJ Architecture Awards give their three editors’ prizes to a reused Olympic media shed, a Hastings retrofit made with a social enterprise and a resident-led estate infill — and name a house “carved from the earth”</a></li>
+        <li><span class="d">11.27 · No. 031</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-11-27.html#crit">Heritage harm outweighed by “enormous” economic benefits: Westminster councillors overrule their own officers and approve HOK’s Paddington life sciences hub, which will replace the former Imperial College Medical School</a></li>
+        <li><span class="d">11.25 · No. 030</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-11-25.html#crit">A market hall becomes a city museum: the London Museum opens in Smithfield’s Victorian General Market this Saturday — and leaves behind a Barbican home that is set to be demolished</a></li>
+        <li><span class="d">11.23 · No. 029</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-11-23.html#crit">Replace, not adapt: Kengo Kuma’s National Gallery wing goes out to public consultation, and the gallery sets out why it chose to demolish the 1960s St Vincent House rather than convert it</a></li>
+      </ul>
+      <a class="rmore" href="https://uphillpark.github.io/Morning-Crits/archive.html#sheet-1">전체 보기 → Archive</a>
+    </details></section>
+  </div></aside><!--/rail-->
+
+  <footer>
+    <p>Morning Crit No. 039 · Wednesday 23 December 2026. Story summaries rest on each publication’s original. The Architects’ Journal pieces (the After Dark contest, Ben Derbyshire’s opinion column, CZWG’s Isle of Dogs scheme, Wimbledon and PAOK) were opened and read in full on the AJ’s public pages this morning; the London Museum review was read in part. The lead was checked against the RIBA’s notice and the competition’s own page, but not against the full conditions document. The Dezeen stories (Anupama Kundoo, Santo 1911 and Grand Café Do) were read through Dezeen’s feed text, because a direct request to Dezeen’s pages returns 403 from this environment. The New Architecture Writers deadline comes from the summary in The Architectural Review’s feed. The AI · Technology section is left out today: no AI or technology story since the last issue was strong enough to run. Most stories are reported by a single outlet, which their cards say.</p>
+    <p>A new issue is published on this page every morning.</p>
+  </footer>
+  </footer>
+</main>
+
+<main class="sheet" id="page-thesis" hidden>
+
+  <header class="mast">
+    <div>
+      <h1>Thesis Desk</h1>
+      <p class="sub">졸업전시 주제를 찾는 지면 — 건축 밖의 국내·해외 이슈를 골라, 그것이 어디서 일어나고 어떤 도면으로 그려질 수 있는지까지 번역한다</p>
+    </div>
+    <div class="tblock" aria-label="발행 정보">
+      <div><b>Sheet</b>2 / 5</div>
+      <div><b>Date</b>2026.12.23 WED</div>
+      <div><b>Desk</b>국내 3 · 해외 2</div>
+      <div><b>Mode</b>Issue → Drawing</div>
+      <div><b>Scale</b>1:1 — 1:500,000</div>
+      <div><b>Rev</b>A</div>
+    </div>
+  </header>
+
+    <section aria-labelledby="dom-h">
+    <div class="label"><span class="tag" id="dom-h">국내</span> 한국 사회에서 지금 공간이 된 문제</div>
+    <div class="issues">
+      <article class="issue">
+        <header>
+          <div class="meta"><span class="region">국내 · 서울 서대문구 남가좌동 · 다중주택 / 쪼개진 방</span><span class="scale" aria-label="스케일"> <span class="on">몸</span><span class="on">방</span><span class="on">건물</span><span>도시</span><span>영토</span></span></div>
+          <h3>장부에는 방이 13개, 실제로는 17개: 20대가 숨진 대학가 화재 건물은 쪼갠 원룸이었고, 같은 골목의 다른 건물에서도 닮은 개조가 확인됐다</h3>
+        </header>
+        <div class="facts">
+          <p>한겨레(12월 22일)에 따르면 16일 새벽 불이 난 남가좌동 원룸 건물은 ‘다중주택’이었다. 다중주택은 공동취사시설을 따로 두고 각 방에는 취사시설을 놓을 수 없는 주거 형태다. 그런데 이 건물은 방마다 취사시설을 두었고, 건축물대장에 13호실로 적힌 것과 달리 17개를 임대했다. 이 불로 20대 여성 2명이 숨졌으며 원인은 담뱃불 실화로 전해졌다. 한겨레가 골목 양쪽 원룸 건물 12곳의 건축물대장을 열람하니 8곳이 다중주택이었고, 1층 방 3개를 5개로 쪼갠 건물도 있었다. 한 공인중개사는 시정명령이 나오면 취사시설만 잠깐 뗐다가 다시 붙인다고 말했다. 서울시는 사용승인 뒤 세 차례 점검하지만 세부 지침이 없고, 불이 난 건물도 모두 통과했다. 최근 3년 서대문구에서 적발된 위반 다중주택은 5건이었다. 한국도시연구소의 김준희 책임연구원은 이행강제금보다 월세 수익이 크다며 민간임대 품질 규제가 필요하다고 했다.</p>
+          <div class="figs"><div><strong>13 → 17</strong><span>대장의 방 수와 실제 임대한 방 수</span></div><div><strong>8 / 12곳</strong><span>골목에서 다중주택으로 확인된 건물</span></div><div><strong>5건</strong><span>최근 3년 서대문구의 위반 다중주택 적발</span></div><div><strong>3회</strong><span>사용승인 뒤 점검, 모두 통과</span></div></div>
+          <p class="src">한겨레 12.22 · 원문 확인(1등급) · <a href="https://www.hani.co.kr/arti/society/society_general/1293243.html" target="_blank" rel="noopener">원문</a> · 방 수 13·17은 <a href="https://www.khan.co.kr/en/article/202612171621027" target="_blank" rel="noopener">경향신문 영문판 12.17</a>과 교차 확인 · 사망 2명은 한겨레 기준이다(17일 경향 보도 때는 두 사람이 의식불명 상태였다) · 건물주의 입장은 기사에 없다</p>
+        </div>
+        <dl class="translate">
+          <dt>장소</dt><dd>남가좌동 대학가 골목의 4층 건물 한 채. 대장에는 1층이 사무소, 4층이 공동취사장으로 적혀 있지만 실제로는 두 층 모두 사람이 살았다. 서류의 평면과 사는 평면이 같은 벽 안에 겹쳐 있다.</dd><dt>개입</dt><dd>공동부엌을 규제의 흔적이 아니라 건물의 안전한 중심으로 되살리는 가설. 불을 쓰는 자리를 한 층에 모아 내화 벽과 두 방향 피난로를 붙이고, 방은 작더라도 그 부엌과 계단으로 곧바로 나갈 수 있게 다시 나눈다.</dd><dt>재현</dt><dd>건축물대장의 평면과 실제 평면을 한 장에 겹친 도면, 덧댄 벽과 떼었다 붙이는 싱크대를 표시한 축측도, 점검 세 번과 개조 시점을 나란히 둔 시간축. 내부 실측 자료가 공개되지 않아 추정한 벽은 점선으로 남긴다.</dd><dt>참고</dt><dd>SsD의 <i>Songpa Micro Housing</i>(서울, 작은 방과 공용 공간을 엮은 주거), Michael Wolf의 사진 연작 <i>100×100</i>(홍콩 공공주택의 100제곱피트 방 100곳).</dd>
+        </dl>
+        <aside class="crit"><span class="k">THESIS Q</span><span class="q">대장에 없는 방에 사는 사람에게, 불이 났을 때 나갈 길은 누가 그려 주었는가?</span><span class="en">If a landlord can subdivide a floor faster than an inspector can read its plan, how would you draw the escape route of a room that does not officially exist?</span></aside>
+      </article>
+      <article class="issue">
+        <header>
+          <div class="meta"><span class="region">국내 · 경기 안성시 일죽면 · 공공목욕탕 / 초고령 마을의 돌봄</span><span class="scale" aria-label="스케일"> <span class="on">몸</span><span class="on">방</span><span class="on">건물</span><span>도시</span><span>영토</span></span></div>
+          <h3>목욕탕이 이웃의 안부를 묻는다: 낡은 면 단위 공공목욕탕을 노인의 몸에 맞게 고치자, 함께 씻으러 가고 전화를 거는 돌봄이 생겨났다</h3>
+        </header>
+        <div class="facts">
+          <p>한겨레(12월 22일)에 따르면 안성시 일죽면의 하나뿐인 공공목욕탕은 1997년에 문을 연 뒤 27년 동안 전면 리모델링 없이 쓰이다가 2024년 11월 다시 열렸다. 탕의 모서리를 둥글게 깎고 바닥에는 물기를 말리는 열선을 깔았으며, 온돌마루와 긴급호출 버튼을 놓았다. 오래 몸을 담그는 사고를 막으려고 10분마다 알림벨이 울린다. 일죽면은 65살 이상이 41.4%인 초고령 지역이다. 월드비전, 이노션, 안성시 등 9개 기관이 3년 동안 목욕 바우처로 8,780회의 이용을 지원했고, 교육을 받은 주민들이 거동이 불편한 이웃과 목욕탕에 동행하고 안부 전화를 건다. 사업 성과보고서에서 목욕탕 안 낙상·온열질환 경험률은 12.0%에서 3.1%로 낮아졌다. 사업은 올해 말 끝나며, 이후에는 주민과 지역기관이 돌봄을 이어 가야 한다.</p>
+          <div class="figs"><div><strong>41.4%</strong><span>일죽면의 65살 이상 인구 비율</span></div><div><strong>27년</strong><span>전면 개보수 없이 쓴 기간</span></div><div><strong>12.0 → 3.1%</strong><span>탕 안 낙상·온열질환 경험률</span></div><div><strong>8,780회</strong><span>3년간 바우처로 지원한 목욕</span></div></div>
+          <p class="src">한겨레 12.22 · 원문 확인(1등급) · <a href="https://www.hani.co.kr/arti/society/ngo/1293193.html" target="_blank" rel="noopener">원문</a> · 나눔·NGO 지면의 기사로 수치는 사업 수행 쪽 성과보고서 기준이며, 독립된 평가나 비판은 실려 있지 않다 · 단일 매체 확인이라 제목에 수치를 넣지 않았다</p>
+        </div>
+        <dl class="translate">
+          <dt>장소</dt><dd>면 소재지의 목욕탕 한 동. 옷을 벗고, 미끄러운 바닥을 건너고, 뜨거운 물에 들어갔다 나오는 짧은 동선 안에 노인의 몸이 겪는 위험과 이웃의 눈길이 함께 있다.</dd><dt>개입</dt><dd>목욕탕을 면 전체 돌봄의 현관으로 넓히는 가설. 탈의실과 온돌마루 사이에 기다리고 이야기하는 방을 두고, 동행한 사람의 자리와 안부 전화를 거는 책상을 같은 바닥 높이로 잇는다. 지원이 끝나도 남는 것은 이 방의 배치다.</dd><dt>재현</dt><dd>탕 바닥의 턱과 손잡이와 물 높이를 노인의 몸에 맞춰 그린 1:20 단면, 입욕 10분을 한 칸으로 삼은 동작 악보, 집에서 목욕탕까지 동행하는 길을 그린 면 지도. 실제 도면은 구하지 못해 치수 칸은 비워 둔다.</dd><dt>참고</dt><dd>정기용의 무주 프로젝트 가운데 안성면 주민자치센터(면사무소 안에 공중목욕탕을 넣은 작업), Raumlabor의 <i>Göteborg Bathing Culture</i>(예테보리 항구의 공공 사우나).</dd>
+        </dl>
+        <aside class="crit"><span class="k">THESIS Q</span><span class="q">함께 씻는 방이 마을의 돌봄 거점이 될 때, 탈의실과 탕 사이에는 어떤 방이 하나 더 필요한가?</span><span class="en">If a rural bathhouse becomes the place where neighbours notice that someone is missing, what ancillary room does it need between the changing bench and the hot water?</span></aside>
+      </article>
+      <article class="issue">
+        <header>
+          <div class="meta"><span class="region">국내 · 강원 동해시 묵호항 · 화재 복구 / 임시로 다시 여는 시장</span><span class="scale" aria-label="스케일"> <span class="on">몸</span><span>방</span><span class="on">건물</span><span class="on">도시</span><span>영토</span></span></div>
+          <h3>불탄 어판장이 성탄절에 다시 문을 연다: 묵호항은 판매 자리를 먼저 되살리고, 새 판매센터는 그다음에 짓는다</h3>
+        </header>
+        <div class="facts">
+          <p>연합뉴스(12월 22일)에 따르면 9일 불이 난 동해시 묵호항에서 선어판매장 21칸과 어구보수보관장 11칸, 어망 등이 탔다. 대게 조업과 수산물 판매가 가장 바쁜 철이다. 강원도와 동해시는 시 예비비로 24일까지 판매장을 긴급 복구하고, 25일부터 어업인들이 장사를 다시 시작하게 할 계획이다. 도는 올해 공모에 뽑힌 묵호항 어촌뉴딜사업과 연계해 활·선어판매센터 신축을 최우선으로 추진한다. 어구보수보관장과 어망의 복구에는 9억 원이 들 것으로 보고, 내년 첫 추가경정예산에서 마련할 계획이다. 파는 자리는 보름 남짓 만에 돌아오지만, 그물을 고치고 보관하는 자리는 예산을 기다려야 한다.</p>
+          <div class="figs"><div><strong>21칸</strong><span>불탄 선어판매장</span></div><div><strong>11칸</strong><span>불탄 어구보수보관장</span></div><div><strong>12.25</strong><span>영업 재개 예정일</span></div><div><strong>9억 원</strong><span>어구보관장·어망 복구 추산</span></div></div>
+          <p class="src">연합뉴스 12.22 · 원문 확인(1등급), 수치와 일정은 강원도 발표 · <a href="https://www.yna.co.kr/view/AKR20261222162300062" target="_blank" rel="noopener">원문</a> · 재개는 계획이며 실제 개장은 확인 전이다 · 단일 매체 확인이고, 상인의 말은 직접 인용되지 않았다</p>
+        </div>
+        <dl class="translate">
+          <dt>장소</dt><dd>묵호항 부두의 어판장. 배에서 내린 생선이 놓이는 좌판, 물이 흐르는 바닥, 뒤쪽에서 그물을 손보는 창고가 한 줄로 붙어 있던 자리다.</dd><dt>개입</dt><dd>임시 복구와 신축을 따로 보지 않고, 한 구조가 시간을 두고 자라는 과정으로 설계하는 가설. 성탄절에 여는 좌판의 지붕을 새 판매센터의 첫 칸으로 삼고, 뒤로 밀린 어구 수선 자리를 손님이 보는 쪽으로 옮긴다.</dd><dt>재현</dt><dd>12월 9일의 화재부터 25일의 개장, 내년 추경과 신축까지를 한 줄에 놓은 단계별 축측도, 좌판 한 칸의 1:20 단면(물·얼음·빛·손), 판매와 수선의 동선을 겹친 부두 평면. 신축안이 공개되지 않아 마지막 단계는 빈 윤곽으로 둔다.</dd><dt>참고</dt><dd>Toyo Ito 등이 참여한 <i>Home-for-All</i>(동일본대지진 뒤의 공동 거점, 가마이시의 어민 시설 포함), EMBT의 <i>Mercat de Santa Caterina</i>(바르셀로나, 2005).</dd>
+        </dl>
+        <aside class="crit"><span class="k">THESIS Q</span><span class="q">보름 남짓 만에 되살린 좌판은 새 시장이 들어서면 사라져야 하는가, 아니면 새 시장의 첫 칸이 되어야 하는가?</span><span class="en">If a burnt fish market reopens in makeshift stalls before the new hall is designed, which part of the temporary structure deserves to become permanent?</span></aside>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="int-h">
+    <div class="label"><span class="tag" id="int-h">해외</span> 세계가 지금 다투는 땅</div>
+    <div class="issues">
+      <article class="issue">
+        <header>
+          <div class="meta"><span class="region">해외 · 케냐 북부 모얄레 · 에티오피아 난민 / 교실이 된 피난처</span><span class="scale" aria-label="스케일"> <span class="on">몸</span><span class="on">방</span><span class="on">건물</span><span>도시</span><span class="on">영토</span></span></div>
+          <h3>1월 4일, 교실은 다시 교실이 되어야 한다: 케냐 당국이 학교에 머물던 에티오피아 난민에게 약 열흘 안에 나가 달라고 했다</h3>
+        </header>
+        <div class="facts">
+          <p>The Guardian(12월 22일)에 따르면 10월 에티오피아 남부에서 보라나와 가레 공동체 사이의 싸움이 번지며 6만 명 넘게 케냐로 넘어왔고, 일부는 국경 도시 모얄레의 학교를 포함한 보호 장소 일곱 곳에 머문다. 마르사비트 카운티 행정관 Stanley Kamande는 건물을 손보고 1월 4일 수업을 다시 시작하도록 열흘의 기한을 주었다고 밝혔다. 돌아가지 않을 사람은 케냐 안의 기존 난민캠프 두 곳 가운데 하나로 옮길 수 있다고 했다. 케냐통신(KNA)은 유엔난민기구 현장 책임자의 말을 빌려 약 3만4천 명이 일곱 곳에 등록돼 있고, 학교를 대신할 안전한 정착지를 찾는 논의가 진행 중이라고 전했다. 휴전은 11월 26일 다시 발표됐지만 앞선 휴전은 지켜지지 않았고, 많은 난민이 폭력이 되살아날까 두려워한다. 유엔난민기구는 보호자와 떨어진 어린이 약 759명을 확인했다.</p>
+          <div class="figs"><div><strong>약 10일</strong><span>학교를 비우도록 준 기한</span></div><div><strong>1월 4일</strong><span>새 학기 수업 재개일</span></div><div><strong>약 3만4천 명</strong><span>일곱 곳에 등록된 난민(UNHCR, KNA)</span></div><div><strong>약 759명</strong><span>보호자와 떨어진 어린이(UNHCR)</span></div></div>
+          <p class="src">The Guardian 12.22 · 원문 확인(1등급) · <a href="https://www.theguardian.com/world/2026/dec/22/ethiopian-refugees-told-to-leave-school-shelters-in-kenya-after-fleeing-fighting" target="_blank" rel="noopener">원문</a> · <a href="https://www.kenyanews.go.ke/authorities-move-ethiopian-refugees-from-schools-ahead-of-reopening/" target="_blank" rel="noopener">Kenya News Agency(국영 통신)</a> 원문 확인 · 제목의 날짜와 기한은 두 매체가 같다 · 이동할 곳을 Guardian은 “귀환 또는 기존 캠프”, KNA는 “지정된 대체 정착지”로 다르게 적었다 · 당국, 유엔난민기구, 난민의 말을 함께 확인했다</p>
+        </div>
+        <dl class="translate">
+          <dt>장소</dt><dd>모얄레의 학교 한 곳. 낮에는 교실, 지금은 기숙사와 배급소와 진료 대기 줄이다. 국경은 도시를 가로지르고, 책상을 밀어 둔 벽 쪽에서 가족들이 잔다.</dd><dt>개입</dt><dd>학교를 비우거나 채우는 양자택일 대신, 두 쓰임이 갈라질 수 있는 문턱을 설계하는 가설. 수업 시간에는 교실을 온전히 돌려주고, 운동장 가장자리에 물과 부엌과 어린이의 방을 갖춘 별도의 켜를 두어 옮겨 갈 곳이 정해질 때까지 버틴다.</dd><dt>재현</dt><dd>같은 교실의 두 평면(수업하는 날과 잠자는 밤)을 겹친 도면, 10월의 피란부터 1월 4일까지의 달력, 책상과 매트와 물통의 목록. 학교의 실측 도면이 없으므로 교실 크기는 가정이라고 밝힌다.</dd><dt>참고</dt><dd>Anooradha Iyer Siddiqi의 <i>Architecture of Migration: The Dadaab Refugee Camps and Humanitarian Settlement</i>(2023), Shigeru Ban의 <i>Paper Partition System</i>(대피소용 종이관 칸막이).</dd>
+        </dl>
+        <aside class="crit"><span class="k">THESIS Q</span><span class="q">교실을 돌려받아야 하는 아이와 교실에서 자야 하는 아이가 있을 때, 학교는 어디에 선을 그어야 하는가?</span><span class="en">When a classroom must return to its pupils while displaced families still sleep in it, where would you draw the partition, and for how many hours a day?</span></aside>
+      </article>
+      <article class="issue">
+        <header>
+          <div class="meta"><span class="region">해외 · 칠레 산티아고 · 마포초강 / 광산의 물, 도시의 물</span><span class="scale" aria-label="스케일"> <span class="on">몸</span><span>방</span><span>건물</span><span class="on">도시</span><span class="on">영토</span></span></div>
+          <h3>산의 눈 녹은 물이 광산을 넘어 도시로 왔다: 칠레 구리광산의 오염수가 마포초강 지류로 흘러 정수장 여섯 곳이 멈추고 산티아고에 보건경보가 내려졌다</h3>
+        </header>
+        <div class="facts">
+          <p>The Guardian(12월 21일)에 따르면 런던에 본사를 둔 Anglo American은 산티아고에서 약 65km 떨어진 로스브론세스 구리광산의 오염수가 마포초강 지류로 흘러드는 것을 막았다고 21일 밝혔다. 회사는 안데스의 눈이 녹으며 늘어난 물이 저수지와 배수 설비의 용량을 넘었다고 설명했다. 당국은 광산에 10일 가동 중단을 명령했고, 광업부 장관은 “해결책을 찾는 데 거듭 실패한 것은 용납할 수 없다”고 말했다. 산티아고 주지사는 정부의 늑장 대응과 회사의 중과실을 함께 비판했다. 보건부 차관은 가정에 공급되는 물은 안전하며 광산 찌꺼기가 없다고 밝혔고, 수도회사는 정수장 여섯 곳을 멈췄다. 16일 MiningMX는 블룸버그를 인용해, 강물의 망간 농도가 관개용수 허용치의 거의 94배였다는 정부 조사를 전했다. 11월 25일에는 정전으로 펌프가 멈춰 유출이 일어나기도 했다. 회사는 원인을 전면 조사하겠다고 했다.</p>
+          <div class="figs"><div><strong>6곳</strong><span>가동을 멈춘 정수장</span></div><div><strong>10일</strong><span>광산 가동 중단 명령</span></div><div><strong>780만 명</strong><span>주지사가 말한 산티아고 인구</span></div><div><strong>약 94배</strong><span>관개 허용치 대비 망간(정부 조사, 재인용)</span></div></div>
+          <p class="src">The Guardian 12.21 · 원문 확인(1등급) · <a href="https://www.theguardian.com/world/2026/dec/21/anglo-american-copper-mine-mapocho-river-chile" target="_blank" rel="noopener">원문</a> · 정수장 6곳은 <a href="https://www.lanacion.com.ar/usa/a-copper-mine-is-still-spilling-contaminated-water-into-a-chilean-river-official-says-nid20122026/" target="_blank" rel="noopener">AP(La Nación 게재) 12.20</a>과 <a href="https://miningmx.com/2026-12-16-anglo-under-pressure-over-chile-mine-spill/" target="_blank" rel="noopener">MiningMX 12.16</a>에서도 확인 · 94배는 블룸버그 재인용이라 제목에 쓰지 않았다 · 회사, 중앙정부, 주지사의 입장을 함께 실었다</p>
+        </div>
+        <dl class="translate">
+          <dt>장소</dt><dd>눈 덮인 광산의 저수지에서 산프란시스코강을 지나 산티아고 한복판의 마포초강 둔치까지. 높은 산의 배수로와 도시의 수도꼭지가 하나의 긴 단면으로 이어진다.</dd><dt>개입</dt><dd>강의 상태를 시민이 눈으로 읽을 수 있게 하는 가설. 지류가 합쳐지는 곳, 멈춘 취수구, 도심 둔치에 작은 측정소를 차례로 놓고, 물을 떠서 보고 기다리는 자리를 함께 만든다. 정상으로 돌아오기까지의 시간도 이 건축의 재료가 된다.</dd><dt>재현</dt><dd>광산에서 도심까지의 고도와 거리를 한 장에 펼친 긴 단면, 적설·해빙·정전·유출·가동 중단을 날짜순으로 적은 시간축, 취수구와 정수장의 켜짐과 꺼짐을 표시한 물 지도. 지점별 수질 자료를 구하지 못하면 그 칸은 비워 둔다.</dd><dt>참고</dt><dd>Dilip da Cunha의 <i>The Invention of Rivers</i>(2018), 마포초강을 따라 걷고 자전거를 타는 길을 잇는 산티아고의 <i>Mapocho 42K</i> 프로젝트.</dd>
+        </dl>
+        <aside class="crit"><span class="k">THESIS Q</span><span class="q">산 위 저수지가 넘친 날, 도시의 강가에 선 사람은 무엇을 보고 그 사실을 알 수 있어야 하는가?</span><span class="en">If snowmelt can carry a mine into a city’s river, where along the tributary should the public be able to see, test and refuse the water?</span></aside>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="pair-h">
+    <div class="label"><span class="tag" id="pair-h">겹쳐 읽기</span> 두 이슈를 하나의 졸업 주제로</div>
+    <div class="pairs">
+      <article>
+        <span class="x">남가좌동 다중주택(국내) × 모얄레의 학교(해외)</span>
+        <h3>서류에 없는 침실</h3>
+        <p>서울에서는 사무소와 공동부엌으로 신고된 층에 사람이 살았고, 모얄레에서는 교실에 가족들이 잔다. 하나는 이윤이, 다른 하나는 전쟁이 만든 침실이지만, 둘 다 도면에는 잠자는 방으로 적혀 있지 않다. 공식 평면과 실제로 자는 평면을 겹쳐 그리고, 그 차이에 필요한 안전을 설계하는 졸업 주제가 된다.</p>
+      </article>
+      <article>
+        <span class="x">일죽 목욕탕(국내) × 마포초강(해외)</span>
+        <h3>물을 믿는 자리</h3>
+        <p>일죽에서는 따뜻한 물이 이웃을 모으고, 산티아고에서는 강물을 믿을 수 있는지가 도시 전체의 물음이 됐다. 몸에 닿는 물의 안전은 누가, 어디서 확인하는가. 탕 한 칸의 단면과 강 유역의 긴 단면을 나란히 놓고, 물을 살피는 공공의 방을 그리는 졸업 주제가 된다.</p>
+      </article>
+      <article>
+        <span class="x">묵호항 어판장(국내) × 모얄레의 학교(해외)</span>
+        <h3>임시라고 부르는 기간</h3>
+        <p>묵호항은 불난 지 보름 남짓 만에 임시로 다시 열고, 모얄레의 학교는 두 달의 임시 거처를 끝내려 한다. 한쪽은 임시를 시작하는 날, 다른 쪽은 임시를 끝내는 날을 달력에 정했다. 임시 구조가 언제 시작해 무엇을 남기고 끝나는지를 시간축과 부재 목록으로 설계하는 졸업 주제가 된다.</p>
+      </article>
+    </div>
+  </section>
+
+<!-- RIGHT RAIL · method + today's seeds -->
+  <aside class="rail rail-right" aria-label="이 면의 도구"><div class="rail-in">
+    <section class="rbox" aria-labelledby="seeds-h"><details open>
+      <summary class="label"><span class="tag" id="seeds-h">오늘의 씨앗</span> 졸업전시 주제 후보</summary>
+      <ul class="seeds">
+        <li><b class="seed">대장에 없는 방 — 건축물대장의 평면과 실제로 사는 평면을 겹치고 공동부엌을 피난의 중심으로 되돌린 원룸 건물</b><span class="link">남가좌동 다중주택 화재</span></li>
+        <li><b class="seed">안부를 묻는 목욕탕 — 탈의실과 탕 사이에 기다리는 방을 하나 더 둔 면 단위 돌봄 거점</b><span class="link">일죽 공공목욕탕</span></li>
+        <li><b class="seed">시장의 첫 칸 — 화재 뒤 임시 좌판이 새 판매센터의 구조로 자라는 단계별 축측도</b><span class="link">묵호항 어판장 복구</span></li>
+        <li><b class="seed">넘친 산의 긴 단면 — 광산 저수지에서 도심 강가까지 물의 상태를 읽는 측정소의 연쇄</b><span class="link">마포초강 오염</span></li>
+      </ul>
+    </details></section>
+    <section class="rbox" aria-labelledby="method-h"><details>
+      <summary class="label"><span class="tag" id="method-h">번역의 순서</span> 이슈가 건축이 되기까지</summary>
+      <div class="method">
+      <div><span class="mono">1 · FACT</span><strong>사실</strong><p>숫자와 출처로 확인된 사건. 감상이 아니라 기록에서 출발한다.</p></div>
+      <div><span class="mono">2 · SITE</span><strong>장소</strong><p>그 일이 실제로 일어나는 곳. 방, 복도, 논밭, 변전소, 해저.</p></div>
+      <div><span class="mono">3 · MOVE</span><strong>개입</strong><p>건축이 바꿀 수 있는 하나의 조건. 프로그램, 경계, 재료, 시간.</p></div>
+      <div><span class="mono">4 · DRAWING</span><strong>재현</strong><p>그 생각을 증명하는 도면의 형식. 단면, 지도, 시간축, 인벤토리.</p></div>
+    </div>
+    </details></section>
+  </div></aside>
+
+  <!--VOCAB:page-thesis-->
+  <aside class="vocab" aria-label="이 면의 단어">
+    <span class="k">WORDS · 이 면의 영어 표현</span>
+    <ul>
+      <li data-kind="ielts"><b class="term">subdivide</b> <span class="pos">v.</span> <span class="ko">(이미 나뉜 것을) 다시 잘게 나누다</span> <span class="ex">If a landlord can subdivide a floor faster than an inspector can read its plan…</span></li>
+      <li data-kind="crit"><b class="term">ancillary</b> <span class="pos">adj.</span> <span class="ko">부속의, 주된 공간을 보조하는</span> <span class="ex">…what ancillary room does it need…?</span></li>
+      <li data-kind="ielts"><b class="term">makeshift</b> <span class="pos">adj.</span> <span class="ko">임시변통의, 급히 마련한</span> <span class="ex">…reopens in makeshift stalls before the new hall is designed…</span></li>
+      <li data-kind="ielts"><b class="term">tributary</b> <span class="pos">n.</span> <span class="ko">(강의) 지류</span> <span class="ex">…where along the tributary should the public be able to see, test and refuse the water?</span></li>
+    </ul>
+
+  </aside>
+
+    <aside class="rail rail-left" data-auto aria-label="지난 씨앗"><div class="rail-in">
+    <section class="rbox" aria-labelledby="past-thesis"><details open>
+      <summary class="label"><span class="tag" id="past-thesis">지난 씨앗</span> 2면 · 최근 10</summary>
+      <ul class="rlist">
+        <li><span class="d">12.21 · No. 038</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-12-21.html#thesis">7미터의 방</a><span class="sub">+ 3</span></li>
+        <li><span class="d">12.18 · No. 037</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-12-18.html#thesis">두 주소의 집</a><span class="sub">+ 3</span></li>
+        <li><span class="d">12.16 · No. 036</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-12-16.html#thesis">다시 올 방</a><span class="sub">+ 2</span></li>
+        <li><span class="d">12.14 · No. 035</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-12-14.html#thesis">끊긴 길의 쉼터</a><span class="sub">+ 3</span></li>
+        <li><span class="d">12.07 · No. 034</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-12-07.html#thesis">유행의 반경</a><span class="sub">+ 3</span></li>
+        <li><span class="d">12.02 · No. 033</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-12-02.html#thesis">병원이 설 자리</a><span class="sub">+ 3</span></li>
+        <li><span class="d">11.30 · No. 032</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-11-30.html#thesis">찾을 수 있는 쉼터</a><span class="sub">+ 3</span></li>
+        <li><span class="d">11.27 · No. 031</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-11-27.html#thesis">지붕이 버린 물의 지도</a><span class="sub">+ 3</span></li>
+        <li><span class="d">11.25 · No. 030</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-11-25.html#thesis">한 지붕 아래의 마지막 창구</a><span class="sub">+ 3</span></li>
+        <li><span class="d">11.23 · No. 029</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-11-23.html#thesis">마을 곁의 굴뚝</a><span class="sub">+ 3</span></li>
+      </ul>
+      <a class="rmore" href="https://uphillpark.github.io/Morning-Crits/archive.html#sheet-2">전체 보기 → Archive</a>
+    </details></section>
+  </div></aside><!--/rail-->
+
+  <footer>
+    <p>Thesis Desk · Morning Crit No. 039 · 2026년 12월 23일. 사실은 각 출처에 근거했고, 장소·개입·재현과 질문은 졸업전시 탐색을 위한 편집자의 제안이다. 한겨레 두 건(남가좌동 다중주택, 일죽 목욕탕), 연합뉴스 한 건(묵호항), The Guardian 두 건(모얄레의 학교, 마포초강)은 원문을 열어 읽었다. 경향신문 영문판, Kenya News Agency, La Nación에 실린 AP 기사, MiningMX로 핵심 수치를 견주었다. 일죽 목욕탕과 묵호항 카드는 단일 매체 확인이라 제목에 핵심 수치를 그대로 넣지 않았고, 마포초강의 망간 농도는 블룸버그 재인용이라 본문과 표에만 밝혀 적었다. 12월 21일 호 이후, 12월 21~22일에 나온 기사를 골랐다.</p>
+    <p>매일 아침 1면과 함께 갱신되며, 오늘의 씨앗은 오른쪽에, 지난 씨앗은 왼쪽 “지난 호” 칸에 쌓인다.</p>
+  </footer>
+  </footer>
+</main>
+
+<main class="sheet" id="page-symposium" data-day="33" data-title="이미지 논쟁" hidden>
+  <header class="mast">
+    <div>
+      <h1>Daily Symposium</h1>
+      <p class="sub">역사·사상사 시대순 강의 — 서양과 동아시아를 한 시대 안에서 나란히 읽는다</p>
+    </div>
+    <div class="tblock" aria-label="강의 정보">
+      <div><b>Issue</b>No. 039</div>
+      <div><b>Date</b>2026.12.23 WED</div>
+      <div><b>Day</b>033 / 156</div>
+      <div><b>Part</b>I 고대</div>
+      <div><b>Read</b>17 min</div>
+      <div><b>Rev</b>A</div>
+    </div>
+  </header>
+
+  <section class="lec-head" aria-labelledby="sym-h">
+    <div class="label"><span class="tag">오늘의 강의</span> 비잔티움 제국 · 수나라의 형주</div>
+    <h2 id="sym-h">이미지 논쟁: 그릴 수 없는 것과 한 생각에 갖추어진 것</h2>
+    <p class="deck">중심 질문 — 유한한 것(나무판 한 장, 스쳐 가는 생각 하나)은 무한한 것을 담을 수 있는가? 담는다면 어떤 방식으로 담는가?</p>
+    <ul class="keys"><li>성상파괴 <i>iconoclasm</i></li><li>한정 <i>perigraphē</i></li><li>위격 <i>hypostasis</i></li><li>공경과 흠숭 <i>proskynēsis · latreia</i></li><li>일념삼천 <i>一念三千</i></li></ul>
+  </section>
+
+  <section aria-labelledby="sym-recap">
+    <div class="label"><span class="tag" id="sym-recap">지난 수업과의 연결</span></div>
+    <div class="recap"><p>지난 시간 위-디오니시우스는 감각적 이미지를 신에게 오르는 실마리로 보았고, 승조는 이름을 임시로 붙인 것이라 했다. 둘 다 매개를 쓰면서 매개에 갇히지 않으려 했다. 오늘은 그 매개가 정치와 수행의 문제가 되는 장면을 본다. 한쪽에서는 그림 한 장이 제국을 갈랐고, 다른 쪽에서는 방금 일어난 생각 하나가 세계 전체를 묻는 자리가 되었다.</p></div>
+  </section>
+
+  <div class="dual">
+    <article>
+      <h3>서양 · 그리스도를 그릴 수 있는가</h3>
+      <h4>시대적 배경</h4>
+      <p>성상(icon)은 그리스도와 성모, 성인을 그린 그림이다. 8~9세기 비잔티움에서는 이것을 만들고 공경해도 되는지를 두고 한 세기 넘게 다툼이 이어졌다. 전통적으로는 726년 황궁 칼케 문의 그리스도상 파괴를 시작으로 꼽았지만, 오늘날 연구는 그 사건의 역사성을 의심한다. 그래서 황제 레온 3세가 총대주교 게르마노스를 물러나게 한 730년을 출발점으로 보는 쪽이 많다. 원인도 합의되지 않았다. 이슬람과 유대교의 영향, 군사적 패배, 황제권의 확장이 후보로 거론되었고, 교회 안의 신학 문제를 가볍게 보았다는 반론도 있다. 논쟁은 787년 니케아 공의회에서 한 번 멈추었고, 815년에 되살아나 843년에 성상 공경의 회복으로 끝났다.</p>
+      <h4>핵심 사상가와 개념</h4>
+      <p>파괴론은 단순한 그림 혐오가 아니었다. 황제 콘스탄티노스 5세와 754년 히에리아 공의회는 정통 교리를 무기로 썼다. 그리스도는 한 위격 안에 신성과 인성을 함께 지닌다. 그렇다면 화가는 무엇을 그린 것인가? 신성까지 그렸다면 그릴 수 없는 것을 그리고 두 본성을 뒤섞은 것이다. 살만 그렸다고 하면 살을 신성에서 떼어 낸 것이다. 어느 쪽이든 이단이 되는 양도논법(dilemma)이다.</p>
+      <p>옹호론의 첫 답은 다마스쿠스의 요한에게서 나왔다. 그는 형체 없는 신은 예전에 그려진 적이 없지만, 신이 육신을 입고 사람들과 어울린 지금은 “내가 보는 신”의 상을 만든다고 썼다. 구약의 금지는 육화로 조건이 바뀌었다는 것이다. 두 번째 답은 9세기 스투디오스의 테오도로스가 다듬었다. 그는 아리스토텔레스 논리학의 어휘를 빌려, 그림이 한정하여 보여 주는 것은 본성이 아니라 위격, 곧 구체적인 ‘누구’라고 했다. 참된 인간이라면 한정될 수 있고, 한정될 수 있다면 그릴 수 있다.</p>
+      <h4>구체적 텍스트나 사례</h4>
+      <p>히에리아의 결정문은 원본이 남지 않았고, 787년 공의회가 반박하려고 인용한 덕에 전한다. 우리는 패자의 말을 승자의 기록으로 읽는다. 거기서 허용된 유일한 형상은 성찬의 빵과 포도주다. 사람 모습이 아니어서 우상숭배를 낳지 않는다는 이유였다. 같은 결정문은 성상을 없앤다는 구실로 교회의 성물에 함부로 손대는 일도 금했다. 787년 공의회는 신에게만 드리는 흠숭(latreia)과 성상에 드리는 공경(proskynēsis)을 구별해 성상을 복권했다. 아래 『흘루도프 시편』은 승리한 옹호론 쪽에서 나온 그림이다. 신 포도주 적신 해면을 그리스도에게 내미는 병사 아래에, 성상에 회칠하는 파괴론자를 나란히 그려 둘을 같은 죄로 보이게 했다.</p>
+      <h4>철학적 의미</h4>
+      <p>이 논쟁은 ‘닮음이란 무엇인가’를 관계의 문제로 바꾸었다. 옹호론에서 성상은 원형과 본질이 같지 않다. 겉모습의 닮음으로 원형과 이어질 뿐이고, 그래서 공경은 판자가 아니라 원형으로 건너간다. 파괴론은 참된 상이라면 원형과 본질이 같아야 한다고 보았다는 해석이 있다. 그렇게 보면 둘은 신에 대해서보다 이미지에 대해 다른 정의를 들고 싸운 셈이다.</p>
+      <p class="src"><a href="https://sourcebooks.web.fordham.edu/source/icono-cncl754.asp" target="_blank" rel="noopener">Fordham Medieval Sourcebook · Iconoclastic Council, 754</a></p>
+    </article>
+    <article>
+      <h3>동아시아 · 한 생각에 삼천 세계</h3>
+      <h4>시대적 배경</h4>
+      <p>지의(智顗, 538~597)는 남북조가 갈라져 있던 때에 태어나 수(隋)의 통일을 보았다. 그의 시대에는 서로 다른 불경이 한꺼번에 쌓여 있었다. 모두 부처의 말씀이라는데 내용이 어긋나 보였다. 불교사 서술은 흔히 북쪽은 선정 수행에, 남쪽은 교리 강론에 기울었다고 정리한다. 지의는 교리와 수행을 새의 두 날개, 수레의 두 바퀴에 견주며 하나로 묶으려 했다. 천태(天台)라는 이름은 그가 머문 산에서 왔다. 전승의 계보에서는 앞에 다른 조사들을 두지만, 실질적인 창시자는 지의로 본다. 수 황실의 후원은 종파를 키웠고, 당이 들어선 뒤에는 한동안 쇠퇴하는 이유가 되었다.</p>
+      <h4>핵심 사상가와 개념</h4>
+      <p>바탕에는 삼제(三諦)가 있다. 어떤 것도 홀로 서는 실체가 없다는 공(空), 그럼에도 조건에 따라 임시로 이것으로 드러난다는 가(假), 둘이 따로 있지 않다는 중(中)이다. 인도 중관의 두 진리에 셋째를 더한 이 구도에서 가는 버려야 할 환상이 아니라 진리의 한 얼굴이다.</p>
+      <p>일념삼천(一念三千)은 이것을 수행의 언어로 옮긴 것이다. 셈은 이렇다. 지옥에서 부처까지 존재의 열 경계가 십법계(十法界)다. 각 경계가 나머지 경계를 모두 갖추므로 백이 된다. 여기에 모습·성품·힘·원인·결과 같은 열 가지 존재 방식(十如是)과 세 가지 세간, 곧 몸과 마음의 요소인 오음, 중생, 그들이 사는 국토를 곱한다. 10×10×10×3, 그래서 삼천이다. 숫자 자체가 신비한 것은 아니다. 스탠퍼드 철학백과는 이 수가 빠짐없는 전체를 명상 속에서 짚어 보도록 고안된 것이라고 풀이한다.</p>
+      <h4>구체적 텍스트나 사례</h4>
+      <p>『마하지관(摩訶止觀)』은 지의가 직접 쓴 책이 아니다. 첫머리에 따르면 개황 14년(594) 형주 옥천사에서 여름 한 철 강의한 것을 제자 관정(灌頂)이 기록했다. 권5에 이런 문장이 있다. “此三千在一念心。若無心而已；介爾有心，即具三千。” 이 삼천은 한 생각의 마음에 있다. 마음이 없다면 그만이지만, 티끌만큼이라도 마음이 있으면 곧 삼천을 갖춘다는 뜻이다.</p>
+      <p>‘모든 것은 마음이 만든다’로 읽기 쉽지만, 지의는 바로 다음에서 그 길을 막는다. 한 마음에서 모든 것이 생긴다고 하면 세로(縱)로 치우치고, 마음이 한순간에 모든 것을 담는다고 하면 가로(橫)로 치우친다. 둘 다 안 된다. “秖心是一切法，一切法是心。” 다만 마음이 곧 모든 것이고, 모든 것이 곧 마음이다. 그는 이것을 헤아릴 수 없는 경계, 부사의경(不可思議境)이라고 불렀다.</p>
+      <h4>철학적 의미</h4>
+      <p>십법계가 서로를 갖춘다면 부처의 경계에도 지옥이 있고 지옥의 경계에도 부처가 있다. 악은 바깥으로 치워 없앨 수 있는 것이 아니고, 깨달음도 다른 곳에 있지 않다. 이 생각을 마음을 앞세운 유심론으로 볼지, 마음과 물질을 나란히 둔 실상론으로 볼지는 해석이 갈린다. 본문의 “세로도 가로도 아니다”는 문장은 뒤쪽 독해에 힘을 싣는다.</p>
+      <p class="src"><a href="https://plato.stanford.edu/entries/buddhism-tiantai/" target="_blank" rel="noopener">Stanford Encyclopedia of Philosophy · Tiantai Buddhism</a></p>
+    </article>
+  </div>
+
+  <div class="plates">
+    <figure class="plate">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/d/de/Clasm_Chludov.jpg" alt="흘루도프 시편의 한 면. 위에는 십자가의 그리스도에게 장대 끝 해면을 내미는 병사, 아래에는 둥근 그리스도 성상에 장대로 회칠하는 성상파괴론자가 그려져 있다" loading="lazy">
+      <figcaption>『흘루도프 시편』 67r, 십자가형과 성상에 회칠하는 파괴론자 · 작가 미상 · 9세기 중엽 · 모스크바 국립역사박물관 · <a href="https://commons.wikimedia.org/wiki/File:Clasm_Chludov.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
+    </figure>
+  </div>
+
+  <section aria-labelledby="sym-think">
+    <div class="label"><span class="tag" id="sym-think">통합적 사유</span></div>
+    <aside class="crit"><span class="k">SYMPOSIUM</span>지의가 죽은 뒤 한 세기가 더 지나서야 비잔티움의 논쟁이 시작되었다. 두 이야기 사이에 영향 관계는 없다. 비교할 수 있는 것은 ‘담는다’는 말의 쓰임이다. 히에리아의 결정문에서 담는다는 것은 테두리를 두르는 일이다. 테두리 안에 든 것은 무한할 수 없으니 그림은 실패한다. 테오도로스는 테두리를 인정하면서, 거기 든 것은 본질이 아니라 한 사람의 얼굴이라고 답했다. 지의의 갖춤(具)에는 안과 밖이 없다. 마음은 삼천을 넣는 그릇이 아니고, 삼천도 마음에서 흘러나온 것이 아니다. 강의자의 생각으로는 세 입장이 재현의 세 태도를 보여 준다. 담을 수 없으니 그리지 않는다, 닮음으로 가리킨다, 부분이 이미 전체와 떨어져 있지 않다. 다만 지의가 말한 것은 그림이 아니라 수행하는 마음이므로, 셋째를 곧바로 이미지 이론으로 옮기면 그의 문제를 지우게 된다.</aside>
+  </section>
+
+  <section aria-labelledby="sym-q">
+    <div class="label"><span class="tag" id="sym-q">핵심 질문 · 실습</span></div>
+    <ol class="qs">
+      <li>누군가의 사진을 찢는 것이 불편하다면, 우리는 사진과 사람 사이에 어떤 관계를 믿고 있는가? 그 믿음은 흠숭에 가까운가, 공경에 가까운가?</li>
+      <li>지의는 “한 마음이 모든 것을 낳는다”를 왜 거부했는가? 그 문장을 받아들이면 삼제 가운데 무엇이 무너지는가?</li>
+      <li>실습 (10분) · 방금 떠오른 생각 하나를 한 줄로 적는다. 그 생각에 들어 있는 몸의 상태, 다른 사람, 장소를 세 칸에 나누어 적는다. 마지막으로 ‘이 생각에서 빠졌다고 여긴 것’ 하나를 적고, 정말 빠져 있었는지 두 줄로 답한다.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="sym-rev">
+    <div class="label"><span class="tag" id="sym-rev">복습</span></div>
+    <dl class="terms">
+      <dt>성상파괴 iconoclasm</dt><dd>성상의 제작과 공경을 금한 입장이다. 비잔티움에서는 730년 무렵~787년, 815~843년 두 차례 제국의 정책이 되었다.</dd>
+      <dt>위격 hypostasis</dt><dd>구체적으로 있는 ‘누구’다. 테오도로스는 그림이 보여 주는 것이 본성이 아니라 위격이라고 했다.</dd>
+      <dt>공경과 흠숭 proskynēsis · latreia</dt><dd>성상에 드릴 수 있는 존경과 신에게만 드리는 예배다. 787년 공의회 결정의 핵심 구별이다.</dd>
+      <dt>삼제 三諦</dt><dd>공·가·중의 세 진리다. 임시로 드러난 모습도 진리의 한 면으로 본다.</dd>
+      <dt>십법계 十法界</dt><dd>지옥에서 부처까지 열 가지 존재의 경계다. 천태에서는 각 경계가 나머지를 모두 갖춘다.</dd>
+      <dt>일념삼천 一念三千</dt><dd>스치는 한 생각이 존재의 모든 방식을 갖춘다는 관법이다. 마음이 세계를 낳는다는 뜻이 아니다.</dd>
+    </dl>
+    <p class="next">NEXT · DAY 034 — 마음 하나</p>
+  </section>
+
+  <aside class="vocab" aria-label="이 면의 단어">
+    <span class="k">WORDS · 이 면의 영어 표현</span>
+    <ul>
+      <li data-kind="crit"><b class="term">iconoclasm</b> <span class="pos">n.</span> <span class="ko">성상파괴 · 우상 타파</span> <span class="ex">Byzantine iconoclasm was an argument about what an image is.</span></li>
+      <li data-kind="ielts"><b class="term">dilemma</b> <span class="pos">n.</span> <span class="ko">양도논법 · 진퇴양난</span> <span class="ex">The council of 754 put the painter in a dilemma.</span></li>
+      <li data-kind="crit"><b class="term">icon</b> <span class="pos">n.</span> <span class="ko">성상 · 도상</span> <span class="ex">Honour paid to the icon passes to the person it shows.</span></li>
+    </ul>
+  </aside>
+
+    <aside class="rail rail-left" data-auto aria-label="지난 호"><div class="rail-in">
+    <section class="rbox" aria-labelledby="past-symposium"><details open>
+      <summary class="label"><span class="tag" id="past-symposium">지난 호</span> 3면 · 최근 10</summary>
+      <ul class="rlist">
+        <li><span class="d">12.21 · No. 038</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-12-21.html#symposium">DAY 32 · 빛의 위계</a></li>
+        <li><span class="d">12.18 · No. 037</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-12-18.html#symposium">DAY 31 · 철학의 위안</a></li>
+        <li><span class="d">12.16 · No. 036</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-12-16.html#symposium">DAY 30 · 두 도시</a></li>
+        <li><span class="d">12.14 · No. 035</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-12-14.html#symposium">DAY 29 · 공(空)</a></li>
+        <li><span class="d">12.07 · No. 034</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-12-07.html#symposium">DAY 26 · 하나에서 흘러나오는 세계</a></li>
+        <li><span class="d">12.02 · No. 033</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-12-02.html#symposium">DAY 24 · 사물의 본성</a></li>
+        <li><span class="d">11.30 · No. 032</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-11-30.html#symposium">DAY 23 · 건축의 세 덕목</a></li>
+        <li><span class="d">11.27 · No. 031</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-11-27.html#symposium">DAY 22 · 공화정과 자연법</a></li>
+        <li><span class="d">11.23 · No. 029</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-11-23.html#symposium">DAY 20 · 헬레니즘의 지식 도시</a></li>
+        <li><span class="d">11.20 · No. 028</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-11-20.html#symposium">DAY 19 · 판단 중지</a></li>
+      </ul>
+      <a class="rmore" href="https://uphillpark.github.io/Morning-Crits/archive.html#sheet-3">전체 보기 → Archive</a>
+    </details></section>
+  </div></aside><!--/rail-->
+  <aside class="rail rail-right" data-auto aria-label="Sheet tools"><div class="rail-in">
+    <section class="rbox" aria-labelledby="prog-h"><details open>
+      <summary class="label"><span class="tag" id="prog-h">진도</span> 6개월 시간표</summary>
+      <p class="rnote">DAY 033 / 156 · I 고대</p>
+      <div class="bar"><i style="width:21.2%"></i></div>
+      <ul class="rlist">
+        <li><span class="d">I 고대</span>35회</li>
+        <li><span class="d">II 중세</span>22회</li>
+        <li><span class="d">III 근세</span>26회</li>
+        <li><span class="d">IV 계몽과 19세기</span>36회</li>
+        <li><span class="d">V 20세기</span>37회</li>
+      </ul>
+    </details></section>
+    <section class="rbox" aria-labelledby="next-h"><details open>
+      <summary class="label"><span class="tag" id="next-h">다음 강의</span> </summary>
+      <ul class="rlist">
+        <li><span class="d">DAY 034 · 12.25</span>마음 하나</li>
+        <li><span class="d">DAY 035 · 12.28</span>고대 정리</li>
+        <li><span class="d">DAY 036 · 12.30</span>덕 있는 도시</li>
+        <li><span class="d">DAY 037 · 01.01</span>존재와 본질</li>
+        <li><span class="d">DAY 038 · 01.04</span>철학의 자기모순인가</li>
+      </ul>
+    </details></section>
+  </div></aside><!--/rail-->
+
+  <footer>
+    <p>Daily Symposium DAY 033 · Morning Crit No. 039. 사실과 학계의 해석, 강의자의 비평을 구분해 적었다. 『마하지관』 인용은 CBETA 대정장 T46 no.1911 원문(권1, 권5)에서, 히에리아 결정문과 요한의 글은 Fordham 자료집의 영어 번역에서 확인했고, 우리말 번역은 강의자의 것이다.</p>
+  </footer>
+</main>
+
+<main class="sheet" id="page-unit" data-unit="ADS8" data-school="RCA" data-concept="expanded field" hidden>
+  <header class="mast">
+    <div>
+      <h1>Unit Brief</h1>
+      <p class="sub">AA · RCA · Bartlett unit briefs, read for the theory underneath them</p>
+    </div>
+    <div class="tblock" aria-label="Issue information">
+      <div><b>Issue</b>No. 039</div>
+      <div><b>Date</b>2026.12.23 WED</div>
+      <div><b>Unit</b>RCA ADS8</div>
+      <div><b>Brief</b>2025–26</div>
+      <div><b>Concept</b>Expanded field</div>
+      <div><b>Rev</b>A</div>
+    </div>
+  </header>
+
+  <section class="lec-head" aria-labelledby="unit-h">
+    <div class="label"><span class="tag">RCA ADS8</span> Sport Stories: Beyond Competition, Towards New Politics of Movement</div>
+    <h2 id="unit-h">Not a longer list: what ADS8 borrows when it calls sport an expanded field</h2>
+    <p class="deck">ADS8 puts raves and cycle delivery beside Olympic disciplines and calls the result an expanded field. The phrase comes from Rosalind Krauss, and in her hands it meant a diagram with rules. A portfolio that uses the words should be able to draw the diagram.</p>
+    <p class="credits">Studio tutors: Ippolito Pestellini, Erica Petrillo and Marisa Musing</p>
+  </section>
+
+  <blockquote class="brief">“This year, ADS8 approaches sport as an expanded field, encompassing Olympic and non-Olympic disciplines, but also less obviously “sporty” practices: raves, urban dance, cycle delivery, arbonauts, and other forms of urban movement – all instances of bodies in motion shaping collective life in the contemporary space.”<cite>RCA ADS8 brief, 2025–26 · <a href="https://www.rca.ac.uk/study/programme-finder/architecture-ma/ads8-202526/" target="_blank" rel="noopener">Royal College of Art</a></cite></blockquote>
+
+  <section aria-labelledby="unit-essay">
+    <div class="label"><span class="tag" id="unit-essay">The lineage</span></div>
+    <div class="essay">
+      <h3>1 · Why sport needs a field</h3>
+      <p>The brief describes sport as “a contested, ideological terrain”. Stadiums and pools carry political memory; megaevents launder reputations; the sporting body is “disciplined, celebrated, racialised, gendered”. Meanwhile the ordinary ground is disappearing: the brief counts 250 school playing fields lost in England between 2010 and 2021. What survives moves into “interstitial spaces – underpasses, plazas, rooftops”.</p>
+      <p>An architect who accepts the usual category, sport as competition on a marked pitch, can only design more pitches. Expanding the field makes the courier and the raver legitimate subjects, and so makes the underpass a legitimate site. The brief names no source for the phrase. The genealogy below is the editor’s reading, but any critic at an RCA review will hear Krauss in it.</p>
+
+      <h3>2 · Krauss’s square</h3>
+      <p>“Sculpture in the Expanded Field” appeared in <i>October</i> 8 in spring 1979. Krauss’s target was a critical habit. Corridors with monitors, lines cut in the desert and Mary Miss’s excavated pit were all being called sculpture, until the category had become “almost infinitely malleable”. Historicist critics made the new work safe by finding it ancestors. Krauss objected that sculpture is “a historically bounded category and not a universal one”, tied to the logic of the monument.</p>
+      <p>By the early 1960s, she argued, modernist sculpture could be defined only by exclusion, as the sum of not-landscape and not-architecture. Her move was to take those two negatives and restore their positives. Using the Klein group from mathematics and its structuralist cousin, she turned a binary into four terms, and four terms into four positions. Sculpture became one corner. The others were site construction (landscape and architecture), marked sites (landscape and not-landscape) and axiomatic structures (architecture and not-architecture).</p>
+      <p>The result is “expanded but finite”. That is the part most borrowings forget. Krauss was not saying that anything goes. She later described the essay’s origin as a “fit of pique, a kind of tirade against pluralism”.</p>
+
+      <h3>3 · The playing field was already there</h3>
+      <p>Sport makes two appearances in the essay, and they pull in opposite directions. First, Krauss mocks critics who haul Toltec ballcourts into evidence as ancestors of the new sculpture; ballcourts, she says, are precisely not sculpture. A few pages later she lists things that are both landscape and architecture at once, a combination other cultures have thought “with great ease”: labyrinths, Japanese gardens, and “the ritual playing fields and processionals of ancient civilizations”.</p>
+      <p>For ADS8 this is a gift and a warning. The gift: the playing field is a model case of the position Western art had suppressed, ground and building together. The warning: if every moving body becomes sport, the word goes the way of sculpture in 1979. A delivery rider is working, under time pressure, for pay. To call the ride sport may reveal its skill, or it may hide its labour.</p>
+
+      <h3>4 · Architecture’s turn, and the objections</h3>
+      <p>Anthony Vidler moved the phrase across in “Architecture’s Expanded Field” (<i>Artforum</i>, April 2004). After decades of “self-imposed autonomy”, he wrote, architecture had found three new unifying principles: landscape, biological analogy and an enlarged idea of programme. The third is where ADS8 works. Its students write rules, tools and events before they draw enclosures.</p>
+      <p>Notice what changed, though. Krauss’s field was generated by an opposition; Vidler’s is closer to a survey of tendencies. A 2007 Princeton symposium, published as <i>Retracing the Expanded Field</i> (2014), returned to the method itself. Mary Miss, whose pit opens Krauss’s essay, recalled her doubts about being placed in a system of differences: her interest lay in how things join. That objection matters for a studio about communities. People do not experience themselves as corners of a square.</p>
+      <p>The body brings a second lineage. Michel Foucault’s chapter on “docile bodies” in <i>Discipline and Punish</i> (1975) treats training as a technique of power that works through the division of space and time. A lane, a whistle and a changing-room door are small instruments of that kind. When the brief asks students to “rewrite their ‘rules’”, it asks for the redesign of those instruments, not only of the roof above them.</p>
+
+      <h3>5 · What the portfolio has to prove</h3>
+      <p>First, <strong>draw the square</strong>. The brief supplies oppositions: “spectacle versus informal play”, “norms versus freedom”. Choose one pair, add its negatives, and place real practices at each corner. If a corner stays empty, that is a design site.</p>
+      <p>Second, <strong>draw the rules as geometry</strong>. Take one regulation pitch and one unofficial use of the same ground, at the same scale. Show lines, sightlines, timings and who is excluded. Then change one rule and redraw the plan. The proposal is the difference between the two sheets.</p>
+      <p>Third, <strong>let the ground keep its history</strong>. The brief illustrates Moscow’s Moskva Pool, an open-air pool made in the foundations of the unbuilt Palace of the Soviets, where a cathedral had been demolished in 1931; the cathedral was later rebuilt on the spot. Few sections explain better how swimming can occupy a political void. The studio’s Naples base, Scugnizzo Liberato, a former juvenile detention centre, invites a similar cut through discipline and play.</p>
+      <p>Film should carry duration and fatigue, which plans cannot. A 1:20 model with movable boundaries can test the rule change with the people who would play by it.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="unit-read">
+    <div class="label"><span class="tag" id="unit-read">Read next</span></div>
+    <ul class="briefs">
+      <li><b>Spyros Papapetros and Julian Rose (eds), <i>Retracing the Expanded Field: Encounters between Art and Architecture</i> (MIT Press, 2014).</b> Reprints Krauss’s essay as it looked in <i>October</i> and lets artists and historians argue with it. Start with the essay, then Mary Miss.<p class="src"><a href="https://jaeonline.org/issue-article/retracing-expanded-field-encounters-between-art-and-architecture/" target="_blank" rel="noopener">Review, Journal of Architectural Education</a></p></li>
+      <li><b>Anthony Vidler, “Architecture’s Expanded Field”, <i>Artforum</i> (April 2004).</b> Short and quotable. Read it to decide whether architecture’s version still has a structure, or only a wider reach.<p class="src"><a href="https://www.artforum.com/features/architectures-expanded-field-168456/" target="_blank" rel="noopener">Artforum</a></p></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="unit-q">
+    <div class="label"><span class="tag" id="unit-q">For your portfolio</span></div>
+    <aside class="crit"><span class="k">UNIT Q</span>Which opposition holds your chosen sport in place, and what space appears when you draw the position that is both of its terms at once?</aside>
+    <p class="src">Also in: AA Dip19 (typology / non-typology), RCA ADS9 (nature as construct), Bartlett PG23 (improper architecture)</p>
+  </section>
+
+  <aside class="vocab" aria-label="Words from this sheet">
+    <span class="k">WORDS · from this sheet</span>
+    <ul>
+      <li data-kind="crit"><b class="term">expanded field</b> <span class="pos">n.</span> <span class="ko">확장된 장 · 대립항으로 넓힌 범주의 구조</span> <span class="ex">ADS8 approaches sport as an expanded field</span></li>
+      <li data-kind="crit"><b class="term">marked site</b> <span class="pos">n.</span> <span class="ko">표시된 장소 · 땅에 흔적을 남긴 작업</span> <span class="ex">marked sites (landscape and not-landscape)</span></li>
+      <li data-kind="crit"><b class="term">interstitial</b> <span class="pos">adj.</span> <span class="ko">틈새의 · 사이에 낀</span> <span class="ex">interstitial spaces – underpasses, plazas, rooftops</span></li>
+      <li data-kind="ielts"><b class="term">malleable</b> <span class="pos">adj.</span> <span class="ko">쉽게 변형되는 · 유연한</span> <span class="ex">the category had become “almost infinitely malleable”</span></li>
+      <li data-kind="ielts"><b class="term">finite</b> <span class="pos">adj.</span> <span class="ko">유한한 · 한정된</span> <span class="ex">The result is “expanded but finite”.</span></li>
+      <li data-kind="ielts"><b class="term">pluralism</b> <span class="pos">n.</span> <span class="ko">다원주의</span> <span class="ex">a kind of tirade against pluralism</span></li>
+    </ul>
+  </aside>
+
+    <aside class="rail rail-left" data-auto aria-label="지난 호"><div class="rail-in">
+    <section class="rbox" aria-labelledby="past-unit"><details open>
+      <summary class="label"><span class="tag" id="past-unit">지난 호</span> 4면 · 최근 10</summary>
+      <ul class="rlist">
+        <li><span class="d">12.21 · No. 038</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-12-21.html#unit">AA Dip15 · affinity</a></li>
+        <li><span class="d">12.18 · No. 037</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-12-18.html#unit">Bartlett PG24 · commons</a></li>
+        <li><span class="d">12.16 · No. 036</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-12-16.html#unit">RCA ADS7 · intra-action</a></li>
+        <li><span class="d">12.14 · No. 035</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-12-14.html#unit">AA Dip5 · reterritorialisation</a></li>
+        <li><span class="d">12.07 · No. 034</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-12-07.html#unit">AA Dip4 · homeostasis</a></li>
+        <li><span class="d">12.02 · No. 033</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-12-02.html#unit">RCA ADS9 · wild</a></li>
+        <li><span class="d">11.30 · No. 032</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-11-30.html#unit">AA Dip14 · dwelling</a></li>
+        <li><span class="d">11.27 · No. 031</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-11-27.html#unit">cross cross · agency</a></li>
+        <li><span class="d">11.23 · No. 029</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-11-23.html#unit">AA Dip20 · conservatory</a></li>
+        <li><span class="d">11.20 · No. 028</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-11-20.html#unit">Bartlett PG11 · access to tools</a></li>
+      </ul>
+      <a class="rmore" href="https://uphillpark.github.io/Morning-Crits/archive.html#sheet-4">전체 보기 → Archive</a>
+    </details></section>
+  </div></aside><!--/rail-->
+  <aside class="rail rail-right" data-auto aria-label="Sheet tools"><div class="rail-in">
+    <section class="rbox" aria-labelledby="cov-h"><details open>
+      <summary class="label"><span class="tag" id="cov-h">유닛 지도</span> 다룬 유닛</summary>
+      <ul class="rlist">
+        <li><span class="d">AA · 11 / 19</span><div class="bar"><i style="width:57.9%"></i></div><span class="sub">남은 유닛: Dip1, Dip2, Dip6, Dip9, Dip10, Dip16, Dip17, Dip19</span></li>
+        <li><span class="d">RCA · 7 / 14</span><div class="bar"><i style="width:50.0%"></i></div><span class="sub">남은 유닛: ADS1, ADS2, ADS3, ADS10, ADS11, ADS12, ADS13</span></li>
+        <li><span class="d">Bartlett · 5 / 12</span><div class="bar"><i style="width:41.7%"></i></div><span class="sub">남은 유닛: PG13, PG14, PG16, PG18, PG20, PG21, PG22</span></li>
+      </ul>
+    </details></section>
+    <section class="rbox" aria-labelledby="rot-h"><details>
+      <summary class="label"><span class="tag" id="rot-h">요일 순환</span> </summary>
+      <p class="rnote">월 AA · 수 RCA · 금 Bartlett · 매달 마지막 금요일 학교 간 비교</p>
+    </details></section>
+  </div></aside><!--/rail-->
+
+  <footer>
+    <p>Unit Brief · Morning Crit No. 039. Quotations from the brief are verbatim from the RCA page (updated 15 October 2025). Krauss is quoted from the 1979 essay; the lineage is the editor’s reading, not the studio’s.</p>
+  </footer>
+</main>
+
+<main class="sheet" id="page-screen" data-medium="Photography" data-work="Ancient Ruins in the Cañon de Chelle (1873)" hidden>
+  <header class="mast">
+    <div>
+      <h1>Mood Screen</h1>
+      <p class="sub">One classic a day — film, painting, documentary, photography — to build a visual vocabulary</p>
+    </div>
+    <div class="tblock" aria-label="Issue information">
+      <div><b>Issue</b>No. 039</div>
+      <div><b>Date</b>2026.12.23 WED</div>
+      <div><b>Medium</b>Photography</div>
+      <div><b>Year</b>1873</div>
+      <div><b>Origin</b>United States</div>
+      <div><b>Rev</b>A</div>
+    </div>
+  </header>
+
+  <div class="plates">
+    <figure class="plate">
+      <img src="https://www.artic.edu/iiif/2/3cf1cc31-4dbc-88fe-124d-b4e5f32112d5/full/843,/0/default.jpg" alt="Sepia photograph of an immense sandstone cliff streaked with dark vertical stains. Pale masonry rooms sit in a shadowed hollow partway up; broken walls and small standing figures appear on the ground below, with scrub in front" loading="lazy">
+      <figcaption>Ancient Ruins in the Cañon de Chelle, N.M. In a niche 50 feet above present Cañon bed · Timothy O’Sullivan · 1873 · Art Institute of Chicago · <a href="https://www.artic.edu/artworks/140416/ancient-ruins-in-the-canon-de-chelle-n-m-in-a-niche-50-feet-above-present-canon-bed" target="_blank" rel="noopener">Art Institute of Chicago</a></figcaption>
+    </figure>
+  </div>
+
+  <section class="lec-head" aria-labelledby="scr-h">
+    <div class="label"><span class="tag">Today’s screening</span> Photography · United States · 1873</div>
+    <h2 id="scr-h"><i>Ancient Ruins in the Cañon de Chelle</i> · 캐니언 드 셰이의 고대 유적</h2>
+    <p class="credits">Timothy O’Sullivan · 1873 · United States · albumen print, 27.4 × 20.1 cm · from the Wheeler survey west of the 100th meridian</p>
+    <p class="deck">Why this one: it shows architecture losing the frame to geology, and gaining force from the loss. O’Sullivan was working for a military survey, not a gallery. The Art Institute notes that his sparse views are sometimes seen as forerunners of modernism, but were probably meant to share the graphic plainness of maps and charts. You get severity without a style. Rosalind Krauss, the critic behind today’s Unit Brief, took up the same problem in “Photography’s Discursive Spaces” (1982): an O’Sullivan print means one thing on a gallery wall and another in a geology book.</p>
+  </section>
+
+  <section aria-labelledby="scr-obs">
+    <div class="label"><span class="tag" id="scr-obs">Three things to watch for</span></div>
+    <ol class="observe">
+      <li><span class="cat">Composition / Framing</span><strong>No sky, no way out</strong><p>The cliff runs past the top edge and both sides. With no horizon, you cannot tell how high it goes, so the wall feels larger than any measured height. The rooms sit well below the centre, leaving more than half the picture to bare rock. An elevation drawing could borrow this: crop the context until it presses on the building.</p></li>
+      <li><span class="cat">Materiality / Texture</span><strong>Two kinds of line</strong><p>Dark stains fall down the stone while fine striations cross it at a slant. Together they read almost like hatching. The masonry is made of the same pale stuff, yet its straight edges and square corners separate it at once. Geometry, not colour, tells you what was built.</p></li>
+      <li><span class="cat">Human scale</span><strong>Find the people late</strong><p>Look at the broken walls on the ground, at far left, then at the rooms in the niche. Small figures stand there, easily missed. Once you find them the whole cliff changes size. The caption does similar work in words, giving “50 feet” as a plain fact.</p></li>
+    </ol>
+  </section>
+
+  <section class="gentest" aria-labelledby="scr-gen" data-combo="3" data-model="gemini-3.1-flash-lite-image" data-ban="ancient ruins|cañon de chelle|canon de chelle|canyon de chelly|de chelly|de chelle|chelle|chelly|white house|o'sullivan|o’sullivan|osullivan|timothy|wheeler|wheeler survey|100th meridian|navajo|anasazi|pueblo|puebloan|arizona|new mexico|cliff dwelling|cliff dwellings|캐니언 드 셰이|오설리번">
+    <div class="label"><span class="tag" id="scr-gen">Your frame · generative test</span> gemini-3.1-flash-lite-image · 1K · text only</div>
+
+    <div class="framebox">
+      <span class="k">YOUR FRAME · one still + three words</span>
+      <p>Example keywords: <i>streaked rock face · hard side sun · tucked-in masonry</i></p>
+      <pre class="prompt">streaked rock face, hard side sun, tucked-in masonry, a small shelter under an overwhelming wall, no sky, sepia and cream, the dry silence of a survey record</pre>
+    </div>
+
+    <div class="gen-row">
+      <figure class="gen noimg" data-slot="a" data-status="quota">
+        <div class="gfail">크레딧 소진 · credit used up</div>
+        <figcaption><b>A · Reproduction</b> · not generated</figcaption>
+      </figure>
+      <figure class="gen noimg" data-slot="b1" data-status="quota" data-kind="Concept art">
+        <div class="gfail">크레딧 소진 · credit used up</div>
+        <figcaption><b>B1 · Concept art</b> · not generated</figcaption>
+      </figure>
+      <figure class="gen noimg" data-slot="b2" data-status="quota" data-kind="Architectural drawing">
+        <div class="gfail">크레딧 소진 · credit used up</div>
+        <figcaption><b>B2 · Architectural drawing</b> · not generated</figcaption>
+      </figure>
+    </div>
+
+    <div class="gen-row">
+      <div class="gprompt" data-slot="a">
+        <span class="k">A · reproduction prompt · 70 words</span>
+        <pre class="prompt">Albumen print from a glass-plate negative, <del>Wheeler Survey, 1873</del><ins>1870s survey photograph</ins>, portrait. An immense <del>Canyon de Chelly</del><ins>sandstone</ins> wall fills the frame, sky shut out: a streaked rock face, hard side sun, tucked-in <del>cliff dwellings</del><ins>masonry rooms</ins> small inside one dark hollow, more broken walls on the ground below, two or three people barely visible. Warm sepia and cream, deep brown shadow, dry scrub, crisp grain of stone, edges slightly faded. no text, no signature, no seal</pre>
+        <p class="avoid">Avoided 3 explicit terms</p>
+      </div>
+      <div class="gprompt" data-slot="b1">
+        <span class="k">B1 · mood transfer · Concept art · 55 words</span>
+        <pre class="prompt">Concept art, matte gouache: a public bathhouse for quarry workers cut into an abandoned marble pit, streaked rock face, hard side sun, tucked-in masonry stairs and changing rooms around a still black pool. Sepia, cream and burnt umber only, no sky, minute bathers, silence of an old expedition record. no text, no signature, no seal</pre>
+        <dl class="carry"><dt>cliff that shuts out the sky</dt><dd>quarry walls closing over a bathhouse</dd><dt>rooms in a dark hollow</dt><dd>changing rooms around a black pool</dd><dt>figures found late</dt><dd>minute bathers</dd></dl>
+      </div>
+      <div class="gprompt" data-slot="b2">
+        <span class="k">B2 · mood transfer · Architectural drawing · 52 words</span>
+        <pre class="prompt">Architectural section drawing, sepia ink and dry wash on cream paper: a seed archive built inside a disused railway cutting, streaked rock face in long ruled hatching, hard side sun casting one diagonal shadow, tucked-in masonry vaults, tiny keepers on ladders. Flat, exact, survey-like, mostly rock. no text, no signature, no seal</pre>
+        <dl class="carry"><dt>stains and striations</dt><dd>long ruled hatching</dd><dt>geology larger than building</dt><dd>a section that is mostly rock</dd><dt>survey plainness</dt><dd>flat, exact line and dry wash</dd></dl>
+      </div>
+    </div>
+
+    <div class="gnotes">
+      <div class="tablewrap"><table class="gscores">
+        <thead><tr><th>Image</th><th>Style / Mood</th><th>Composition / Independence</th><th>Architecture</th><th>Prompt</th><th>Avg</th><th>Palette ΔE</th><th>Layout r</th></tr></thead>
+        <tbody>
+          <tr><td>A · reproduction</td><td colspan="7">not generated · credit used up</td></tr>
+          <tr><td>B1 · concept art</td><td colspan="7">not generated · credit used up</td></tr>
+          <tr><td>B2 · architectural drawing</td><td colspan="7">not generated · credit used up</td></tr>
+        </tbody>
+      </table></div>
+      <div class="gfeed">
+        <div class="worked"><h4>What worked</h4><ul><li>No images to judge. The prompts passed the word-count and ban checks, and an open-access reference is ready at the Art Institute of Chicago.</li></ul></div>
+        <div class="mismatch"><h4>What didn’t match, and why</h4><ul><li>The first call (A) returned quota, so B1 and B2 were not sent. This is the tenth test in a row without images (since 2026-11-23).</li></ul></div>
+        <div class="fixes"><h4>Next issue’s prompt changes</h4><ul><li>Once credit is restored, run these three prompts unchanged first, A against the Art Institute reference at 3:4.</li><li>If A puts the rooms at the centre, add “rooms low in the frame, bare rock above”.</li><li>If B1 turns into fantasy scenery, replace “silence of an old expedition record” with “plain, documentary, unheroic”.</li></ul></div>
+      </div>
+      <p class="gnote">Scores: five judges per axis, majority of three within ±5 of the median. Judge details stay in prompts/screen-log.json. Originals in the <a href="https://drive.google.com/drive/folders/1adFL7U0zR4SfcoS0CCTODaWoMTPK0Liu" target="_blank" rel="noopener">mood screen</a> Drive folder.</p>
+    </div>
+  </section>
+
+  <aside class="vocab" aria-label="Words from this sheet">
+    <span class="k">WORDS · from this sheet</span>
+    <ul>
+      <li data-kind="crit"><b class="term">striation</b> <span class="pos">n.</span> <span class="ko">줄무늬 결 · 평행한 가는 줄</span> <span class="ex">fine striations cross it at a slant</span></li>
+      <li data-kind="crit"><b class="term">niche</b> <span class="pos">n.</span> <span class="ko">벽감 · 움푹 들어간 자리</span> <span class="ex">the rooms in the niche</span></li>
+      <li data-kind="crit"><b class="term">crop</b> <span class="pos">v.</span> <span class="ko">화면을 잘라 내다</span> <span class="ex">crop the context until it presses on the building</span></li>
+      <li data-kind="ielts"><b class="term">forerunner</b> <span class="pos">n.</span> <span class="ko">선구자 · 전조</span> <span class="ex">forerunners of modernism</span></li>
+      <li data-kind="ielts"><b class="term">severity</b> <span class="pos">n.</span> <span class="ko">엄격함 · 간결한 엄정함</span> <span class="ex">You get severity without a style.</span></li>
+    </ul>
+  </aside>
+
+    <aside class="rail rail-left" data-auto aria-label="지난 호"><div class="rail-in">
+    <section class="rbox" aria-labelledby="past-screen"><details open>
+      <summary class="label"><span class="tag" id="past-screen">지난 호</span> 5면 · 최근 10</summary>
+      <ul class="rlist">
+        <li><span class="d">12.21 · No. 038</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-12-21.html#screen">The Nave and Choir of the Mariakerk in Utrecht (1641)</a><span class="sub">Painting</span></li>
+        <li><span class="d">12.18 · No. 037</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-12-18.html#screen">Ōhashi Atake no yūdachi / Sudden Shower over Shin-Ōhashi Bridge and Atake (1857)</a><span class="sub">Print</span></li>
+        <li><span class="d">12.16 · No. 036</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-12-16.html#screen">Night Mail (1936)</a><span class="sub">Documentary</span></li>
+        <li><span class="d">12.14 · No. 035</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-12-14.html#screen">Metropolis (1927)</a><span class="sub">Film</span></li>
+        <li><span class="d">12.07 · No. 034</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-12-07.html#screen">A Sea of Steps — Wells Cathedral (1903)</a><span class="sub">Photography</span></li>
+        <li><span class="d">12.02 · No. 033</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-12-02.html#screen">Manhatta (1921)</a><span class="sub">Film</span></li>
+        <li><span class="d">11.30 · No. 032</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-11-30.html#screen">Donggwoldo / Painting of the Eastern Palaces (late 1820s)</a><span class="sub">Painting</span></li>
+        <li><span class="d">11.27 · No. 031</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-11-27.html#screen">Cubiculum from the Villa of P. Fannius Synistor at Boscoreale (ca. 50–40 BCE)</a><span class="sub">Painting</span></li>
+        <li><span class="d">11.23 · No. 029</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-11-23.html#screen">Pather Panchali (1955)</a><span class="sub">Film</span></li>
+        <li><span class="d">11.20 · No. 028</span><a href="https://uphillpark.github.io/Morning-Crits/issues/2026-11-20.html#screen">Melencolia I (1514)</a><span class="sub">Print</span></li>
+      </ul>
+      <a class="rmore" href="https://uphillpark.github.io/Morning-Crits/archive.html#sheet-5">전체 보기 → Archive</a>
+    </details></section>
+  </div></aside><!--/rail-->
+  <aside class="rail rail-right" data-auto aria-label="Sheet tools"><div class="rail-in">
+    <section class="rbox" aria-labelledby="mix-h"><details open>
+      <summary class="label"><span class="tag" id="mix-h">최근 7편</span> 매체 분포</summary>
+      <ul class="rlist">
+        <li><span class="d">Film</span>2편</li>
+        <li><span class="d">Painting</span>1편</li>
+        <li><span class="d">Documentary</span>1편</li>
+        <li><span class="d">Photography</span>2편</li>
+        <li><span class="d">Print</span>1편</li>
+      </ul>
+      <p class="rnote">지금까지 27편</p>
+    </details></section>
+    <section class="rbox" aria-labelledby="frame-h"><details>
+      <summary class="label"><span class="tag" id="frame-h">남기는 법</span> </summary>
+      <p class="rnote">마음에 든 프레임 한 장 + 그 이미지를 설명하는 영어 키워드 세 개.</p>
+    </details></section>
+  </div></aside><!--/rail-->
+
+  <footer>
+    <p>Mood Screen · Morning Crit No. 039. Date, medium and size checked against the Art Institute of Chicago record, which places the canyon in Arizona although the original caption says N.M. Image generation was not run: the Gemini credit is used up.</p>
+  </footer>
+</main>
+
+<main class="sheet" id="page-words" hidden>
+  <header class="mast">
+    <div>
+      <h1>Word Desk</h1>
+      <p class="sub">오늘 다섯 면에서 모은 단어 — IELTS 7.0 학술 어휘와 AA 크리틱 용어.</p>
+    </div>
+    <div class="tblock" aria-label="Issue information">
+      <div><b>Issue</b>No. 039</div>
+      <div><b>Date</b>2026.12.23 WED</div>
+      <div><b>IELTS</b>12</div>
+      <div><b>AA Crit</b>12</div>
+    </div>
+  </header>
+  <section aria-labelledby="words-h">
+    <div class="label"><span class="tag" id="words-h">Today’s words</span> 24 terms</div>
+    <div class="tablewrap words"><table>
+      <thead><tr><th>Term</th><th>POS</th><th>뜻 · 예문</th><th>Kind</th><th>Sheet</th></tr></thead>
+      <tbody><tr><td>waive</td><td class="m">v.</td><td>(권리·요구를) 포기하다<br><small>…to “irrevocably waive” all moral rights in the design.</small></td><td class="kind ielts">IELTS 7.0</td><td class="m">Morning Crit</td></tr>
+<tr><td>moral rights</td><td class="m">n.</td><td>저작인격권(저작자로 이름을 밝히고 작품의 훼손을 막을 권리)<br><small>…waive all moral rights in the design.</small></td><td class="kind crit">AA CRIT</td><td class="m">Morning Crit</td></tr>
+<tr><td>honorarium</td><td class="m">n.</td><td>사례비, 공모 2단계 참가자에게 주는 정액 보수<br><small>…honorarium for each of up to five shortlisted teams.</small></td><td class="kind crit">AA CRIT</td><td class="m">Morning Crit</td></tr>
+<tr><td>iniquitous</td><td class="m">adj.</td><td>매우 부당한, 불공정한<br><small>…standards that would flush out “iniquitous practices”.</small></td><td class="kind ielts">IELTS 7.0</td><td class="m">Morning Crit</td></tr>
+<tr><td>viability assessment</td><td class="m">n.</td><td>사업성 평가(개발이 공공 기여를 감당할 수 있는지 따지는 검토)<br><small>…a “significant shift” since the original viability assessment.</small></td><td class="kind crit">AA CRIT</td><td class="m">Morning Crit</td></tr>
+<tr><td>trivialise</td><td class="m">v.</td><td>하찮은 것으로 만들다, 사소하게 다루다<br><small>…“the actual issue becomes trivialised behind the jargon”.</small></td><td class="kind ielts">IELTS 7.0</td><td class="m">Morning Crit</td></tr>
+<tr><td>subdivide</td><td class="m">v.</td><td>(이미 나뉜 것을) 다시 잘게 나누다<br><small>If a landlord can subdivide a floor faster than an inspector can read its plan…</small></td><td class="kind ielts">IELTS 7.0</td><td class="m">Thesis Desk</td></tr>
+<tr><td>ancillary</td><td class="m">adj.</td><td>부속의, 주된 공간을 보조하는<br><small>…what ancillary room does it need…?</small></td><td class="kind crit">AA CRIT</td><td class="m">Thesis Desk</td></tr>
+<tr><td>makeshift</td><td class="m">adj.</td><td>임시변통의, 급히 마련한<br><small>…reopens in makeshift stalls before the new hall is designed…</small></td><td class="kind ielts">IELTS 7.0</td><td class="m">Thesis Desk</td></tr>
+<tr><td>tributary</td><td class="m">n.</td><td>(강의) 지류<br><small>…where along the tributary should the public be able to see, test and refuse the water?</small></td><td class="kind ielts">IELTS 7.0</td><td class="m">Thesis Desk</td></tr>
+<tr><td>iconoclasm</td><td class="m">n.</td><td>성상파괴 · 우상 타파<br><small>Byzantine iconoclasm was an argument about what an image is.</small></td><td class="kind crit">AA CRIT</td><td class="m">Daily Symposium</td></tr>
+<tr><td>dilemma</td><td class="m">n.</td><td>양도논법 · 진퇴양난<br><small>The council of 754 put the painter in a dilemma.</small></td><td class="kind ielts">IELTS 7.0</td><td class="m">Daily Symposium</td></tr>
+<tr><td>icon</td><td class="m">n.</td><td>성상 · 도상<br><small>Honour paid to the icon passes to the person it shows.</small></td><td class="kind crit">AA CRIT</td><td class="m">Daily Symposium</td></tr>
+<tr><td>expanded field</td><td class="m">n.</td><td>확장된 장 · 대립항으로 넓힌 범주의 구조<br><small>ADS8 approaches sport as an expanded field</small></td><td class="kind crit">AA CRIT</td><td class="m">Unit Brief</td></tr>
+<tr><td>marked site</td><td class="m">n.</td><td>표시된 장소 · 땅에 흔적을 남긴 작업<br><small>marked sites (landscape and not-landscape)</small></td><td class="kind crit">AA CRIT</td><td class="m">Unit Brief</td></tr>
+<tr><td>interstitial</td><td class="m">adj.</td><td>틈새의 · 사이에 낀<br><small>interstitial spaces – underpasses, plazas, rooftops</small></td><td class="kind crit">AA CRIT</td><td class="m">Unit Brief</td></tr>
+<tr><td>malleable</td><td class="m">adj.</td><td>쉽게 변형되는 · 유연한<br><small>the category had become “almost infinitely malleable”</small></td><td class="kind ielts">IELTS 7.0</td><td class="m">Unit Brief</td></tr>
+<tr><td>finite</td><td class="m">adj.</td><td>유한한 · 한정된<br><small>The result is “expanded but finite”.</small></td><td class="kind ielts">IELTS 7.0</td><td class="m">Unit Brief</td></tr>
+<tr><td>pluralism</td><td class="m">n.</td><td>다원주의<br><small>a kind of tirade against pluralism</small></td><td class="kind ielts">IELTS 7.0</td><td class="m">Unit Brief</td></tr>
+<tr><td>striation</td><td class="m">n.</td><td>줄무늬 결 · 평행한 가는 줄<br><small>fine striations cross it at a slant</small></td><td class="kind crit">AA CRIT</td><td class="m">Mood Screen</td></tr>
+<tr><td>niche</td><td class="m">n.</td><td>벽감 · 움푹 들어간 자리<br><small>the rooms in the niche</small></td><td class="kind crit">AA CRIT</td><td class="m">Mood Screen</td></tr>
+<tr><td>crop</td><td class="m">v.</td><td>화면을 잘라 내다<br><small>crop the context until it presses on the building</small></td><td class="kind crit">AA CRIT</td><td class="m">Mood Screen</td></tr>
+<tr><td>forerunner</td><td class="m">n.</td><td>선구자 · 전조<br><small>forerunners of modernism</small></td><td class="kind ielts">IELTS 7.0</td><td class="m">Mood Screen</td></tr>
+<tr><td>severity</td><td class="m">n.</td><td>엄격함 · 간결한 엄정함<br><small>You get severity without a style.</small></td><td class="kind ielts">IELTS 7.0</td><td class="m">Mood Screen</td></tr></tbody>
+    </table></div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var DAY = 86400000;
+  function kstMidnight(d) {
+    var k = new Date(d.getTime() + 9 * 3600000);
+    return Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate());
+  }
+  var today = kstMidnight(new Date());
+  document.querySelectorAll('.dd[data-date]').forEach(function (el) {
+    var p = el.getAttribute('data-date').split('-');
+    var target = Date.UTC(+p[0], +p[1] - 1, +p[2]);
+    var n = Math.round((target - today) / DAY);
+    el.textContent = n > 0 ? 'D-' + n : (n === 0 ? '오늘' : '지남');
+    if (n >= 0 && n <= 3) el.classList.add('soon');
+  });
+
+  // Images that fail to load leave their caption and credit in place.
+  document.querySelectorAll('.plate img').forEach(function (img) {
+    function fail() { img.closest('.plate').classList.add('noimg'); }
+    if (img.complete && img.naturalWidth === 0) fail();
+    else img.addEventListener('error', fail);
+  });
+
+  // Rails: open on wide screens, folded under the sheet on narrow ones.
+  var wide = window.matchMedia('(min-width: 1440px)');
+  function fold() {
+    document.querySelectorAll('.rail details').forEach(function (d) {
+      if (!d.hasAttribute('data-default')) d.setAttribute('data-default', d.open ? 'open' : 'closed');
+      d.open = wide.matches ? d.getAttribute('data-default') === 'open' : false;
+    });
+  }
+  fold();
+  if (wide.addEventListener) wide.addEventListener('change', fold);
+
+  // Narrow screens: the next calendar item as one line under the masthead.
+  document.querySelectorAll('main.sheet').forEach(function (m) {
+    var next = null;
+    m.querySelectorAll('.cal li').forEach(function (li) {
+      var dd = li.querySelector('.dd');
+      if (!next && dd && dd.textContent !== '지남') next = li;
+    });
+    if (!next) return;
+    var a = document.createElement('a');
+    a.className = 'cal-next';
+    a.href = '#';
+    a.innerHTML = '<span class="k">NEXT</span><span class="dd"></span><span class="t"></span>';
+    a.querySelector('.dd').textContent = next.querySelector('.d').textContent + ' · ' + next.querySelector('.dd').textContent;
+    a.querySelector('.t').textContent = (next.querySelector('.t').firstChild || {}).textContent || '';
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var d = next.closest('details'); if (d) d.open = true;
+      next.scrollIntoView({ block: 'center' });
+    });
+    var mast = m.querySelector('.mast');
+    mast.parentNode.insertBefore(a, mast.nextSibling);
+  });
+
+  // Save as PDF: the browser's print dialog, every sheet on its own A4 page.
+  var pbtn = document.querySelector('.print-btn');
+  if (pbtn) pbtn.addEventListener('click', function () {
+    var t = document.title;
+    var tb = document.querySelector('main.sheet .tblock');
+    var issue = tb ? (tb.textContent.match(/No\.\s*\d+/) || [''])[0] : '';
+    var date = tb ? (tb.textContent.match(/\d{4}\.\d{2}\.\d{2}/) || [''])[0] : '';
+    document.title = ('Morning Crit ' + issue + ' ' + date).trim();
+    document.querySelectorAll('img[loading="lazy"]').forEach(function (img) { img.loading = 'eager'; });
+    setTimeout(function () { window.print(); document.title = t; }, 300);
+  });
+
+  var pages = {}, first = null;
+  document.querySelectorAll('main.sheet[id^="page-"]').forEach(function (m) {
+    var name = m.id.slice(5);
+    pages[name] = m;
+    if (!first) first = name;
+  });
+  var tabs = document.querySelectorAll('.tabs a[data-page]');
+  function show(name, scroll) {
+    if (!pages[name]) name = first;
+    Object.keys(pages).forEach(function (k) { pages[k].hidden = (k !== name); });
+    tabs.forEach(function (t) {
+      if (t.getAttribute('data-page') === name) t.setAttribute('aria-current', 'page');
+      else t.removeAttribute('aria-current');
+    });
+    if (scroll) window.scrollTo(0, 0);
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function (e) {
+      e.preventDefault();
+      var name = t.getAttribute('data-page');
+      try { history.replaceState(null, '', '#' + name); } catch (err) {}
+      show(name, true);
+    });
+  });
+  window.addEventListener('hashchange', function () { show(location.hash.slice(1), true); });
+  show(location.hash.slice(1), false);
+})();
+</script>
+
+
+</body></html>
