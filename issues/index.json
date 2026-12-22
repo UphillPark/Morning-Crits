@@ -1,5 +1,76 @@
 [
   {
+    "date": "2026-12-23",
+    "issue": 39,
+    "edition": "weekday",
+    "headline": "Win the prize, lose the project? The RIBA rewrites the terms of a Network Rail lighting contest after designers object that the winner would hand over every right and then leave",
+    "crit": "If a drawing can be bought and its author sent home, what exactly has the client purchased: an image, an instruction, or a judgement that still has to be exercised on site? Which part of your own project could someone else build without you, and which part could they not?",
+    "thesis": [
+      "장부에는 방이 13개, 실제로는 17개: 20대가 숨진 대학가 화재 건물은 쪼갠 원룸이었고, 같은 골목의 다른 건물에서도 닮은 개조가 확인됐다",
+      "목욕탕이 이웃의 안부를 묻는다: 낡은 면 단위 공공목욕탕을 노인의 몸에 맞게 고치자, 함께 씻으러 가고 전화를 거는 돌봄이 생겨났다",
+      "불탄 어판장이 성탄절에 다시 문을 연다: 묵호항은 판매 자리를 먼저 되살리고, 새 판매센터는 그다음에 짓는다",
+      "1월 4일, 교실은 다시 교실이 되어야 한다: 케냐 당국이 학교에 머물던 에티오피아 난민에게 약 열흘 안에 나가 달라고 했다",
+      "산의 눈 녹은 물이 광산을 넘어 도시로 왔다: 칠레 구리광산의 오염수가 마포초강 지류로 흘러 정수장 여섯 곳이 멈추고 산티아고에 보건경보가 내려졌다"
+    ],
+    "seeds": [
+      {
+        "seed": "대장에 없는 방 — 건축물대장의 평면과 실제로 사는 평면을 겹치고 공동부엌을 피난의 중심으로 되돌린 원룸 건물",
+        "issue": "남가좌동 다중주택 화재"
+      },
+      {
+        "seed": "안부를 묻는 목욕탕 — 탈의실과 탕 사이에 기다리는 방을 하나 더 둔 면 단위 돌봄 거점",
+        "issue": "일죽 공공목욕탕"
+      },
+      {
+        "seed": "시장의 첫 칸 — 화재 뒤 임시 좌판이 새 판매센터의 구조로 자라는 단계별 축측도",
+        "issue": "묵호항 어판장 복구"
+      },
+      {
+        "seed": "넘친 산의 긴 단면 — 광산 저수지에서 도심 강가까지 물의 상태를 읽는 측정소의 연쇄",
+        "issue": "마포초강 오염"
+      }
+    ],
+    "symposium_day": 33,
+    "unit": "ADS8",
+    "unit_concept": "expanded field",
+    "screen_work": "Ancient Ruins in the Cañon de Chelle (1873)",
+    "screen_medium": "Photography",
+    "chips": {
+      "thesis": "서울 서대문구 남가좌동 · 경기 안성시 일죽면 · 강원 동해시 묵호항 · 케냐 북부 모얄레",
+      "symposium": "DAY 33 · 이미지 논쟁",
+      "unit": "RCA ADS8 · expanded field",
+      "screen": "Photography · Ancient Ruins in the Cañon de Chelle (1873)"
+    },
+    "vocab": [
+      "waive",
+      "moral rights",
+      "honorarium",
+      "iniquitous",
+      "viability assessment",
+      "trivialise",
+      "subdivide",
+      "ancillary",
+      "makeshift",
+      "tributary",
+      "iconoclasm",
+      "dilemma",
+      "icon",
+      "expanded field",
+      "marked site",
+      "interstitial",
+      "malleable",
+      "finite",
+      "pluralism",
+      "striation",
+      "niche",
+      "crop",
+      "forerunner",
+      "severity"
+    ],
+    "url": "https://uphillpark.github.io/Morning-Crits/issues/2026-12-23.html",
+    "slug": "2026-12-23"
+  },
+  {
     "date": "2026-12-21",
     "issue": 38,
     "edition": "weekday",
