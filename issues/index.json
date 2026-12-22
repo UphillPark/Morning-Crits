@@ -1,5 +1,76 @@
 [
   {
+    "date": "2026-12-23",
+    "issue": 39,
+    "edition": "weekday",
+    "headline": "Who keeps the idea? The RIBA rewrites the terms of a Network Rail lighting contest after designers object that the winner would sign away every right and then be sent home",
+    "crit": "If a client can buy an idea and build it without the person who drew it, what exactly has been sold: a drawing, a judgement, or the right to be consulted when the drawing meets the site?",
+    "thesis": [
+      "마지막을 정하는 때가 앞당겨질 수 있다: 국가생명윤리심의위가 연명의료 유보·중단 시기를 ‘임종기’에서 ‘말기’로 넓히라고 권고했다",
+      "성탄절에 다시 여는 어시장: 불에 탄 묵호항 선어판매장이 임시 복구를 마치고 돌아오고, 그 뒤에는 신축이 기다린다",
+      "오늘 오전 10시, 기관들의 새 주소가 나온다: 정부가 수도권 공공기관 350여 곳을 대상으로 한 2차 지방이전 계획을 발표한다",
+      "100년 넘은 집을 쓰는 이에게 묻지 않고 팔았나: 미국 정부가 적십자 본부를 트럼프 도서관 재단에 2,500만 달러로 넘기기로 했고, 적십자는 법적 근거가 없다고 맞선다",
+      "버스 창문을 깨고 나온 사람들: 페루와 브라질을 잇는 안데스 도로가 산사태에 쓸려 강으로 떨어졌다"
+    ],
+    "seeds": [
+      {
+        "seed": "다시 앉는 식탁 — 말기 환자와 가족과 의료진이 여러 번 돌아와 이야기하는 병동과 동네의 작은 방",
+        "issue": "연명의료 시기 확대 권고"
+      },
+      {
+        "seed": "임시가 물려준 시장 — 불탄 어시장의 급한 칸막이와 물길이 새 건물의 뼈대가 되는 단계별 평면",
+        "issue": "묵호항 선어판매장"
+      },
+      {
+        "seed": "두 도시의 한 기관 — 비워지는 사옥과 채워지는 청사를 나란히 놓은 층별 단면",
+        "issue": "2차 공공기관 이전"
+      },
+      {
+        "seed": "비를 기다리는 정류장 — 우회로 없는 산길에서 버스가 멈춰 비탈이 마르기를 기다리는 지붕",
+        "issue": "페루 San Gabán 산사태"
+      }
+    ],
+    "symposium_day": 33,
+    "unit": "ADS8",
+    "unit_concept": "expanded field",
+    "screen_work": "Ancient Ruins in the Cañon de Chelle (1873)",
+    "screen_medium": "Photography",
+    "chips": {
+      "thesis": "전국 병원과 집 · 강원 동해 묵호항 · 수도권과 혁신도시 · 미국 Washington, DC",
+      "symposium": "DAY 33 · 이미지 논쟁",
+      "unit": "RCA ADS8 · expanded field",
+      "screen": "Photography · Ancient Ruins in the Cañon de Chelle (1873)"
+    },
+    "vocab": [
+      "waive",
+      "moral rights",
+      "iniquitous",
+      "honoraria",
+      "trivialise",
+      "inhabited wall",
+      "palliative",
+      "makeshift",
+      "unsolicited",
+      "hinterland",
+      "iconoclasm",
+      "dilemma",
+      "icon",
+      "expanded field",
+      "marked site",
+      "interstitial",
+      "malleable",
+      "finite",
+      "pluralism",
+      "striation",
+      "niche",
+      "crop",
+      "forerunner",
+      "severity"
+    ],
+    "url": "https://uphillpark.github.io/Morning-Crits/issues/2026-12-23.html",
+    "slug": "2026-12-23"
+  },
+  {
     "date": "2026-12-21",
     "issue": 38,
     "edition": "weekday",
