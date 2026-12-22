@@ -3893,5 +3893,122 @@
    "If A shows a visible sunbeam, replace 'raking daylight' in the body with 'shadowless, evenly diffused daylight' and keep the keyword only once",
    "If B1 turns into a glossy brochure render, add 'matte, overcast, unpeopled except the far figures'"
   ]
- }
+ },
+  {
+    "date": "2026-12-23",
+    "issue": 39,
+    "work": "Ancient Ruins in the Cañon de Chelle (1873)",
+    "medium": "Photography",
+    "combo": 3,
+    "combo_swap": null,
+    "model": "gemini-3.1-flash-lite-image",
+    "reference": true,
+    "ban": [
+      "ancient ruins",
+      "cañon de chelle",
+      "canon de chelle",
+      "canyon de chelly",
+      "de chelly",
+      "de chelle",
+      "chelle",
+      "chelly",
+      "white house",
+      "o'sullivan",
+      "o’sullivan",
+      "osullivan",
+      "timothy",
+      "wheeler",
+      "wheeler survey",
+      "100th meridian",
+      "navajo",
+      "anasazi",
+      "pueblo",
+      "puebloan",
+      "arizona",
+      "new mexico",
+      "cliff dwelling",
+      "cliff dwellings",
+      "캐니언 드 셰이",
+      "오설리번"
+    ],
+    "keywords": [
+      "streaked rock face",
+      "hard side sun",
+      "tucked-in masonry"
+    ],
+    "applied": [
+      "Kept 'no text, no signature, no seal' on all three",
+      "Named the period surface in A (albumen, glass plate, faded edges) so it does not read as a modern render",
+      "Set B1 to matte gouache to keep it away from a glossy render (12-21 advice)",
+      "Cut most placement wording from A after the 12-21 listing note"
+    ],
+    "images": [
+      {
+        "slot": "a",
+        "kind": "Reproduction",
+        "status": "quota",
+        "words": 70,
+        "prompt": "Albumen print from a glass-plate negative, 1870s survey photograph, portrait. An immense sandstone wall fills the frame, sky shut out: a streaked rock face, hard side sun, tucked-in masonry rooms small inside one dark hollow, more broken walls on the ground below, two or three people barely visible. Warm sepia and cream, deep brown shadow, dry scrub, crisp grain of stone, edges slightly faded. no text, no signature, no seal",
+        "avoided": [
+          [
+            "Wheeler Survey, 1873",
+            "1870s survey photograph"
+          ],
+          [
+            "Canyon de Chelly",
+            "sandstone"
+          ],
+          [
+            "cliff dwellings",
+            "masonry rooms"
+          ]
+        ],
+        "metrics": null,
+        "scores": {},
+        "avg": null,
+        "drive_url": null,
+        "usage": null,
+        "detail": "first call (slot a) returned quota; not retried, b1/b2 not sent"
+      },
+      {
+        "slot": "b1",
+        "kind": "Concept art",
+        "status": "quota",
+        "words": 55,
+        "prompt": "Concept art, matte gouache: a public bathhouse for quarry workers cut into an abandoned marble pit, streaked rock face, hard side sun, tucked-in masonry stairs and changing rooms around a still black pool. Sepia, cream and burnt umber only, no sky, minute bathers, silence of an old expedition record. no text, no signature, no seal",
+        "avoided": [],
+        "metrics": null,
+        "scores": {},
+        "avg": null,
+        "drive_url": null,
+        "usage": null,
+        "detail": "first call (slot a) returned quota; not retried, b1/b2 not sent"
+      },
+      {
+        "slot": "b2",
+        "kind": "Architectural drawing",
+        "status": "quota",
+        "words": 52,
+        "prompt": "Architectural section drawing, sepia ink and dry wash on cream paper: a seed archive built inside a disused railway cutting, streaked rock face in long ruled hatching, hard side sun casting one diagonal shadow, tucked-in masonry vaults, tiny keepers on ladders. Flat, exact, survey-like, mostly rock. no text, no signature, no seal",
+        "avoided": [],
+        "metrics": null,
+        "scores": {},
+        "avg": null,
+        "drive_url": null,
+        "usage": null,
+        "detail": "first call (slot a) returned quota; not retried, b1/b2 not sent"
+      }
+    ],
+    "worked": [
+      "No images to judge; prompts word-counted and ban-checked only"
+    ],
+    "mismatch": [
+      "The first call (A) returned quota, so none of the three images exists; tenth test in a row since 2026-11-23"
+    ],
+    "next": [
+      "Once credit is restored, run these three prompts unchanged first, A against the Art Institute reference at 3:4.",
+      "If A puts the rooms at the centre, add “rooms low in the frame, bare rock above”.",
+      "If B1 turns into fantasy scenery, replace “silence of an old expedition record” with “plain, documentary, unheroic”."
+    ]
+  }
 ]
