@@ -1,5 +1,76 @@
 [
   {
+    "date": "2026-12-25",
+    "issue": 40,
+    "edition": "weekday",
+    "headline": "A house dug from its own ground: Tuckey Design Studio’s cement-free Rammed Earth House is named RIBA House of the Year, and leaves open how large a low-carbon house may be",
+    "crit": "If a wall is made from the ground beneath it, is the building sustainable because of what it is made of, or only when we also ask how much of it there is, and for whom?",
+    "thesis": [
+      "수도권에서 혼자 사는 청년 10명 중 1명의 집은 최저주거기준에 못 미친다: 국가데이터처가 ‘한국의 사회 동향 2026’을 냈다",
+      "허가는 적법했다, 그러나 산은 아직 그대로다: 대법원이 오색케이블카 허가를 확정했고, 환경단체는 사업의 타당성까지 인정된 것은 아니라고 맞선다",
+      "174곳이 떠난다: 정부가 2차 공공기관 이전 계획을 확정하자, 받는 도시와 보내는 도시가 함께 들썩인다",
+      "눈 없는 크리스마스 마을: 바이에른풍 거리로 한 번 살아남은 산골이, 눈이 오지 않는 겨울에 맞춰 다시 자기를 고치고 있다",
+      "불이 꺼진 아침에 이미 다시 짓기 시작했다: Cape Town의 Joe Slovo 정착지에서 성탄절 이틀 전 큰불이 나 집 수백 채가 탔다"
+    ],
+    "seeds": [
+      {
+        "seed": "흩어진 집의 평면 — 좁은 방에서 밀려난 부엌·책상·빨래를 역까지의 길 위에서 찾아 한 장으로 이은 집",
+        "issue": "수도권 청년 1인가구"
+      },
+      {
+        "seed": "오르지 않는 전망대 — 케이블카가 서든 서지 않든 쓰이는, 산 아래에서 산을 만나는 건물",
+        "issue": "오색케이블카 판결"
+      },
+      {
+        "seed": "점심시간의 도심 — 기관이 떠나는 순서와 밥집의 한 시간을 겹쳐 그린 을지로 단면",
+        "issue": "2차 공공기관 이전"
+      },
+      {
+        "seed": "첫날의 틈 — 불탄 정착지에서 집보다 먼저 표시하는 길·물·전기의 줄",
+        "issue": "Joe Slovo 화재"
+      }
+    ],
+    "symposium_day": 34,
+    "unit": "cross",
+    "unit_concept": "repair",
+    "screen_work": "Sehando / Winter Scene (1844)",
+    "screen_medium": "Painting",
+    "chips": {
+      "thesis": "수도권 · 강원 양양 설악산 · 서울 중구 · 미국 Washington주 Leavenworth",
+      "symposium": "DAY 34 · 마음 하나",
+      "unit": "cross cross · repair",
+      "screen": "Painting · Sehando / Winter Scene (1844)"
+    },
+    "vocab": [
+      "ostentatious",
+      "unstabilised",
+      "whole-life carbon",
+      "untethered",
+      "stockpile",
+      "judicial review",
+      "substandard",
+      "vacate",
+      "scenography",
+      "reblocking",
+      "translation movement",
+      "predicate",
+      "the true One",
+      "stave off",
+      "arbitrary",
+      "upkeep",
+      "age-value",
+      "reparative",
+      "entropy",
+      "dry brush",
+      "gable",
+      "colophon",
+      "austere",
+      "exile"
+    ],
+    "url": "https://uphillpark.github.io/Morning-Crits/issues/2026-12-25.html",
+    "slug": "2026-12-25"
+  },
+  {
     "date": "2026-12-23",
     "issue": 39,
     "edition": "weekday",
