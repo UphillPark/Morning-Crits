@@ -4010,5 +4010,118 @@
       "If A puts the rooms at the centre, add “rooms low in the frame, bare rock above”.",
       "If B1 turns into fantasy scenery, replace “silence of an old expedition record” with “plain, documentary, unheroic”."
     ]
-  }
+  },
+ {
+  "date": "2026-12-25",
+  "issue": 40,
+  "work": "Sehando / Winter Scene (1844)",
+  "medium": "Painting",
+  "combo": 4,
+  "combo_swap": null,
+  "model": "gemini-3.1-flash-lite-image",
+  "reference": true,
+  "ban": [
+   "sehando",
+   "wandang sehando",
+   "wandangsehando",
+   "winter scene",
+   "세한도",
+   "완당세한도",
+   "歲寒圖",
+   "kim jeong-hui",
+   "kim jeonghui",
+   "gim jeong-hui",
+   "kim chong-hui",
+   "chusa",
+   "wandang",
+   "김정희",
+   "추사",
+   "완당",
+   "金正喜",
+   "阮堂",
+   "秋史",
+   "yi sang-jeok",
+   "이상적",
+   "李尙迪",
+   "jeju",
+   "제주",
+   "joseon",
+   "confucius"
+  ],
+  "keywords": [
+   "dry brush ink",
+   "bare winter pines",
+   "vast empty paper"
+  ],
+  "applied": [
+   "Kept 'no text, no signature, no seal' on all three",
+   "Named the period surface in A (monochrome ink, aged paper) so it does not read as a modern render",
+   "No placement wording in A beyond the round opening in the gable (12-21 listing note)",
+   "'unlabelled' in B2 so the exploded view does not become a parts sheet"
+  ],
+  "images": [
+   {
+    "slot": "a",
+    "kind": "Reproduction",
+    "status": "quota",
+    "words": 76,
+    "prompt": "Monochrome ink on aged paper, very wide scroll: a long plain hut in deep cold, drawn in dry brush ink so starved that the line breaks. A few bare winter pines stand close, one ancient, hollow-trunked and leaning. One round opening in the gable. No people, no mountains, only a faint scratch of ground. Vast empty paper, tan with age. Awkward, austere, unshaded, a scholar's hand rather than a painter's. no text, no signature, no seal",
+    "avoided": [
+     [
+      "the Sehando winter",
+      "deep cold"
+     ],
+     [
+      "Joseon literati",
+      "scholar's"
+     ]
+    ],
+    "metrics": null,
+    "scores": {},
+    "avg": null,
+    "drive_url": null,
+    "usage": null,
+    "detail": "first call (slot a) returned quota; not retried, b1/b2 not sent"
+   },
+   {
+    "slot": "b1",
+    "kind": "Concept art",
+    "status": "quota",
+    "words": 59,
+    "prompt": "Concept art, high oblique view: a remote weather station stepping down a sea cliff, concrete rooms strung along one covered stair, dry brush ink with thin grey wash, bare winter pines bracing the landings, one round window lit. Sea and sky left as vast empty paper. Charcoal on tan, solitary, stubborn, half finished. no text, no signature, no seal",
+    "avoided": [],
+    "metrics": null,
+    "scores": {},
+    "avg": null,
+    "drive_url": null,
+    "usage": null,
+    "detail": "first call (slot a) returned quota; not retried, b1/b2 not sent"
+   },
+   {
+    "slot": "b2",
+    "kind": "Object / Diagram",
+    "status": "quota",
+    "words": 55,
+    "prompt": "Exploded axonometric of a one-person timber reading cabin, parts floating apart: roof, wall frame, round shutter, stove, floor. Dry brush ink, one broken line weight, no shading. Its four posts are bare winter pines, bark left on. Small on vast empty paper, tan with age, unlabelled, exact but frugal. no text, no signature, no seal",
+    "avoided": [],
+    "metrics": null,
+    "scores": {},
+    "avg": null,
+    "drive_url": null,
+    "usage": null,
+    "detail": "first call (slot a) returned quota; not retried, b1/b2 not sent"
+   }
+  ],
+  "worked": [
+   "No images to judge; prompts word-counted and ban-checked only"
+  ],
+  "mismatch": [
+   "The first call (A) returned quota, so none of the three images exists; eleventh test in a row since 2026-11-23"
+  ],
+  "next": [
+   "Once credit is restored, run these three prompts unchanged first, A at 16:9 against the painting cropped from its calligraphy.",
+   "If A adds misty mountains, replace 'no mountains' with 'blank paper behind the hut'.",
+   "If B2 comes out as a clean CAD line, move 'dry brush ink' to the first three words."
+  ]
+ }
 ]
