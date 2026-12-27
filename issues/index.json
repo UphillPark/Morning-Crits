@@ -1,5 +1,76 @@
 [
   {
+    "date": "2026-12-28",
+    "issue": 41,
+    "edition": "weekday",
+    "headline": "A bed is not yet a room: England’s Christmas pledge to rough sleepers has opened thousands of places, but many are in communal spaces that long-term rough sleepers commonly turn down",
+    "crit": "If someone refuses the bed they are offered, is that a failure of persuasion, or a judgement on the plan of the room?",
+    "thesis": [
+      "학교를 살리러 온 아이는 어디에 사는가: 서울 학생의 농촌유학이 도입 첫해보다 크게 늘었고, 의령군은 오늘부터 유학 가정이 살 집의 입주자를 모집한다",
+      "하늘에 그은 선을 다시 긋는다: 서울시가 내일 김포공항 고도제한 포럼을 열고, 같은 국제기준을 강서는 완화의 기회로 목동 쪽은 새 규제로 읽는다",
+      "사람이 오르기 전의 계단: 천안의 공장 신축 현장에서 설치하던 철제 계단이 분리돼 노동자 두 명이 숨졌다",
+      "영원히 머무는 방법을 바꾼다: 자리가 모자란 Brooklyn의 Green-Wood 묘지가 몸을 흙으로 돌리는 장례를 준비한다",
+      "공연은 시작되지 않았다: 카메룬 Yaoundé의 경기장 입구에서 관객이 몰려 21명 이상이 숨졌고, 목격자들은 좁은 문을 말한다"
+    ],
+    "seeds": [
+      {
+        "seed": "물려주는 복층집 — 2년마다 가족이 바뀌어도 도서실과 마당은 학교에 남는 농촌유학 집",
+        "issue": "의령 농촌유학 임대주택"
+      },
+      {
+        "seed": "하늘의 바닥 — 공항이 정한 높이 제한면 바로 아래를 이어 만든 공용 옥상의 단면",
+        "issue": "김포공항 고도제한"
+      },
+      {
+        "seed": "90일의 방 — 몸이 흙이 되는 동안 가족이 찾아올 수 있는 묘지의 실내",
+        "issue": "Green-Wood 묘지"
+      },
+      {
+        "seed": "문 앞의 방 — 표를 확인하기 전, 기다리는 사람들의 밀도로 그린 경기장 앞마당",
+        "issue": "Yaoundé 경기장 압사"
+      }
+    ],
+    "symposium_day": 35,
+    "unit": "Dip1",
+    "unit_concept": "apollonian / dionysian",
+    "screen_work": "Kurutta ippeiji / A Page of Madness (1926)",
+    "screen_medium": "Film",
+    "chips": {
+      "thesis": "서울 → 경남 의령 · 서울 강서 · 충남 천안 성환읍 · 미국 New York Brooklyn",
+      "symposium": "DAY 35 · 고대 정리",
+      "unit": "AA Dip1 · apollonian / dionysian",
+      "screen": "Film · Kurutta ippeiji / A Page of Madness (1926)"
+    },
+    "vocab": [
+      "self-contained",
+      "backlash",
+      "easement",
+      "bespoke",
+      "managed decay",
+      "procurement",
+      "outlast",
+      "airspace",
+      "in perpetuity",
+      "bottleneck",
+      "polis",
+      "all under heaven",
+      "piety",
+      "Apollonian",
+      "transgression",
+      "contraries",
+      "intoxication",
+      "fortified",
+      "indifferent",
+      "superimposition",
+      "lattice",
+      "burnished",
+      "tarnished",
+      "barrier"
+    ],
+    "url": "https://uphillpark.github.io/Morning-Crits/issues/2026-12-28.html",
+    "slug": "2026-12-28"
+  },
+  {
     "date": "2026-12-25",
     "issue": 40,
     "edition": "weekday",
