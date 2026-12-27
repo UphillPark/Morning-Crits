@@ -4123,5 +4123,121 @@
    "If A adds misty mountains, replace 'no mountains' with 'blank paper behind the hut'.",
    "If B2 comes out as a clean CAD line, move 'dry brush ink' to the first three words."
   ]
- }
+ },
+  {
+    "date": "2026-12-28",
+    "issue": 41,
+    "work": "Kurutta ippeiji / A Page of Madness (1926)",
+    "medium": "Film",
+    "combo": 1,
+    "combo_swap": null,
+    "model": "gemini-3.1-flash-lite-image",
+    "reference": true,
+    "ban": [
+      "a page of madness",
+      "page of madness",
+      "kurutta ippeiji",
+      "kurutta ippeji",
+      "kurutta ippeij",
+      "kurutta",
+      "狂った一頁",
+      "狂つた一頁",
+      "미친 한 페이지",
+      "kinugasa",
+      "teinosuke",
+      "衣笠",
+      "衣笠貞之助",
+      "기누가사",
+      "kawabata",
+      "川端",
+      "sugiyama",
+      "tsuburaya",
+      "eiko minami",
+      "minami",
+      "masao inoue",
+      "inoue",
+      "yoshie nakagawa",
+      "nakagawa",
+      "shinkankaku",
+      "shinkankakuha",
+      "neo-sensationalist",
+      "caligari",
+      "expressionist"
+    ],
+    "keywords": [
+      "pale vertical bars",
+      "hard theatrical light",
+      "dull silver wall"
+    ],
+    "applied": [
+      "B2 opens with its medium ('Charcoal section drawing') so it does not drift to a clean CAD line (12-25 note)",
+      "Kept 'one dark ceiling plane' in B1 (12-14 and 12-16 notes)",
+      "Period print surface named in A (12-14 and 12-16 notes on modern studio look)",
+      "'unlabelled' kept in B2"
+    ],
+    "images": [
+      {
+        "slot": "a",
+        "kind": "Reproduction",
+        "status": "quota",
+        "words": 60,
+        "prompt": "Silver gelatin film still, 1920s, portrait. A barefoot adult dancer in a plain dark dress, white-painted face, head tipped, one leg swung out, caught behind pale vertical bars. Hard theatrical light, dull silver wall, black discs hung low on it. Floor lost in black, blown whites, coarse print grain, slight blur, airless and shallow. no text, no signature, no seal",
+        "avoided": [
+          [
+            "Expressionist",
+            "Silver gelatin"
+          ],
+          [
+            "asylum cell",
+            "pale vertical"
+          ]
+        ],
+        "metrics": null,
+        "scores": {},
+        "avg": null,
+        "drive_url": null,
+        "usage": null,
+        "detail": "first call (slot a) returned quota; not retried, b1/b2 not sent"
+      },
+      {
+        "slot": "b1",
+        "kind": "Photograph",
+        "status": "quota",
+        "words": 53,
+        "prompt": "Black-and-white photograph, 1920s plate camera: the changing hall of an empty public bath at night, pale vertical bars of cubicle screens repeating into darkness, dull silver wall, hard theatrical light from one low lamp, wet floor doubling every line. One dark ceiling plane, coarse grain, tilted, airless. no text, no signature, no seal",
+        "avoided": [],
+        "metrics": null,
+        "scores": {},
+        "avg": null,
+        "drive_url": null,
+        "usage": null,
+        "detail": "first call (slot a) returned quota; not retried, b1/b2 not sent"
+      },
+      {
+        "slot": "b2",
+        "kind": "Architectural drawing",
+        "status": "quota",
+        "words": 49,
+        "prompt": "Charcoal section drawing: a narrow rope factory wound around one stair, pale vertical bars rubbed out of a black ground, hard theatrical light cutting each floor, dull silver wall in burnished graphite, two black flywheels. Plan faintly double-exposed over section, jagged, feverish, unlabelled. no text, no signature, no seal",
+        "avoided": [],
+        "metrics": null,
+        "scores": {},
+        "avg": null,
+        "drive_url": null,
+        "usage": null,
+        "detail": "first call (slot a) returned quota; not retried, b1/b2 not sent"
+      }
+    ],
+    "worked": [
+      "No images to judge; prompts word-counted and ban-checked only"
+    ],
+    "mismatch": [
+      "The first call (A) returned quota, so none of the three images exists; twelfth test in a row since 2026-11-23"
+    ],
+    "next": [
+      "Once credit is restored, run these three prompts unchanged first, A at 3:4 against the still.",
+      "If A looks like a modern studio shot, move 'coarse print grain' to the first three words.",
+      "If B2 comes out as a tidy textbook section, replace 'jagged, feverish' with 'lines redrawn three times, smudged by hand'."
+    ]
+  }
 ]
