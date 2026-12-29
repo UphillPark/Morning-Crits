@@ -4239,5 +4239,134 @@
       "If A looks like a modern studio shot, move 'coarse print grain' to the first three words.",
       "If B2 comes out as a tidy textbook section, replace 'jagged, feverish' with 'lines redrawn three times, smudged by hand'."
     ]
-  }
+  },
+ {
+  "date": "2026-12-30",
+  "issue": 42,
+  "work": "Building of the Castle of Khavarnaq (c. 1494–95)",
+  "medium": "Painting",
+  "combo": 2,
+  "combo_swap": null,
+  "model": "gemini-3.1-flash-lite-image",
+  "reference": true,
+  "ban": [
+   "khavarnaq",
+   "khawarnaq",
+   "khwarnaq",
+   "khvarnaq",
+   "kharnaq",
+   "khornaq",
+   "خورنق",
+   "카바르나크",
+   "bihzad",
+   "behzad",
+   "behzād",
+   "bihzād",
+   "kamal al-din",
+   "kamal ud-din",
+   "kamāl ud-dīn",
+   "بهزاد",
+   "비흐자드",
+   "베흐자드",
+   "nizami",
+   "nezami",
+   "نظامی",
+   "니자미",
+   "khamsa",
+   "haft paykar",
+   "haft peykar",
+   "herat",
+   "헤라트",
+   "timurid",
+   "티무르",
+   "safavid",
+   "persian",
+   "persian miniature",
+   "페르시아",
+   "nu'man",
+   "nu‘man",
+   "numan",
+   "bahram",
+   "bahram gur",
+   "simnar",
+   "sinimmar",
+   "castle",
+   "palace",
+   "fort"
+  ],
+  "keywords": [
+   "pale brick field",
+   "flat stacked depth",
+   "scattered bright figures"
+  ],
+  "applied": [
+   "Kept 'no text, no signature, no seal' on all three",
+   "Period surface named first in A (opaque watercolour on paper) so it does not read as a modern render (12-14 and 12-28 notes)",
+   "B2 opens with its medium and keeps 'unlabelled' (12-25 note)"
+  ],
+  "images": [
+   {
+    "slot": "a",
+    "kind": "Reproduction",
+    "status": "quota",
+    "words": 71,
+    "prompt": "Opaque watercolour on paper, fifteenth century, portrait. An unfinished brick portal rises against lapis sky, tied-pole scaffold over its dark opening, one long ladder. A pale brick field, flat stacked depth, no shadows, no horizon. Twenty small labourers as scattered bright figures in vermilion, green and ultramarine, passing bricks, hauling a tray by rope, digging mortar. Fine ink outlines, ochre ground, worn gold ruled border. no text, no signature, no seal",
+    "avoided": [
+     [
+      "Persian miniature",
+      "Opaque watercolour on paper"
+     ],
+     [
+      "castle of Khavarnaq",
+      "brick portal"
+     ]
+    ],
+    "metrics": null,
+    "scores": {},
+    "avg": null,
+    "drive_url": null,
+    "usage": null,
+    "detail": "first call (slot a) returned quota; not retried, b1/b2 not sent"
+   },
+   {
+    "slot": "b1",
+    "kind": "Photograph",
+    "status": "quota",
+    "words": 60,
+    "prompt": "Large-format photograph from a high opposite roof: the stepped brick reading terraces of a public library, late morning, matte even light. Flat stacked depth, no horizon, floor and wall merging into a pale brick field. Readers far apart, scattered bright figures in red, green and blue, each absorbed in one act. Dusty, worn, unhurried. no text, no signature, no seal",
+    "avoided": [],
+    "metrics": null,
+    "scores": {},
+    "avg": null,
+    "drive_url": null,
+    "usage": null,
+    "detail": "first call (slot a) returned quota; not retried, b1/b2 not sent"
+   },
+   {
+    "slot": "b2",
+    "kind": "Object / Diagram",
+    "status": "quota",
+    "words": 57,
+    "prompt": "Painted object study on aged paper: a communal bread oven, tall as a house, opened like a cabinet, five chambers stacked one above another, each holding one task and its tool. Pale brick field, flat stacked depth, scattered bright figures no bigger than loaves. Fine ink outlines, ochre and lapis, unlabelled. no text, no signature, no seal",
+    "avoided": [],
+    "metrics": null,
+    "scores": {},
+    "avg": null,
+    "drive_url": null,
+    "usage": null,
+    "detail": "first call (slot a) returned quota; not retried, b1/b2 not sent"
+   }
+  ],
+  "worked": [
+   "No images to judge; prompts word-counted and ban-checked only"
+  ],
+  "mismatch": [
+   "The first call (A) returned quota, so none of the three images exists; thirteenth test in a row since 2026-11-23"
+  ],
+  "next": [
+   "Once credit is restored, run these three prompts unchanged first, A at 3:4 against the painting.",
+   "If A adds perspective or cast shadows, move 'flat stacked depth, no shadows' to the first line.",
+   "If B1 shows a crowd, replace 'readers far apart' with 'nine readers, none touching'."
+  ]
+ }
 ]
