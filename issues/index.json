@@ -1,5 +1,77 @@
 [
   {
+    "date": "2026-12-30",
+    "issue": 42,
+    "edition": "weekday",
+    "headline": "The deficit was on paper, the closures were not: Nottingham’s auditor finds the forecast behind its “bankruptcy” inaccurate, after years of cuts to libraries and community centres",
+    "crit": "If a spreadsheet can close a public room, what drawing could have argued for keeping it open?",
+    "thesis": [
+      "무너지기 열두 시간 전에 다리는 이미 어긋나 있었다: 국토부 조사위가 서소문고가 붕괴 조사 결과를 발표했고, 서울시는 일부 결론을 외부 기관에 다시 묻겠다고 했다",
+      "계곡의 평상은 대부분 걷혔고, 남은 것 가운데 집이 있다: 정부가 하천·계곡 불법시설을 정비하는 동안, 옮겨 갈 곳을 찾지 못한 주민의 주거용 건물이 남았다",
+      "마지막 호수가 찍혔다: 사할린의 유일한 한글 신문 ‘새고려신문’이 새해부터 종이 지면을 멈추고, 돌아온 동포와 남은 동포를 잇던 자리가 비게 됐다",
+      "바다로 떨어지는 길을 언제까지 고칠 것인가: 산사태로 끊겼다가 올해 다시 이어진 California의 Highway 1이 강한 엘니뇨의 겨울을 맞는다",
+      "배는 더 깊은 물을, 어부는 물가를 원한다: 아르헨티나가 Paraná강 수로를 더 깊이 파기로 한 가운데, Rosario의 어부 동네에는 퇴거를 요구하는 통지가 왔다"
+    ],
+    "seeds": [
+      {
+        "seed": "35㎜의 도면 — 허무는 순서와 멈춰야 할 순간을 1:1 단면으로 그린 다리의 해체 설계",
+        "issue": "서소문고가 붕괴 조사"
+      },
+      {
+        "seed": "둑 위의 다음 주소 — 물가의 집을 걷기 전에 먼저 짓는 작은 이주 마을",
+        "issue": "하천·계곡 불법시설 정비"
+      },
+      {
+        "seed": "두 도시의 편집실 — 사할린과 안산에 나뉘어 서로를 가리키는 신문 서가",
+        "issue": "새고려신문 종이 발행 중단"
+      },
+      {
+        "seed": "길이 끝나는 광장 — 끊길 자리를 미리 정해 돌아설 곳과 머물 곳을 지은 해안도로",
+        "issue": "California Highway 1"
+      }
+    ],
+    "symposium_day": 36,
+    "unit": "ADS1",
+    "unit_concept": "new town",
+    "screen_work": "Building of the Castle of Khavarnaq (c. 1494–95)",
+    "screen_medium": "Painting",
+    "chips": {
+      "thesis": "서울 서대문 · 전국 · 사할린 → 서울 · 미국 California Big Sur",
+      "symposium": "DAY 36 · 덕 있는 도시",
+      "unit": "RCA ADS1 · new town",
+      "screen": "Painting · Building of the Castle of Khavarnaq (c. 1494–95)"
+    },
+    "vocab": [
+      "underspend",
+      "lucrative",
+      "uncanny valley",
+      "grain",
+      "hoarding",
+      "age in place",
+      "dismantle",
+      "encroachment",
+      "masthead",
+      "realign",
+      "felicity",
+      "organism",
+      "imitation",
+      "interpenetration",
+      "propinquity",
+      "catchment area",
+      "preservation order",
+      "increment",
+      "withdrawal",
+      "cohabitation",
+      "portal",
+      "scaffold",
+      "crown of the arch",
+      "hoist",
+      "opaque"
+    ],
+    "url": "https://uphillpark.github.io/Morning-Crits/issues/2026-12-30.html",
+    "slug": "2026-12-30"
+  },
+  {
     "date": "2026-12-28",
     "issue": 41,
     "edition": "weekday",
