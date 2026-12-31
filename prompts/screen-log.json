@@ -4368,5 +4368,117 @@
    "If A adds perspective or cast shadows, move 'flat stacked depth, no shadows' to the first line.",
    "If B1 shows a crowd, replace 'readers far apart' with 'nine readers, none touching'."
   ]
+ },
+ {
+  "date": "2027-01-01",
+  "issue": 43,
+  "work": "Magasin, avenue des Gobelins (1925)",
+  "medium": "Photography",
+  "combo": 3,
+  "combo_swap": null,
+  "model": "gemini-3.1-flash-lite-image",
+  "reference": true,
+  "ban": [
+   "atget",
+   "eugène atget",
+   "eugene atget",
+   "eugène",
+   "eugene",
+   "jean-eugène-auguste",
+   "아제",
+   "앗제",
+   "으젠 아제",
+   "외젠 아제",
+   "gobelins",
+   "avenue des gobelins",
+   "avenue",
+   "magasin",
+   "고블랭",
+   "paris",
+   "parisian",
+   "파리",
+   "shop window",
+   "storefront",
+   "surrealist",
+   "surrealism",
+   "초현실주의",
+   "abbott",
+   "man ray"
+  ],
+  "keywords": [
+   "layered glass reflections",
+   "pale sepia daylight",
+   "poised still figures"
+  ],
+  "applied": [
+   "Kept 'no text, no signature, no seal' on all three",
+   "Print surface and period named in the first words of A (12-28 and 12-30 notes)",
+   "B2 opens with its medium and keeps 'unlabelled' (12-25 note)",
+   "B1 figures spaced apart in words, 'far apart' (12-30 note)"
+  ],
+  "images": [
+   {
+    "slot": "a",
+    "kind": "Reproduction",
+    "status": "quota",
+    "words": 69,
+    "prompt": "Gelatin print of the 1920s, toned brown, portrait, seen obliquely through a draper's plate glass. Four wax models, poised still figures in long coats and straight dresses, glance past one another. Furled umbrellas and small blank cards lie on the carpet. Layered glass reflections float bare tree trunks and a domed roof across their shoulders. Pale sepia daylight, soft contrast, worn print edge. no text, no signature, no seal",
+    "avoided": [
+     [
+      "Parisian shop window",
+      "draper's plate glass"
+     ],
+     [
+      "the Gobelins works",
+      "a domed roof"
+     ]
+    ],
+    "metrics": null,
+    "scores": {},
+    "avg": null,
+    "drive_url": null,
+    "usage": null,
+    "detail": "first call (slot a) returned quota; not retried, b1/b2 not sent"
+   },
+   {
+    "slot": "b1",
+    "kind": "Concept art",
+    "status": "quota",
+    "words": 59,
+    "prompt": "Matte concept painting, 1920s: a municipal swimming hall before opening, seen through three glazed partitions. Layered glass reflections lay the tiled pool, a spiral stair and passing cloud on one plane. Pale sepia daylight on porcelain and riveted steel. Attendants wait far apart, poised still figures, none meeting another's eye. Quiet, faintly uncanny. no text, no signature, no seal",
+    "avoided": [],
+    "metrics": null,
+    "scores": {},
+    "avg": null,
+    "drive_url": null,
+    "usage": null,
+    "detail": "first call (slot a) returned quota; not retried, b1/b2 not sent"
+   },
+   {
+    "slot": "b2",
+    "kind": "Architectural drawing",
+    "status": "quota",
+    "words": 55,
+    "prompt": "Pencil and brown wash section through a narrow house made of two glass shells, one inside the other, a stair between them. Each pane is drawn twice: as itself, and as what it mirrors. Layered glass reflections in fainter line, pale sepia daylight, residents as poised still figures, unlabelled. no text, no signature, no seal",
+    "avoided": [],
+    "metrics": null,
+    "scores": {},
+    "avg": null,
+    "drive_url": null,
+    "usage": null,
+    "detail": "first call (slot a) returned quota; not retried, b1/b2 not sent"
+   }
+  ],
+  "worked": [
+   "No images to judge; prompts word-counted and ban-checked only"
+  ],
+  "mismatch": [
+   "The first call (A) returned quota, so none of the three images exists; fourteenth test in a row since 2026-11-23"
+  ],
+  "next": [
+   "Once credit is restored, run these three prompts unchanged first, A at 3:4 against the National Gallery of Art print.",
+   "If A shows a clean modern window with no street in it, move 'layered glass reflections' to the first five words.",
+   "If B1 brings back shop dummies, replace 'poised still figures' in the body with 'swimming attendants standing still' and keep the keyword only at the end."
+  ]
  }
 ]
