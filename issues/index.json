@@ -1,5 +1,77 @@
 [
   {
+    "date": "2027-01-01",
+    "issue": 43,
+    "edition": "weekday",
+    "headline": "A home, but not here: London councils are still offering homeless families permanent housing hundreds of miles away, weeks after the government promised to ban the practice",
+    "crit": "If a flat is dry, legal and affordable but nobody you know can reach it, is it still a home?",
+    "thesis": [
+      "손수건은 접힌 채 남았다: 서울시의 공영장례가 해마다 늘어나는 가운데, 한 해의 마지막 날에도 시민들이 유족 대신 빈소를 지켰다",
+      "길은 막혔고 파도는 오간다: 강원 고성의 모래밭에 밀려온 과자 봉지와 구명조끼가 북한의 일상을 읽는 자료가 되고 있다",
+      "새 지붕이 정해지자 옛 구장의 앞날이 비었다: 부산 북항이 복합형 돔구장 후보지로 선정됐고, 멈춰 선 사직야구장 재건축의 답은 뒤로 미뤄졌다",
+      "바다 밑의 독을 재려는데 배가 제 위치를 모른다: GPS 교란이 발트해의 화학무기 조사를 멈춰 세우고 있다",
+      "새해 전에 나라를 떠나라는 명령: 니제르 군정이 정한 기한을 앞두고 Mahamid 아랍인 수만 명이 국경을 넘었고, 나이지리아는 국경 일부를 닫았다"
+    ],
+    "seeds": [
+      {
+        "seed": "12분의 빈소 — 모르는 사람도 들어와 이름을 읽을 수 있는, 산책로에 닿은 장례의 방",
+        "issue": "서울시 공영장례"
+      },
+      {
+        "seed": "밀물선 분류소 — 떠내려온 물건을 줍고 씻고 말리고 기록하는 네 칸의 해변 작업장",
+        "issue": "고성 해변의 북한 생활 쓰레기"
+      },
+      {
+        "seed": "빈 날의 관중석 — 팀이 떠난 구장의 계단을 동네의 시장과 운동장으로 나누는 설계",
+        "issue": "북항 돔구장과 사직야구장"
+      },
+      {
+        "seed": "거짓말하지 않는 등대 — 위성 신호가 끊긴 바다에서 위치와 해저를 함께 지키는 관측 기지",
+        "issue": "발트해 GPS 교란"
+      }
+    ],
+    "symposium_day": 37,
+    "unit": "PG14",
+    "unit_concept": "tectonics",
+    "screen_work": "Magasin, avenue des Gobelins (1925)",
+    "screen_medium": "Photography",
+    "chips": {
+      "thesis": "경기 고양 · 강원 고성 · 부산 · 덴마크 Bornholm",
+      "symposium": "DAY 37 · 존재와 본질",
+      "unit": "Bartlett PG14 · tectonics",
+      "screen": "Photography · Magasin, avenue des Gobelins (1925)"
+    },
+    "vocab": [
+      "intervene",
+      "obsolete",
+      "misinformation",
+      "vitrine",
+      "site-specific",
+      "cable-stayed",
+      "unclaimed",
+      "flotsam",
+      "dead reckoning",
+      "stateless",
+      "quiddity",
+      "thought experiment",
+      "constitutive",
+      "analogy",
+      "tectonics",
+      "core-form",
+      "dressing",
+      "intangible",
+      "polemical",
+      "convey",
+      "plate glass",
+      "oblique",
+      "mannequin",
+      "furled",
+      "ambiguity"
+    ],
+    "url": "https://uphillpark.github.io/Morning-Crits/issues/2027-01-01.html",
+    "slug": "2027-01-01"
+  },
+  {
     "date": "2026-12-30",
     "issue": 42,
     "edition": "weekday",
